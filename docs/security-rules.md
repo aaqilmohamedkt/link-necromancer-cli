@@ -31,3 +31,7 @@ This applies everywhere: web API routes, the séance drawer, MCP tool responses,
 
 - `GITHUB_TOKEN` and any other credential lives in Vercel environment variables or GitHub repository secrets.
 - No secret, token, or key is ever written to a file tracked by git.
+
+## Supply chain
+
+- Never add `minimumReleaseAgeExclude` entries or turn off other supply-chain checks; choose an older version of the package instead.
