@@ -6,7 +6,7 @@
 
 import type { ReactNode } from "react";
 
-const LINK = "font-mono text-sm text-link-night underline decoration-link-night underline-offset-2 hover:decoration-2";
+const LINK = "inline-flex min-h-11 items-center font-mono text-sm text-link-night underline decoration-link-night underline-offset-2 hover:decoration-2";
 
 interface Surface {
   name: string;
@@ -49,7 +49,7 @@ const SURFACES: readonly Surface[] = [
 ];
 
 function Folder({ folder, sourceRepo }: { folder: string; sourceRepo: string | undefined }) {
-  if (sourceRepo === undefined) return <span className="font-mono text-sm text-muted">{folder}</span>;
+  if (sourceRepo === undefined) return <span className="inline-flex min-h-11 items-center font-mono text-sm text-muted">{folder}</span>;
   return (
     <a href={`https://github.com/${sourceRepo}/tree/HEAD/${folder}`} rel="noopener noreferrer" className={LINK}>
       {folder}

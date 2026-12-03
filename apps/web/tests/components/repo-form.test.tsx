@@ -1,8 +1,9 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { RepoFormView, submitRepoUrl } from "../../components/RepoForm";
+import { RepoFormView, repoUrlFor, submitRepoUrl } from "../../components/RepoForm";
 
-const SCANS_OFF = "Scans are off: this server has no NECRO_SERVER_SECRET set. See apps/web/README.md.";
+const SCANS_OFF = "Scans are off on this server. You can still open the demo scan.";
+const DEMO = "/scan/octocat/haunted-docs";
 
 function attr(html: string, tag: string, name: string): string | undefined {
   const el = html.match(new RegExp(`<${tag}\\b[^>]*>`))?.[0] ?? "";
@@ -96,5 +97,63 @@ describe("RepoFormView", () => {
       <RepoFormView value="" error="x" scansEnabled={false} message={SCANS_OFF} onChange={noop} onSubmit={noop} />,
     );
     expect(html).not.toMatch(/animate-|transition|duration-|shadow|gradient|blur/);
+  });
+});
+
+describe("Try it on", () => {
+  const form = (scansEnabled: boolean) =>
+    renderToStaticMarkup(
+      <RepoFormView
+        value=""
+        scansEnabled={scansEnabled}
+        message={scansEnabled ? undefined : SCANS_OFF}
+        tryRepo="lucifer-135/link-necromancer-cli"
+        demoHref={DEMO}
+        onChange={noop}
+        onSubmit={noop}
+        onTry={noop}
+      />,
+    );
+
+  it("goes under the field: Try it on, one button for lucifer-135/link-necromancer-cli, one link to the demo scan", () => {
+    const html = form(true);
+    expect(html.indexOf("Try it on")).toBeGreaterThan(html.indexOf(">Scan</button>"));
+    expect(html).toMatch(/Try it on[^<]*<button type="button"[^>]*>lucifer-135\/link-necromancer-cli<\/button>/);
+    expect(html).toMatch(new RegExp(`<a href="${DEMO}"[^>]*>[^<]*demo scan</a>`));
+    expect(html.match(/lucifer-135\/link-necromancer-cli/g)).toHaveLength(1);
+  });
+
+  it("keeps Scan the only filled button: the repository button is quiet", () => {
+    const buttons = [...form(true).matchAll(/<button[^>]*>/g)].map((m) => m[0]);
+    const filled = buttons.filter((b) => /\bbg-ink\b/.test(b));
+    expect(filled).toHaveLength(1);
+    expect(filled[0]).toContain('type="submit"');
+  });
+
+  it("makes the button and the link at least 44 px high", () => {
+    const html = form(true);
+    expect(html).toMatch(/<button type="button"[^>]*class="[^"]*\bmin-h-11\b/);
+    expect(html).toMatch(/<a href="\/scan[^>]*class="[^"]*\bmin-h-11\b/);
+  });
+
+  it("shows only the demo link when scans are off, and never a variable name", () => {
+    const html = form(false);
+    expect(html).toContain("Try it on");
+    expect(html).not.toContain("lucifer-135/link-necromancer-cli");
+    expect(html).toContain(`href="${DEMO}"`);
+    expect(html).toContain(SCANS_OFF);
+    expect(html).not.toMatch(/NECRO_SERVER_SECRET|GITHUB_TOKEN/);
+    expect(html).not.toMatch(/\bbg-ink\b/);
+  });
+
+  it("shows no Try it on line when no demo link is given", () => {
+    expect(renderToStaticMarkup(<RepoFormView value="" scansEnabled onChange={noop} onSubmit={noop} />)).not.toContain("Try it on");
+  });
+
+  it("turns owner/repo into the URL that fills the field, and starts the scan the way Scan does", () => {
+    expect(repoUrlFor("lucifer-135/link-necromancer-cli")).toBe("https://github.com/lucifer-135/link-necromancer-cli");
+    const navigate = vi.fn();
+    expect(submitRepoUrl(repoUrlFor("lucifer-135/link-necromancer-cli"), navigate)).toEqual({ ok: true, path: "/scan/lucifer-135/link-necromancer-cli" });
+    expect(navigate).toHaveBeenCalledWith("/scan/lucifer-135/link-necromancer-cli");
   });
 });
