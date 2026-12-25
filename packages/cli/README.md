@@ -53,8 +53,8 @@ Checks the links in the selected files and prints a report. It does not search f
 | `--no-seance` | Skip the Wayback comparison. |
 | `--no-baseline` | Show findings that `.necromancer/baseline.json` would hide. |
 
-Pretty output groups findings by verdict with `vampire` first. For each occurrence it shows `file:line:col`, the URL, the verdict, the reason code, the confidence and an `[unverified]` marker when the verdict could not be confirmed. `unknown` findings are in a separate "could not decide" group, and `alive` findings are hidden. Colour is used only when stdout is a terminal and `NO_COLOR` is not set. Reports go to stdout and diagnostics to stderr.
- See [Verdicts and reason codes](../../docs/verdicts.md) for what each verdict and reason code means and what to do about it.
+Pretty output groups findings by verdict with `vampire` first. For each occurrence it shows `file:line:col`, the URL, the verdict, the reason code, the confidence and an `[unverified]` marker when the verdict could not be confirmed. `unknown` findings are in a separate "could not decide" group, and `alive` findings are hidden. Colour is used only when stdout is a terminal and `NO_COLOR` is not set. Reports go to stdout and diagnostics to stderr. See [Verdicts and reason codes](../../docs/verdicts.md) for what each verdict and reason code means and what to do about it.
+
 ### `necro fix [paths...]`
 
 Searches for a fix for each vampire, ghost, zombie and wanderer finding, and writes the confident ones into the files. The searches run in parallel within the concurrency limits.
