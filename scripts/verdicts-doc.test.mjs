@@ -8,7 +8,11 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
 /** String members of `export type <name> = | "a" | "b";` in a TypeScript source file. */
 function unionMembers(source, name) {
-  const m = new RegExp(`export type ${name} =([\\s\\S]*?);`).exec(source);
+  // A comment inside the union can hold a semicolon, which would end the match early.
+  const stripped = source
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/\/\/.*$/gm, "");
+  const m = new RegExp(`export type ${name} =([\\s\\S]*?);`).exec(stripped);
   if (!m) throw new Error(`verdicts.ts has no export type ${name}`);
   return [...m[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 }
