@@ -96,9 +96,9 @@ links.lock is a file that `necro lock` writes and you commit. It records each ex
 
 ## Contributing
 
-Bug reports, wrong verdicts and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the packages and the checks. Issues labelled [good first issue](https://github.com/lucifer-135/link-necromancer-cli/labels/good%20first%20issue) need no knowledge of the verdict engine. Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
+Bug reports, wrong verdicts and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the packages and the checks. Issues labelled [good first issue](https://github.com/lucifer-135/link-necromancer-cli/labels/good%20first%20issue) need no knowledge of the verdict engine. Report security problems privately, as [SECURITY.md](SECURITY.md) describes. Everyone who takes part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-Development happens in this repository. The command line is published on npm as `link-necromancer`. Version 1 of the Action is published from [lucifer-135/link-necromancer](https://github.com/lucifer-135/link-necromancer). [CHANGELOG.md](CHANGELOG.md) lists what changed since.
+Development happens in this repository. The command line is published on npm as `link-necromancer`. The Action is published from here too; its [README](packages/action/README.md) has its address and example workflows. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Licence
 

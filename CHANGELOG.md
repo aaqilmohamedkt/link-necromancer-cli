@@ -4,6 +4,22 @@ All notable changes to this project are listed here. The format is based on [Kee
 
 ## [Unreleased]
 
+### Added
+
+- A code of conduct, and a page that explains each verdict and reason code.
+
+### Changed
+
+- The Action is now used as `lucifer-135/link-necromancer-cli/packages/action@v1`. The old address stays at 1.0.0.
+
+### Fixed
+
+- `necro fix --dry-run` says on stderr when there is nothing to fix.
+
+### Security
+
+- `domutils` 4.1.2 and `hono` 4.13.28 replace versions with known vulnerabilities. No way to reach them through Link Necromancer was found.
+
 ## [1.0.1] - 2026-12-25
 
 The first version on npm.
@@ -36,5 +52,5 @@ First release. The file `link-necromancer-cli-1.0.0.tgz` and the Action's `v1` t
 - The web app and the MCP server, as source code.
 
 [Unreleased]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
-[1.0.1]: https://github.com/lucifer-135/link-necromancer-cli/tree/256f8a97c9574d4611a8e968e285a5e162440807
+[1.0.1]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.1
 [1.0.0]: https://github.com/lucifer-135/link-necromancer/releases/tag/v1

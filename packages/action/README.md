@@ -17,10 +17,12 @@ It has two modes:
 
 ## How to try it
 
-Add one of the workflows below. The Action runs from the committed bundle in `packages/action/dist/`, so there is no build or install step.
+Add one of the workflows below. The Action runs from the committed bundle in `packages/action/dist/`, so there is no build or install step. The `v1` tag moves to each new version of the Action.
+
+The Action moved to this repository after version 1.0.0. If your workflow uses `lucifer-135/link-necromancer/packages/action@v1`, change it to the line below. The old address still works, but it stays at 1.0.0 and gets no fixes.
 
 ```
-uses: lucifer-135/link-necromancer/packages/action@v1
+uses: lucifer-135/link-necromancer-cli/packages/action@v1
 ```
 
 ### Pull request check
@@ -44,7 +46,7 @@ jobs:
           # The merge commit and its parents, so the Action can find the base commit.
           fetch-depth: 2
       - id: necro
-        uses: lucifer-135/link-necromancer/packages/action@v1
+        uses: lucifer-135/link-necromancer-cli/packages/action@v1
         with:
           mode: pr
           fail-on: ghost
@@ -84,7 +86,7 @@ jobs:
           # Full history, so git blame can date each link for the séance.
           fetch-depth: 0
       - id: necro
-        uses: lucifer-135/link-necromancer/packages/action@v1
+        uses: lucifer-135/link-necromancer-cli/packages/action@v1
         with:
           mode: patrol
           token: ${{ secrets.NECROMANCER_TOKEN }}
