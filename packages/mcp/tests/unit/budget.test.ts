@@ -269,6 +269,27 @@ const scanArb = fc.record(
   },
 );
 
+const long = (n: number): string => `https://e.example/${"a".repeat(n)}`;
+
+function bigLink(hops: number) {
+  return {
+    url: long(2000),
+    canonicalUrl: long(2000),
+    verdict: "wanderer" as const,
+    reasonCode: "permanent-redirect" as const,
+    confidence: 0.98,
+    unverified: false,
+    dead: false,
+    evidence: {
+      summary: summarize("permanent-redirect", {}),
+      redirectChain: Array.from({ length: hops }, (_, i) => ({
+        url: long(2030),
+        status: i === hops - 1 ? 200 : 301,
+      })),
+    },
+  };
+}
+
 describe("Property 3: budget", () => {
   // Each property must also reach inputs that need reducing.
   let overBudget = 0;
@@ -285,7 +306,8 @@ describe("Property 3: budget", () => {
         expect(byteSize(out)).toBeLessThanOrEqual(RESPONSE_BUDGET);
         expectValid("check_link", out);
       }),
-      { numRuns: 200 },
+      // Random link payloads are rarely over the budget, so one that is always runs.
+      { numRuns: 200, examples: [[{ link: bigLink(10), droppedUrls: 0 }]] },
     );
     expect(overBudget).toBeGreaterThan(0);
   });
@@ -341,27 +363,6 @@ describe("byteSize", () => {
 });
 
 describe("reduction order (R9.3)", () => {
-  const long = (n: number): string => `https://e.example/${"a".repeat(n)}`;
-
-  function bigLink(hops: number) {
-    return {
-      url: long(2000),
-      canonicalUrl: long(2000),
-      verdict: "wanderer" as const,
-      reasonCode: "permanent-redirect" as const,
-      confidence: 0.98,
-      unverified: false,
-      dead: false,
-      evidence: {
-        summary: summarize("permanent-redirect", {}),
-        redirectChain: Array.from({ length: hops }, (_, i) => ({
-          url: long(2030),
-          status: i === hops - 1 ? 200 : 301,
-        })),
-      },
-    };
-  }
-
   it("leaves a payload that fits unchanged and not truncated", () => {
     const p = { link: bigLink(3), droppedUrls: 0 };
     const out = fitCheckLink(p);
