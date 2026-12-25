@@ -58,11 +58,17 @@ function isInside(root: string, dir: string, platform: NodeJS.Platform): boolean
   return rel === "" || (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
 }
 
-async function realpathOr(p: string): Promise<string> {
+/**
+ * `p` with its symbolic links resolved. The part of `p` that does not exist
+ * yet is kept as it is, so a folder can be compared before it is created.
+ */
+async function resolveLinks(p: string): Promise<string> {
+  const abs = path.resolve(p);
   try {
-    return await fsp.realpath(p);
+    return await fsp.realpath(abs);
   } catch {
-    return path.resolve(p);
+    const parent = path.dirname(abs);
+    return parent === abs ? abs : path.join(await resolveLinks(parent), path.basename(abs));
   }
 }
 
@@ -121,18 +127,18 @@ export async function openResultCache(
   const dir = userCacheDir(input);
   if (dir === undefined) return memory(`no user cache folder was found (${where(input.platform)})`);
 
-  const realRoot = await realpathOr(root);
+  const realRoot = await resolveLinks(root);
   const inside = `the user cache folder ${dir} is inside the scanned repository`;
   // Checked before creating anything, so no folder is made inside the repository.
-  if (isInside(realRoot, dir, input.platform)) return memory(inside);
+  if (isInside(realRoot, await resolveLinks(dir), input.platform)) return memory(inside);
   try {
     await fsp.mkdir(dir, { recursive: true, mode: 0o700 });
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
     return memory(`the user cache folder ${dir} could not be created${code !== undefined ? ` (${code})` : ""}`);
   }
-  // Checked again after symbolic links are resolved.
-  const realDir = await realpathOr(dir);
+  // Checked again now that the folder exists: it could have been replaced by a link.
+  const realDir = await resolveLinks(dir);
   if (isInside(realRoot, realDir, input.platform)) return memory(inside);
   try {
     await deleteExpiredEntries(realDir);

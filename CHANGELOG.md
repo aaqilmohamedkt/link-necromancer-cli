@@ -7,6 +7,9 @@ All notable changes to this project are listed here. The format is based on [Kee
 ### Fixed
 
 - `necro` deletes its cache files that are older than 7 days. Before, the result of a link that was not checked again stayed on the disk forever.
+- `necro` no longer creates an empty cache folder inside the scanned repository when the repository is reached through a link.
+- `necro scan --output` checks that the folder of the file exists before the scan starts, and names it when it does not. (#35)
+- `necro` says when it skips a file that was named but has a type it does not scan. (#37)
 
 ## [1.0.3] - 2026-12-25
 

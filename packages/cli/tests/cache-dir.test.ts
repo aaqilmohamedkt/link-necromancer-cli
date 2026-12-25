@@ -81,6 +81,17 @@ describe("openResultCache", () => {
     expect(existsSync(join(root, "sub"))).toBe(false);
   });
 
+  it("creates no folder in the scanned repository when both are reached through a link", async () => {
+    // The temporary folder of macOS is such a link.
+    await mkdir(join(root, "repo"));
+    const link = join(outside, "link");
+    await symlink(root, link, "junction");
+    const repo = join(link, "repo");
+    const cache = await openResultCache(repo, { platform: "linux", env: { XDG_CACHE_HOME: join(repo, "a", "b") }, homedir: repo }, () => undefined);
+    expect(cache).toBeInstanceOf(InMemoryCache);
+    expect(await readdir(join(root, "repo"))).toEqual([]);
+  });
+
   it("uses memory when the folder is the repository itself", async () => {
     const notices: string[] = [];
     const cache = await openResultCache(join(root, CACHE_FOLDER_NAME), { platform: "linux", env: { XDG_CACHE_HOME: root }, homedir: root }, (m) =>
