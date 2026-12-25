@@ -38,7 +38,7 @@ export class UsageError extends Error {
 }
 
 /** CLI version; kept in step with package.json by scripts/version.test.mjs. */
-export const VERSION = "1.0.1";
+export const VERSION = "1.0.4";
 
 const FORMATS: readonly ScanFormat[] = ["pretty", "json", "sarif", "markdown"];
 const FAIL_ON: readonly FailOn[] = ["vampire", "ghost", "zombie", "none"];
