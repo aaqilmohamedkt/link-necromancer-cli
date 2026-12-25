@@ -9,7 +9,7 @@
 
 import { LockError, NecroError, type Cache, type Ports } from "@link-necromancer/core";
 import { RepoError, type Git } from "@link-necromancer/core/node";
-import { UsageError, parseCommand, usage } from "./args.js";
+import { UsageError, parseCommand, usage, VERSION } from "./args.js";
 import { baselineCommand } from "./commands/baseline.js";
 import { checkCommand } from "./commands/check.js";
 import { fixCommand } from "./commands/fix.js";
