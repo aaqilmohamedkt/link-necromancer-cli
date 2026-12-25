@@ -363,7 +363,7 @@ function bestFix(fixes: readonly FixCandidate[]): FixCandidate | undefined {
 
 function fixSegs(f: PrettyFinding, c: FixCandidate | undefined, searched = true): Seg[] {
   if (!c) {
-    if (f.reasonCode === "skipped") return [{ text: "none; this link was not checked" }];
+    if (f.reasonCode === "skipped" && f.evidence.httpStatus === undefined) return [{ text: "none; this link was not checked" }];
     if (f.verdict === "unknown") return [{ text: "none; check again later or by hand" }];
     return [{ text: searched ? "no replacement found" : "not searched; run necro fix --dry-run to look for one" }];
   }
