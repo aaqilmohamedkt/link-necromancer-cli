@@ -526,8 +526,8 @@ describe("formatCheck", () => {
 
   it("lists a safe-to-apply fix before a needs-review one at equal confidence", () => {
     const f = finding("ghost", "http-404", "https://example.org/old");
-    const review = { url: "https://example.org/review-new", confidence: 0.8, source: "sitemap", autoApply: false };
-    const safe = { url: "https://example.org/safe-new", confidence: 0.8, source: "sitemap", autoApply: true };
+    const review = { url: "https://example.org/review-new", confidence: 0.8, source: "sitemap" as const, autoApply: false };
+    const safe = { url: "https://example.org/safe-new", confidence: 0.8, source: "sitemap" as const, autoApply: true };
     for (const fixes of [[review, safe], [safe, review]]) {
       const text = formatCheck(f, fixes, { color: false });
       expect(text.indexOf("safe-new")).toBeLessThan(text.indexOf("review-new"));
