@@ -20,9 +20,10 @@ import { toPosixPath } from "../src/report/paths.js";
 import type { HttpClient, HttpResponse } from "../src/ports/http.js";
 import type { DnsResolver, DnsResult } from "../src/ports/dns.js";
 import type { Finding } from "../src/types.js";
+import { cpuTimeMs } from "./support/cpu-time.js";
 
 const SIZE = 2 * 1024 * 1024;
-/** Per call. Linear code handles 2 MB in a few hundred milliseconds. */
+/** Processor time per call. Linear code handles 2 MB in a few hundred milliseconds. */
 const BUDGET_MS = 2000;
 
 function fill(unit: string, size = SIZE): string {
@@ -54,15 +55,15 @@ const SHAPES: Record<string, string> = {
 };
 
 function timed(fn: () => unknown): number {
-  const start = performance.now();
+  const start = cpuTimeMs();
   fn();
-  return performance.now() - start;
+  return cpuTimeMs() - start;
 }
 
 async function timedAsync(fn: () => Promise<unknown>): Promise<number> {
-  const start = performance.now();
+  const start = cpuTimeMs();
   await fn();
-  return performance.now() - start;
+  return cpuTimeMs() - start;
 }
 
 function echoHttp(body: string): HttpClient {

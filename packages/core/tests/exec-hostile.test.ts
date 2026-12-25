@@ -1,12 +1,13 @@
 /**
  * The detector reads untrusted text up to 2 MB. Each hostile input below must
- * be processed in about a second, which rules out backtracking blow-ups.
+ * be processed in about a second of processor time, which rules out backtracking blow-ups.
  */
 
 import { describe, it, expect } from "vitest";
 import { findCodeRuns } from "../src/exec/shell.js";
 import { findWorkflowUses } from "../src/exec/workflow.js";
 import { githubOwnerOf, isValidOwner } from "../src/exec/github-owner.js";
+import { cpuTimeMs } from "./support/cpu-time.js";
 
 const SIZE = 2 * 1024 * 1024;
 const LIMIT_MS = 1000;
@@ -59,15 +60,15 @@ describe("hostile 2 MB inputs", () => {
   it.each(inputs)("findCodeRuns and findWorkflowUses finish quickly on %s", (_name, text) => {
     expect(text.length).toBe(SIZE);
     for (const context of ["shell-block", "inline-code"] as const) {
-      const t0 = performance.now();
+      const t0 = cpuTimeMs();
       const matches = findCodeRuns(text, context);
-      const ms = performance.now() - t0;
+      const ms = cpuTimeMs() - t0;
       expect(ms).toBeLessThan(LIMIT_MS);
       for (const m of matches) expect(text.slice(m.start, m.end)).toBe(m.rawUrl);
     }
-    const t0 = performance.now();
+    const t0 = cpuTimeMs();
     const uses = findWorkflowUses(text);
-    expect(performance.now() - t0).toBeLessThan(LIMIT_MS);
+    expect(cpuTimeMs() - t0).toBeLessThan(LIMIT_MS);
     for (const m of uses) expect(text.slice(m.start, m.end)).toBe(m.rawUrl);
   });
 
@@ -77,9 +78,9 @@ describe("hostile 2 MB inputs", () => {
 
   it("owner helpers finish quickly on long strings", () => {
     const long = fill("a-");
-    const t0 = performance.now();
+    const t0 = cpuTimeMs();
     expect(isValidOwner(long)).toBe(false);
     expect(githubOwnerOf(`https://github.com/${long}/r`)).toBeUndefined();
-    expect(performance.now() - t0).toBeLessThan(LIMIT_MS);
+    expect(cpuTimeMs() - t0).toBeLessThan(LIMIT_MS);
   });
 });
