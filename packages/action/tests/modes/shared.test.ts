@@ -1,3 +1,5 @@
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { NecroError } from "@link-necromancer/core";
 import { DEFAULT_INCLUDE, RepoError, createGit, type NodePortsOptions } from "@link-necromancer/core/node";
 import type { Ports } from "@link-necromancer/core/pure";
@@ -127,6 +129,17 @@ describe("runScan", () => {
     expect(result.findings).toHaveLength(1);
     expect(result.findings[0]!.verdict).toBe("ghost");
     expect(result.findings[0]!.occurrences[0]!.file).toBe("docs/a.md");
+  });
+
+  it("names a file it cannot read as text", async () => {
+    repo = tempRepo();
+    repo.commit({ "ok.md": "text\n" });
+    writeFileSync(join(repo.dir, "wide.md"), Buffer.from("[x](https://acme.dev/x)\n", "utf16le"));
+    const unread: string[] = [];
+    await runScan(testContext({ workspace: repo.dir }), ["wide.md", "ok.md"], {}, fakeNet().ports, {
+      onUnreadFile: (file, error) => unread.push(`${file}: ${(error as Error).message}`),
+    });
+    expect(unread).toEqual(["wide.md: binary"]);
   });
 
   it("applies the line filter", async () => {

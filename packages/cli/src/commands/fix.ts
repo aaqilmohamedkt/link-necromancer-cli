@@ -83,6 +83,7 @@ export async function fixCommand(cmd: FixCommand, ctx: CommandContext): Promise<
     }
     const patch = contents.size === 0 ? "" : formatReport(findings, "patch", config, contents);
     if (patch !== "") await writeReport(patch, { stdout: ctx.deps.stdout });
+    else ctx.warn("necro: nothing to fix: the patch is empty.\n");
     return 0;
   }
 

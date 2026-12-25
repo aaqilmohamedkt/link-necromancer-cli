@@ -211,20 +211,32 @@ async function checkPathArgs(root: string, paths: readonly string[]): Promise<vo
 export async function selectCandidates(ctx: CommandContext, paths: readonly string[], config: SurfaceConfig): Promise<string[]> {
   await checkPathArgs(ctx.root, paths);
   return selectFiles(ctx.root, paths, { include: config.include, exclude: config.exclude }, ctx.git, {
-    onSkip: (file, reason) => {
-      // Every file that matches no include glob is reported as unsupported-type; that is not news.
-      if (reason === "unsupported-type") return;
-      ctx.warn(`necro: skipped ${JSON.stringify(file)}: ${SKIP_TEXT[reason]}`);
-    },
+    onSkip: (file, reason) => warnUnread(ctx, file, SKIP_TEXT[reason]),
   });
 }
 
-/** Reads a file to scan through the containment checks; throws when it is refused. */
+/** Warns that the links of `file` were not read. */
+function warnUnread(ctx: CommandContext, file: string, why: string): void {
+  ctx.warn(`necro: skipped ${JSON.stringify(file)}: ${why}`);
+}
+
+/**
+ * Bytes of a selected file, or undefined after a warning when it cannot be
+ * read as text.
+ */
+export async function readSelected(ctx: CommandContext, file: string): Promise<Buffer | undefined> {
+  const read = await readContained(ctx.root, file);
+  if (read.status === "ok") return read.content;
+  warnUnread(ctx, file, SKIP_TEXT[read.reason]);
+  return undefined;
+}
+
+/** Reads a file to scan through the containment checks; the error says why it is refused. */
 export function containedReader(root: string): (abs: string) => Promise<Buffer> {
   return async (abs) => {
     const rel = path.relative(root, abs);
     const read = await readContained(root, rel);
-    if (read.status !== "ok") throw new RepoError(`${JSON.stringify(rel)} skipped: ${read.reason}`, "INVALID_PATH");
+    if (read.status !== "ok") throw new RepoError(SKIP_TEXT[read.reason], "INVALID_PATH");
     return read.content;
   };
 }
@@ -249,6 +261,7 @@ export async function runtimeFor(ctx: CommandContext): Promise<Runtime> {
     scheduler: ctx.scheduler,
     rootDir: ctx.root,
     readFile: containedReader(ctx.root),
+    onUnreadFile: (file, error) => warnUnread(ctx, file, error instanceof Error ? error.message : String(error)),
     ...(lock !== null ? { lockReference: createLockReference(lock) } : {}),
   };
 }

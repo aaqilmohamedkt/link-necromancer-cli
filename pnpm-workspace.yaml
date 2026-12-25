@@ -6,3 +6,9 @@ allowBuilds:
   esbuild: true
 # Same virtual store folder names on Windows and Linux, so esbuild path comments in dist/ match.
 virtualStoreDirMaxLength: 60
+# Patched versions of packages that dependencies pull in. Remove a line when the dependency asks for this version itself.
+overrides:
+  # linkedom > htmlparser2 and css-select
+  domutils: "^4.1.0"
+  # @modelcontextprotocol/sdk
+  hono: "^4.13.26"

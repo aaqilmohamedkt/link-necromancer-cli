@@ -36,14 +36,14 @@ import {
   type LockObservation,
   type LockProblem,
 } from "@link-necromancer/core";
-import { nullBlameProvider, readContained, type SurfaceConfig } from "@link-necromancer/core/node";
+import { nullBlameProvider, type SurfaceConfig } from "@link-necromancer/core/node";
 import type { Command } from "../args.js";
 import { CliError } from "../errors.js";
 import type { ExitCode } from "../main.js";
 import { writeReport } from "../output.js";
 import { sanitizeTerminal } from "../pretty.js";
 import { writableTarget } from "./baseline.js";
-import { LOCK_FILE, loadLock, selectCandidates, type CommandContext } from "./prepare.js";
+import { LOCK_FILE, loadLock, readSelected, selectCandidates, type CommandContext } from "./prepare.js";
 
 type LockCommand = Extract<Command, { name: "lock" }>;
 
@@ -62,15 +62,9 @@ async function collectSelection(
   const out = new Map<string, SelectedUrl>();
   const refused = new Set<string>();
   for (const file of files) {
-    const read = await readContained(ctx.root, file);
-    if (read.status !== "ok") continue;
-    let occurrences;
-    try {
-      ({ occurrences } = await extractUrlsWithSkipped(read.content, file, blame, config));
-    } catch {
-      ctx.warn(`necro: skipped ${JSON.stringify(file)}: it could not be parsed`);
-      continue;
-    }
+    const content = await readSelected(ctx, file);
+    if (content === undefined) continue;
+    const { occurrences } = await extractUrlsWithSkipped(content, file, blame, config);
     for (const o of occurrences) {
       const key = o.canonicalUrl;
       // Never-checked URLs are recorded as unknown/skipped without network

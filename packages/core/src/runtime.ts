@@ -37,6 +37,11 @@ export interface Runtime {
    * this so the check and the read use the same open. Default: `fs.readFile`.
    */
   readFile?(path: string): Promise<Buffer>;
+  /**
+   * Called for each file whose links could not be read, with its path relative
+   * to `rootDir` (POSIX) and the error. The scan goes on without the file.
+   */
+  onUnreadFile?(file: string, error: unknown): void;
   /** Called once for each finding as soon as it is decided. */
   onFinding?(finding: Finding): void;
   /** Maximum unique URLs a scan checks; URLs past the cap are not fetched. */

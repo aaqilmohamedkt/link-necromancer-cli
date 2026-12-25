@@ -81,6 +81,14 @@ const routes = {
 };
 
 describe("scan_path", () => {
+  it("scans a folder with a file that is nested too deeply for its parser", async () => {
+    write("deep.md", `${">".repeat(10_000)} x\n\n[gone](https://acme.dev/gone)\n`);
+    write("plain.md", "[ok](https://acme.dev/ok)\n");
+    const out = await scanPath({ path: "." }, testContext(fakeNet({ routes }), { roots: [root] }), NEVER);
+    expect(out.filesScanned).toBe(2);
+    expect(out.findings.map((f) => f.canonicalUrl)).toEqual(["https://acme.dev/gone"]);
+  });
+
   it("returns counts, ordered findings and root-relative POSIX occurrences without file text", async () => {
     write(
       "docs/guide.md",

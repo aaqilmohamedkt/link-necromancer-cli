@@ -18,8 +18,8 @@ export type OccurrenceKind =
   | "image" // Markdown ![alt](url)
   | "autolink" // Markdown <url>
   | "bare-url" // regex match in any text file
-  | "html-href" // <a href>, <link href>
-  | "html-src" // <img src>, <script src>, <source src>
+  | "html-href" // <a href>, <area href>, <link href>
+  | "html-src" // resource URLs, including <video poster> and <object data>
   | "pkg-field" // package.json homepage / repository.url / bugs.url / funding
   | "code-command" // URL in a shell command that runs or installs code (code block or inline code)
   | "workflow-uses"; // GitHub Actions `uses:` in .github/workflows/*.{yml,yaml}
@@ -49,11 +49,13 @@ export interface Occurrence {
    */
   nodeRange: PatchRange;
   /**
-   * For HTML <a> elements only: byte offset of the closing `>` of the opening tag.
+   * For HTML <a> and <area> elements only: byte offset of the closing `>` of the opening tag.
    * Used by robust-links.ts to inject attributes inside the opening tag.
    * Undefined for all other node kinds.
    */
   openTagEnd?: number;
+  /** Set for a Markdown image inside a link, such as a badge. A link cannot hold a second link. */
+  insideLink?: true;
   kind: OccurrenceKind;
   linkText: string;
   /** From BlameProvider; undefined when unavailable. */

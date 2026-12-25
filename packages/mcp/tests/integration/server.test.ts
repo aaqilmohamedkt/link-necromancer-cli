@@ -209,10 +209,11 @@ describe("workspace roots", () => {
     expect(rootsRequests).toBe(1);
     roots = [path.join(tmp, "b")];
     await s.client.sendRootsListChanged();
+    // A scan under load can outlast the default wait of 1 s.
     await vi.waitFor(async () => {
       const next = (await s.client.callTool({ name: "scan_path", arguments: { path: "." } })) as CallToolResult;
       expect(next.structuredContent).toMatchObject({ counts: { ghost: 0, alive: 1 } });
-    });
+    }, { timeout: 20_000 });
     expect(rootsRequests).toBe(2);
     await s.close();
   }, 30_000);

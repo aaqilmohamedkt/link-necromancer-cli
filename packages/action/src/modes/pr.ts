@@ -31,6 +31,7 @@ import {
   loadTrustedConfig,
   runScan,
   schedulerFor,
+  warnUnread,
   writeWorkspaceFile,
 } from "./shared.js";
 
@@ -156,6 +157,7 @@ export async function runPrMode(ctx: ActionContext, deps: ModeDeps): Promise<Mod
           lineFilter: filter,
           ...(baseLock !== null ? { lockReference: createLockReference(baseLock) } : {}),
           scheduler: built.scheduler,
+          onUnreadFile: warnUnread(runner),
         })
       : { findings: [], skippedSeanceCount: 0, durationMs: 0 };
   const baselined = applyBaseline(result.findings, baseline);

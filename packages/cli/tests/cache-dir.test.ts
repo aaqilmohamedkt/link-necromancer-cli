@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { readdir } from "node:fs/promises";
+import { mkdir, readdir, symlink, utimes } from "node:fs/promises";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { DiskCache, InMemoryCache } from "@link-necromancer/core";
+import { CACHE_TTL_MS, DiskCache, InMemoryCache } from "@link-necromancer/core";
 import { CACHE_FOLDER_NAME, openResultCache, userCacheDir } from "../src/cache-dir.js";
 import { createContext } from "../src/commands/prepare.js";
 import { run } from "../src/main.js";
@@ -81,6 +81,17 @@ describe("openResultCache", () => {
     expect(existsSync(join(root, "sub"))).toBe(false);
   });
 
+  it("creates no folder in the scanned repository when both are reached through a link", async () => {
+    // The temporary folder of macOS is such a link.
+    await mkdir(join(root, "repo"));
+    const link = join(outside, "link");
+    await symlink(root, link, "junction");
+    const repo = join(link, "repo");
+    const cache = await openResultCache(repo, { platform: "linux", env: { XDG_CACHE_HOME: join(repo, "a", "b") }, homedir: repo }, () => undefined);
+    expect(cache).toBeInstanceOf(InMemoryCache);
+    expect(await readdir(join(root, "repo"))).toEqual([]);
+  });
+
   it("uses memory when the folder is the repository itself", async () => {
     const notices: string[] = [];
     const cache = await openResultCache(join(root, CACHE_FOLDER_NAME), { platform: "linux", env: { XDG_CACHE_HOME: root }, homedir: root }, (m) =>
@@ -107,6 +118,61 @@ describe("openResultCache", () => {
     expect(cache).toBeInstanceOf(InMemoryCache);
     expect(notices).toHaveLength(1);
     expect(notices[0]).toContain("LOCALAPPDATA");
+  });
+});
+
+describe("openResultCache: files of expired entries", () => {
+  const HOUR_MS = 3_600_000;
+  const LONGEST_TTL_MS = Math.max(...Object.values(CACHE_TTL_MS));
+  const hex = (n: number): string => n.toString(16).padStart(64, "0");
+
+  /** Writes `names` into `dir` with a modification time `ageMs` ago. */
+  async function writeAged(dir: string, names: readonly string[], ageMs: number): Promise<void> {
+    await writeFiles(dir, Object.fromEntries(names.map((name) => [name, "{}"])));
+    const time = new Date(Date.now() - ageMs);
+    for (const name of names) await utimes(join(dir, name), time, time);
+  }
+
+  async function open(notices: string[] = []): Promise<unknown> {
+    return openResultCache(root, { platform: "linux", env: { XDG_CACHE_HOME: outside }, homedir: root }, (m) => notices.push(m));
+  }
+
+  it("deletes entries and unfinished writes older than the longest lifetime, and keeps newer ones", async () => {
+    const dir = join(outside, CACHE_FOLDER_NAME);
+    const old = Array.from({ length: 150 }, (_, i) => `${hex(i)}.json`);
+    const recent = [`${hex(1000)}.json`, `${hex(1001)}.json.42.0123456789ab.tmp`];
+    await writeAged(dir, [...old, `${hex(2000)}.json.42.0123456789ab.tmp`], LONGEST_TTL_MS + HOUR_MS);
+    await writeAged(dir, recent, LONGEST_TTL_MS - HOUR_MS);
+    const notices: string[] = [];
+    expect(await open(notices)).toBeInstanceOf(DiskCache);
+    expect((await readdir(dir)).sort()).toEqual(recent);
+    expect(notices).toEqual([]);
+  });
+
+  it("keeps every file and folder that the cache did not name", async () => {
+    const dir = join(outside, CACHE_FOLDER_NAME);
+    const others = ["notes.json", `${hex(1)}.json.bak`, `x${hex(2)}.json`, `${hex(3).slice(1)}.json`, `${hex(10).toUpperCase()}.json`];
+    await writeAged(dir, others, 2 * LONGEST_TTL_MS);
+    const folder = `${hex(4)}.json`;
+    await mkdir(join(dir, folder));
+    await writeAged(join(dir, folder), [`${hex(5)}.json`], 2 * LONGEST_TTL_MS);
+    const time = new Date(Date.now() - 2 * LONGEST_TTL_MS);
+    await utimes(join(dir, folder), time, time);
+    await open();
+    expect((await readdir(dir)).sort()).toEqual([...others, folder].sort());
+    expect(await readdir(join(dir, folder))).toEqual([`${hex(5)}.json`]);
+  });
+
+  it("deletes nothing when the folder lies inside the scanned repository", async () => {
+    const dir = join(root, CACHE_FOLDER_NAME);
+    await writeAged(dir, [`${hex(1)}.json`], 2 * LONGEST_TTL_MS);
+    await openResultCache(root, { platform: "linux", env: { XDG_CACHE_HOME: root }, homedir: root }, () => undefined);
+    expect(await readdir(dir)).toEqual([`${hex(1)}.json`]);
+
+    // The same folder, reached through a link outside the repository.
+    await symlink(dir, join(outside, CACHE_FOLDER_NAME), "junction");
+    expect(await open()).toBeInstanceOf(InMemoryCache);
+    expect(await readdir(dir)).toEqual([`${hex(1)}.json`]);
   });
 });
 

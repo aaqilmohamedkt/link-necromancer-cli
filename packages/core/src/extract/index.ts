@@ -63,7 +63,20 @@ function looksBinary(content: Buffer): boolean {
   return content.subarray(0, 8000).includes(0);
 }
 
+/**
+ * The hits of one file. When its parser fails, for example because the nesting
+ * is deeper than the call stack, the file is read for bare URLs, so a file
+ * cannot hide its links from the check.
+ */
 function runHandler(type: FileType, src: SourceText): RawHit[] {
+  try {
+    return parseWithHandler(type, src);
+  } catch {
+    return extractBareUrls(src.text);
+  }
+}
+
+function parseWithHandler(type: FileType, src: SourceText): RawHit[] {
   const body = src.body;
   const off = src.bomLength;
   switch (type) {
@@ -74,11 +87,7 @@ function runHandler(type: FileType, src: SourceText): RawHit[] {
     case "html":
       return extractHtml(body, off, false);
     case "package-json":
-      try {
-        return extractPackageJson(body, off);
-      } catch {
-        return extractBareUrls(src.text);
-      }
+      return extractPackageJson(body, off);
     case "workflow":
       return [...extractBareUrls(src.text), ...workflowHits(src.text)].sort((a, b) => a.urlStart - b.urlStart);
     case "text":
@@ -202,6 +211,7 @@ export async function extractUrlsWithSkipped(
         linkedAt,
       };
       if (openTagEnd !== undefined) occurrence.openTagEnd = openTagEnd;
+      if (h.insideLink === true) occurrence.insideLink = true;
       if (h.execution !== undefined) occurrence.execution = h.execution;
       const skip =
         canonicalUrl === undefined || isIgnored(canonicalUrl);

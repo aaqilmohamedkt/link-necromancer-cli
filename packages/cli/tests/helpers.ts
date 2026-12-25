@@ -155,11 +155,11 @@ export async function tempDir(prefix = "necro-cli-"): Promise<string> {
   return mkdtemp(join(tmpdir(), prefix));
 }
 
-export async function writeFiles(root: string, files: Record<string, string>): Promise<void> {
+export async function writeFiles(root: string, files: Record<string, string | Buffer>): Promise<void> {
   for (const [rel, content] of Object.entries(files)) {
     const abs = join(root, rel);
     await mkdir(dirname(abs), { recursive: true });
-    await writeFile(abs, content, "utf8");
+    await writeFile(abs, content);
   }
 }
 

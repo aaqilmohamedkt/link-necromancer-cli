@@ -82,6 +82,27 @@ describe("runPrMode", () => {
     expect(api.comments[0]!.body).toContain("acme.dev/new");
   });
 
+  it("checks a link in a file that is nested too deeply for the parser, with and without lock-check", async () => {
+    const deep = `${">".repeat(10_000)} x\n\n[n](https://acme.dev/n)\n`;
+    const p = prRepo({ "a.md": "text\n" }, { "deep.md": deep });
+    const { api } = await run(p);
+    expect(api.comments[0]!.body).toContain("acme.dev/n");
+    const locked = await run(p, { lockCheck: true });
+    expect(locked.result.exitCode).toBe(1);
+  });
+
+  it("checks a changed file that .gitattributes marks as binary", async () => {
+    const p = prRepo({ "a.md": "text\n" }, { ".gitattributes": "*.md binary\n", "b.md": "[n](https://acme.dev/n)\n" });
+    const { api } = await run(p);
+    expect(api.comments[0]!.body).toContain("acme.dev/n");
+  });
+
+  it("warns about a changed file that it cannot read as text", async () => {
+    const p = prRepo({ "a.md": "text\n" }, { "wide.md": "[n](https://acme.dev/\0n)\n", "b.md": "text\n" });
+    const { runner } = await run(p);
+    expect(runner.of("warning")).toContain("Skipped wide.md: binary");
+  });
+
   it("uses merge-base with pull_request.base.sha for a head checkout", async () => {
     const p = prRepo({ "docs/a.md": OLD }, { "docs/a.md": `${OLD}[new](https://acme.dev/new)\n` }, false);
     const { net } = await run(p);

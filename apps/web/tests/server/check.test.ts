@@ -119,7 +119,10 @@ function checkRequest(body: unknown, init: { signal?: AbortSignal; headers?: Rec
 }
 
 async function events(res: Response): Promise<CheckEvent[]> {
-  const text = await res.text();
+  return parseEvents(await res.text());
+}
+
+function parseEvents(text: string): CheckEvent[] {
   return text
     .split("\n")
     .filter((l) => l !== "")
@@ -136,15 +139,32 @@ describe("POST /api/check: streaming", () => {
   it("streams one finding per target as it settles, with checkedAt, then done", async () => {
     const slow = "https://slow.example/a";
     const fast = "https://fast.example/b";
+    let finishSlow = (): void => undefined;
+    const slowAnswer = new Promise<void>((resolve) => {
+      finishSlow = resolve;
+    });
     const checkUrls = vi.fn<CheckFn>(async ([t]) => {
-      await later(t.url === slow ? 30 : 1);
+      if (t.url === slow) await slowAnswer;
       return [finding(t.url, "alive", "ok")];
     });
     const res = await createCheckHandler(deps({ checkUrls }))(checkRequest({ scanToken: token(), targets: [target(slow), target(fast)] }));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("application/x-ndjson");
     expect(res.headers.get("cache-control")).toBe("no-store");
-    const ev = await events(res);
+    // The slow target answers only after the fast one was read from the stream.
+    const reader = res.body!.getReader();
+    const decoder = new TextDecoder();
+    let text = "";
+    while (!text.includes("\n")) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+    }
+    expect(text).toContain("https://fast.example/b#");
+    expect(text).not.toContain("https://slow.example/a#");
+    finishSlow();
+    for (let r = await reader.read(); !r.done; r = await reader.read()) text += decoder.decode(r.value, { stream: true });
+    const ev = parseEvents(text);
     expect(ev.map((e) => e.type)).toEqual(["finding", "finding", "done"]);
     expect(ev[0].type === "finding" && ev[0].key).toBe("https://fast.example/b#");
     expect(ev[1].type === "finding" && ev[1].key).toBe("https://slow.example/a#");

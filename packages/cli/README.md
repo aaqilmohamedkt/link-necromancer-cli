@@ -20,17 +20,17 @@ Each finding carries a reason code, a confidence score and its evidence. Links t
 
 ## How to try it
 
-You need Node 24. Run this in the folder you want to check; it downloads the v1 release and installs nothing else:
+You need Node 24. Run this in the folder you want to check:
 
 ```sh
-npx --yes https://github.com/lucifer-135/link-necromancer/releases/download/v1/link-necromancer-cli-1.0.0.tgz scan
+npx link-necromancer scan
 ```
 
-The rest of this page writes the command as `necro`. To build it from source instead, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+To install the `necro` command, run `npm install --global link-necromancer`. The rest of this page writes the command as `necro`. To build it from source instead, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## How it works
 
-`necro` selects files, extracts the links, checks each unique URL once, and prints a report. Inside a git work tree it lists files with `git ls-files --cached --others --exclude-standard`, so `.gitignore` applies; outside one it walks the folder and never enters `.git`, `node_modules` or `.necromancer`. It reads only regular files inside the current folder, never follows a symbolic link, and skips binary files and files larger than 1 MiB.
+`necro` selects files, extracts the links, checks each unique URL once, and prints a report. Inside a git work tree it lists files with `git ls-files --cached --others --exclude-standard`, so `.gitignore` applies; outside one it walks the folder and never enters `.git`, `node_modules` or `.necromancer`. It reads only regular files inside the current folder, never follows a symbolic link, and skips binary files and files larger than 1 MiB. It names each selected file that it skips on stderr. A file that its parser cannot read, for example because of extreme nesting, is searched for plain URLs.
 
 Every request goes through an SSRF guard that refuses private and internal addresses at every redirect hop. Sites that block the check give `unknown`, never `ghost`. The séance compares the page today with its Wayback snapshot from the date the link was first committed, which git blame provides. When `links.lock` exists, drift is also measured against the page fingerprint recorded there.
 
@@ -53,7 +53,7 @@ Checks the links in the selected files and prints a report. It does not search f
 | `--no-seance` | Skip the Wayback comparison. |
 | `--no-baseline` | Show findings that `.necromancer/baseline.json` would hide. |
 
-Pretty output groups findings by verdict with `vampire` first. For each occurrence it shows `file:line:col`, the URL, the verdict, the reason code, the confidence and an `[unverified]` marker when the verdict could not be confirmed. `unknown` findings are in a separate "could not decide" group, and `alive` findings are hidden. Colour is used only when stdout is a terminal and `NO_COLOR` is not set. Reports go to stdout and diagnostics to stderr.
+Pretty output groups findings by verdict with `vampire` first. For each occurrence it shows `file:line:col`, the URL, the verdict, the reason code, the confidence and an `[unverified]` marker when the verdict could not be confirmed. `unknown` findings are in a separate "could not decide" group, and `alive` findings are hidden. Colour is used only when stdout is a terminal and `NO_COLOR` is not set. Reports go to stdout and diagnostics to stderr. See [Verdicts and reason codes](../../docs/verdicts.md) for what each verdict and reason code means and what to do about it.
 
 ### `necro fix [paths...]`
 
@@ -117,7 +117,7 @@ A finding meets the failure threshold when its verdict is at or above `failOn` (
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `$schema` | none | Ignored. |
-| `include` | `["**/*.{md,mdx,html,htm}", "**/package.json", ".github/workflows/*.{yml,yaml}"]` | Globs, relative to the current folder, that select the files to scan. |
+| `include` | `["**/*.{md,markdown,mdx,html,htm}", "**/package.json", ".github/workflows/*.{yml,yaml}"]` | Globs, relative to the current folder, that select the files to scan. |
 | `exclude` | `["**/node_modules/**", "**/.git/**", ".necromancer/**"]` | Globs that leave files out. |
 | `ignoreUrls` | `[]` | Patterns matched against the whole canonical URL. `*` matches any run of characters and everything else is literal. A matching URL is reported as `unknown` with reason `skipped`. At most 200 patterns of at most 500 characters. |
 | `seance.enabled` | `true` | Run the séance: compare a page that answers 200 and has a known link date with its Wayback snapshot from that date. |
@@ -125,7 +125,7 @@ A finding meets the failure threshold when its verdict is at or above `failOn` (
 | `seance.maxLinks` | `100` | Most links that get a séance in one scan, from 1 to 10,000. The rest are reported as skipped. |
 | `fix.minConfidence` | `0.9` | Lowest confidence of a fix that `necro fix` writes, from 0 to 1. |
 | `fix.pinDrift` | `false` | Offer a Wayback snapshot as the fix for a page whose content drifted. |
-| `fix.style` | `"replace"` | `"replace"` swaps the URL for a snapshot. `"annotate"` keeps the URL in a Markdown link and adds ` ([archived](<snapshot>))` after it. |
+| `fix.style` | `"replace"` | `"replace"` swaps the URL for a snapshot. `"annotate"` keeps the URL in a Markdown link and adds ` ([archived](<snapshot>))` after it. An image inside a link, such as a badge, gets the snapshot URL instead, because a link cannot hold a second link. |
 | `failOnMinConfidence` | `0.8` | Lowest confidence of a finding that can fail a run, from 0 to 1. |
 | `failOn` | `"vampire"` | Lowest verdict that fails a run: `vampire`, `ghost`, `zombie`, `wanderer` or `none`. |
 | `format` | `"json"` | Accepted for core. `necro` does not read it; `--format` chooses the report format. |
@@ -159,7 +159,7 @@ A repository that already has many dead links can adopt `necro` without fixing t
 necro scan --changed-since origin/main --fail-on ghost
 ```
 
-The ref is resolved to a commit first. The comparison is with the working tree, so uncommitted changes count as changed.
+The ref is resolved to a commit first. The comparison is with the working tree, so uncommitted changes count as changed. Every line of a changed file counts when git treats the file as binary.
 
 ## Environment
 
@@ -169,4 +169,4 @@ The ref is resolved to a commit first. The comparison is with the working tree, 
 | `NO_COLOR` | Turns colour off. |
 | `NECRO_DEBUG=1` | Prints the stack trace of an error. |
 
-Results are cached between runs in the user cache folder: `%LOCALAPPDATA%\link-necromancer` on Windows, `~/Library/Caches/link-necromancer` on macOS, and `$XDG_CACHE_HOME/link-necromancer` or `~/.cache/link-necromancer` elsewhere. The cache is never placed inside the scanned repository. When no such folder can be used, the run keeps its cache in memory and says so once.
+Results are cached between runs in the user cache folder: `%LOCALAPPDATA%\link-necromancer` on Windows, `~/Library/Caches/link-necromancer` on macOS, and `$XDG_CACHE_HOME/link-necromancer` or `~/.cache/link-necromancer` elsewhere. The cache is never placed inside the scanned repository. When no such folder can be used, the run keeps its cache in memory and says so once. Each run first deletes the cache files that are older than 7 days, the longest time that a result is used.

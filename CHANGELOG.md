@@ -2,7 +2,57 @@
 
 All notable changes to this project are listed here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.1] - Unreleased
+## [Unreleased]
+
+## [1.0.4] - 2026-12-26
+
+### Fixed
+
+- `necro` deletes its cache files that are older than 7 days. Before, the result of a link that was not checked again stayed on the disk forever.
+- `necro` no longer creates an empty cache folder inside the scanned repository when the repository is reached through a link.
+- `necro scan --output` checks that the folder of the file exists before the scan starts, and names it when it does not. (#35)
+- `necro` says when it skips a file that was named but has a type it does not scan. (#37)
+
+## [1.0.3] - 2026-12-25
+
+### Added
+
+- `.markdown` files are scanned by default.
+- Links in `<iframe>`, `<video>`, `<audio>`, `<embed>` and `<object>` elements, and in image maps (`<area>`), are checked.
+
+### Changed
+
+- The npm page and the README show a sample report, a table of commands or tools, and a short GitHub Action workflow.
+- Links that wait for one slow site no longer hold back the checks of other sites.
+
+### Fixed
+
+- A file that is nested too deeply for its parser is searched for plain URLs. Before, its links were left out without a message, `lock-check` in the Action failed with an error, and `scan_path` in the MCP server failed for the whole folder.
+- A selected file that cannot be read as text, such as a UTF-16 file, is named in a warning.
+- The `pr` mode of the Action and `--changed-since` also check a changed file that `.gitattributes` marks as binary.
+- `fix.style: "annotate"` no longer breaks the link around a badge.
+
+## [1.0.2] - 2026-12-25
+
+### Added
+
+- A code of conduct, and a page that explains each verdict and reason code.
+
+### Changed
+
+- The Action is now used as `lucifer-135/link-necromancer-cli/packages/action@v1`. The old address stays at 1.0.0.
+
+### Fixed
+
+- `necro fix --dry-run` says on stderr when there is nothing to fix.
+
+### Security
+
+- `domutils` 4.1.2 and `hono` 4.13.28 replace versions with known vulnerabilities. No way to reach them through Link Necromancer was found.
+
+## [1.0.1] - 2026-12-25
+
+The first version on npm.
 
 ### Added
 
@@ -31,5 +81,9 @@ First release. The file `link-necromancer-cli-1.0.0.tgz` and the Action's `v1` t
 - The GitHub Action, used as `lucifer-135/link-necromancer/packages/action@v1`.
 - The web app and the MCP server, as source code.
 
-[1.0.1]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
+[Unreleased]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
+[1.0.4]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.4
+[1.0.3]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.3
+[1.0.2]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.2
+[1.0.1]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.1
 [1.0.0]: https://github.com/lucifer-135/link-necromancer/releases/tag/v1

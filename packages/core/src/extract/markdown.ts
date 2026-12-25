@@ -176,6 +176,7 @@ export function extractMarkdown(body: string, offset = 0, mdx = false): RawHit[]
     kind: RawHit["kind"],
     linkText: string,
     parsedUrl: string = node.url ?? "",
+    insideLink = false,
   ): void => {
     const url = parsedUrl;
     const where = dest && dest.end > dest.start ? dest : literalFallback(body, url, span);
@@ -189,10 +190,11 @@ export function extractMarkdown(body: string, offset = 0, mdx = false): RawHit[]
       nodeEnd: span.end,
       kind,
       linkText,
+      ...(insideLink ? { insideLink } : {}),
     });
   };
 
-  const visit = (node: MdNode): void => {
+  const visit = (node: MdNode, insideLink: boolean): void => {
     const span = spanOf(node);
     if (span && EXCLUDED_TYPES.has(node.type)) excluded.push(span);
 
@@ -220,7 +222,7 @@ export function extractMarkdown(body: string, offset = 0, mdx = false): RawHit[]
         close !== -1 && body.charAt(close + 1) === "("
           ? parseDestination(body, close + 2, span.end)
           : undefined;
-      push(node, span, dest, "image", node.alt ?? "");
+      push(node, span, dest, "image", node.alt ?? "", node.url ?? "", insideLink);
     } else if (span && node.type === "definition") {
       const close = findCloseBracket(body, span.start, span.end);
       const dest =
@@ -238,9 +240,10 @@ export function extractMarkdown(body: string, offset = 0, mdx = false): RawHit[]
       hits.push(...inlineCodeHits(body, span));
     }
 
-    for (const child of node.children ?? []) visit(child);
+    const childInsideLink = insideLink || node.type === "link" || node.type === "linkReference";
+    for (const child of node.children ?? []) visit(child, childInsideLink);
   };
-  visit(tree);
+  visit(tree, false);
 
   hits.push(...extractBareUrls(body, excluded));
   hits.sort((a, b) => a.urlStart - b.urlStart);
