@@ -65,6 +65,10 @@ function describe(err: unknown): string {
 export async function run(argv: readonly string[], deps: CliDeps): Promise<ExitCode> {
   try {
     const cmd = parseCommand(argv);
+    if (cmd.name === "version") {
+      await write(deps.stdout, `necro ${VERSION}\n`);
+      return 0;
+    }
     if (cmd.name === "help") {
       await write(deps.stdout, `${usage()}\n`);
       return 0;
