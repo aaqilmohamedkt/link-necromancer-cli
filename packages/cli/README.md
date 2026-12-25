@@ -169,4 +169,4 @@ The ref is resolved to a commit first. The comparison is with the working tree, 
 | `NO_COLOR` | Turns colour off. |
 | `NECRO_DEBUG=1` | Prints the stack trace of an error. |
 
-Results are cached between runs in the user cache folder: `%LOCALAPPDATA%\link-necromancer` on Windows, `~/Library/Caches/link-necromancer` on macOS, and `$XDG_CACHE_HOME/link-necromancer` or `~/.cache/link-necromancer` elsewhere. The cache is never placed inside the scanned repository. When no such folder can be used, the run keeps its cache in memory and says so once.
+Results are cached between runs in the user cache folder: `%LOCALAPPDATA%\link-necromancer` on Windows, `~/Library/Caches/link-necromancer` on macOS, and `$XDG_CACHE_HOME/link-necromancer` or `~/.cache/link-necromancer` elsewhere. The cache is never placed inside the scanned repository. When no such folder can be used, the run keeps its cache in memory and says so once. Each run first deletes the cache files that are older than 7 days, the longest time that a result is used.

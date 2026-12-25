@@ -14,11 +14,15 @@
  * working directory, which is the scanned repository. When there is no
  * usable folder, when it would lie inside the scanned repository, or when it
  * cannot be created, the run uses an in-memory cache and says so once.
+ *
+ * Opening the cache deletes the files of old entries. DiskCache removes an
+ * expired entry only when it is asked for the same key again, so without
+ * this the folder would keep every page that was ever checked.
  */
 
 import { promises as fsp } from "node:fs";
 import path from "node:path";
-import { DiskCache, InMemoryCache, type Cache } from "@link-necromancer/core";
+import { CACHE_TTL_MS, DiskCache, InMemoryCache, type Cache } from "@link-necromancer/core";
 
 export const CACHE_FOLDER_NAME = "link-necromancer";
 
@@ -70,6 +74,36 @@ function where(platform: NodeJS.Platform): string {
   return "neither XDG_CACHE_HOME nor the home folder is set to an absolute path";
 }
 
+/** The names DiskCache gives to an entry and to an unfinished write. */
+const ENTRY_FILE = /^[0-9a-f]{64}\.json(?:\.\d+\.[0-9a-f]+\.tmp)?$/;
+
+/** An entry is written once, so a file older than this has expired, whatever its kind. */
+const LONGEST_TTL_MS = Math.max(...Object.values(CACHE_TTL_MS));
+
+const DELETE_BATCH = 64;
+
+/**
+ * Deletes the files of expired entries in `dir`. Only regular files that
+ * carry a name DiskCache gives are touched. The age comes from the
+ * modification time, so no entry has to be read.
+ */
+async function deleteExpiredEntries(dir: string): Promise<void> {
+  const oldest = Date.now() - LONGEST_TTL_MS;
+  const files = (await fsp.readdir(dir, { withFileTypes: true })).filter((e) => e.isFile() && ENTRY_FILE.test(e.name));
+  for (let i = 0; i < files.length; i += DELETE_BATCH) {
+    await Promise.all(
+      files.slice(i, i + DELETE_BATCH).map(async ({ name }) => {
+        const file = path.join(dir, name);
+        try {
+          if ((await fsp.lstat(file)).mtimeMs < oldest) await fsp.unlink(file);
+        } catch {
+          // Another run deleted it first or has it open. The next run tries again.
+        }
+      }),
+    );
+  }
+}
+
 /**
  * The run's result cache: a DiskCache in the user cache folder, or an
  * InMemoryCache (after one `notice`) when that folder cannot be used.
@@ -100,5 +134,10 @@ export async function openResultCache(
   // Checked again after symbolic links are resolved.
   const realDir = await realpathOr(dir);
   if (isInside(realRoot, realDir, input.platform)) return memory(inside);
+  try {
+    await deleteExpiredEntries(realDir);
+  } catch {
+    // The cleanup only saves disk space; a folder that cannot be listed must not stop the run.
+  }
   return new DiskCache(realDir);
 }

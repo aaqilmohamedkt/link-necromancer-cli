@@ -4,6 +4,10 @@ All notable changes to this project are listed here. The format is based on [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- `necro` deletes its cache files that are older than 7 days. Before, the result of a link that was not checked again stayed on the disk forever.
+
 ## [1.0.3] - 2026-12-25
 
 ### Added
