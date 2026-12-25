@@ -66,7 +66,7 @@ export async function run(argv: readonly string[], deps: CliDeps): Promise<ExitC
   try {
     const cmd = parseCommand(argv);
     if (cmd.name === "version") {
-      await write(deps.stdout, `necro ${VERSION}\n`);
+      await write(deps.stdout, `${VERSION}\n`);
       return 0;
     }
     if (cmd.name === "help") {
