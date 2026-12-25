@@ -32,8 +32,11 @@ export class WaybackSlot {
    * On `RateLimitedError`, releases the permit, waits out the exponential
    * backoff sleep (outside the permit), then retries. Non-`RateLimitedError`
    * errors propagate immediately without retry.
+   *
+   * `gate` is a second semaphore held only while `fn` runs, so neither the
+   * wait for the slot nor the gap takes one of its permits.
    */
-  async run<T>(fn: () => Promise<T>): Promise<T> {
+  async run<T>(fn: () => Promise<T>, gate?: Semaphore): Promise<T> {
     let backoffMs = INITIAL_BACKOFF_MS;
 
     while (true) {
@@ -45,6 +48,7 @@ export class WaybackSlot {
         await sleep(MIN_GAP_MS - elapsed);
       }
 
+      await gate?.acquire();
       this.lastRequestAt = Date.now();
 
       let result: T;
@@ -52,7 +56,11 @@ export class WaybackSlot {
       let rateLimitRetryAfterMs = 0;
 
       try {
-        result = await fn();
+        try {
+          result = await fn();
+        } finally {
+          gate?.release();
+        }
       } catch (err) {
         this.semaphore.release();
         if (err instanceof RateLimitedError) {

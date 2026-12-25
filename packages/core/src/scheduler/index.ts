@@ -2,8 +2,10 @@
  * Scheduler — global and per-host concurrency control.
  *
  * `Scheduler.run(host, fn)` wraps a single network attempt:
- *   - Acquires a global semaphore permit (default 16).
  *   - Acquires a per-host semaphore permit (default 2, keyed by eTLD+1).
+ *   - Then acquires a global semaphore permit (default 16). In this order, a
+ *     call that waits for its own host holds no global permit, so one slow
+ *     host cannot block the others.
  *   - For `host = 'web.archive.org'`: delegates to the process-wide
  *     WaybackSlot instead of the per-host semaphore so the 1-concurrent /
  *     2 s gap / 429-backoff policy is enforced.
@@ -47,30 +49,25 @@ export class Scheduler {
    */
   async run<T>(host: string, fn: () => Promise<T>): Promise<T> {
     if (host === WAYBACK_HOST) {
-      // Wayback traffic goes through the global semaphore AND the
-      // process-wide WaybackSlot (which has its own 1-permit semaphore
-      // plus the 2-second gap enforcement).
-      await this.globalSemaphore.acquire();
-      try {
-        return await getWaybackSlot().run(fn);
-      } finally {
-        this.globalSemaphore.release();
-      }
+      // Wayback traffic goes through the process-wide WaybackSlot (which has
+      // its own 1-permit semaphore plus the 2-second gap enforcement) AND the
+      // global semaphore.
+      return getWaybackSlot().run(fn, this.globalSemaphore);
     }
 
-    // Ordinary host: acquire global + per-host permits.
+    // Ordinary host: acquire per-host + global permits.
     const hostSemaphore = this.getOrCreateHostSemaphore(host);
 
-    await this.globalSemaphore.acquire();
+    await hostSemaphore.acquire();
     try {
-      await hostSemaphore.acquire();
+      await this.globalSemaphore.acquire();
       try {
         return await fn();
       } finally {
-        hostSemaphore.release();
+        this.globalSemaphore.release();
       }
     } finally {
-      this.globalSemaphore.release();
+      hostSemaphore.release();
     }
   }
 
