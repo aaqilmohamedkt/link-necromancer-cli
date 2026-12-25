@@ -344,7 +344,11 @@ function planFor(occ: Occurrence, fix: FixCandidate, style: "replace" | "annotat
       if (attrs) return robustLinksPlan(occ, occ.openTagEnd, fix.url, attrs);
     }
     const annotatable =
-      style === "annotate" && MARKDOWN_KINDS.has(occ.kind) && markdownShape(content, occ.nodeRange) !== "definition";
+      style === "annotate" &&
+      MARKDOWN_KINDS.has(occ.kind) &&
+      // The annotation is a link, and a link inside a link breaks the outer one.
+      occ.insideLink !== true &&
+      markdownShape(content, occ.nodeRange) !== "definition";
     if (annotatable) return annotatePlan(occ, fix.url);
   }
   return replacePlan(occ, fix.url);

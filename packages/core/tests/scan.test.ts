@@ -128,6 +128,23 @@ describe("scan", () => {
     expect(result.findings.map(key)).toEqual(["https://explode.dev/x# unknown/skipped", "https://acme.dev/y# alive/ok"]);
   });
 
+  it("names each file it could not read through Runtime.onUnreadFile", async () => {
+    const unread: string[] = [];
+    const n = net({});
+    await scan([join(root, "virtual", "docs", "bad.md"), join(root, "virtual", "good.md")], {}, n.ports, {
+      rootDir: join(root, "virtual"),
+      readFile: async (p) => {
+        if (p.endsWith("bad.md")) throw new Error("EACCES");
+        return Buffer.from("no links\n");
+      },
+      onUnreadFile: (file, error) => {
+        unread.push(`${file}: ${(error as Error).message}`);
+        throw new Error("a failing callback must not stop the scan");
+      },
+    });
+    expect(unread).toEqual(["docs/bad.md: EACCES"]);
+  });
+
   it("does not fetch URLs past maxUrls and reports them as skipped", async () => {
     const dir = join(root, "max");
     mkdirSync(dir, { recursive: true });

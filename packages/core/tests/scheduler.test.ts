@@ -283,3 +283,43 @@ describe("Scheduler — WaybackSlot integration", () => {
     expect(times[1]! - times[0]!).toBeGreaterThanOrEqual(2000);
   });
 });
+
+describe("Scheduler — a slow host does not hold back other hosts", () => {
+  it.each(["slow.example.com", "web.archive.org"])("starts another host while calls to %s wait", async (slowHost) => {
+    resetWaybackSlotForTesting();
+    const scheduler = new Scheduler({ globalConcurrency: 4, perHostConcurrency: 2 });
+    let finishSlow = (): void => undefined;
+    const slow = new Promise<void>((resolve) => {
+      finishSlow = resolve;
+    });
+    const started: string[] = [];
+    const slowCalls = Array.from({ length: slowHost === "web.archive.org" ? 1 : 10 }, () => scheduler.run(slowHost, () => slow));
+    // Archive calls that wait for the slot would sleep 2 s each, so they are only started, never finished.
+    const waiting = slowHost === "web.archive.org" ? Array.from({ length: 9 }, () => scheduler.run(slowHost, () => new Promise(() => undefined))) : [];
+    void waiting;
+    const fast = scheduler.run("fast.example.com", async () => {
+      started.push("fast");
+    });
+    for (let i = 0; i < 20; i++) await Promise.resolve();
+    expect(started).toEqual(["fast"]);
+    finishSlow();
+    await Promise.all([...slowCalls, fast]);
+    resetWaybackSlotForTesting();
+  });
+
+  it("still keeps the global limit when many hosts are ready", async () => {
+    const scheduler = new Scheduler({ globalConcurrency: 3, perHostConcurrency: 2 });
+    let running = 0;
+    let most = 0;
+    await Promise.all(
+      Array.from({ length: 30 }, (_, i) =>
+        scheduler.run(`host-${i % 5}.example.com`, async () => {
+          most = Math.max(most, ++running);
+          await new Promise<void>((resolve) => setTimeout(resolve, 1));
+          running--;
+        }),
+      ),
+    );
+    expect(most).toBe(3);
+  });
+});

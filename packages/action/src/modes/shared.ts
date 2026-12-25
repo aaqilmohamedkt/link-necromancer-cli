@@ -35,6 +35,7 @@ import {
   type SurfaceConfig,
 } from "@link-necromancer/core/node";
 import type { ActionContext } from "../runner/context.js";
+import type { Runner } from "../runner/commands.js";
 
 /** Where a trusted file is read from: a commit SHA, or the checked-out working tree. */
 export type Source = string | "worktree";
@@ -139,13 +140,25 @@ export function buildPorts(
   return { ports, scheduler };
 }
 
+/** Warns about a file whose links could not be read. */
+export function warnUnread(runner: Pick<Runner, "warning">): (file: string, error: unknown) => void {
+  return (file, error) => runner.warning(`Skipped ${file}: ${error instanceof Error ? error.message : String(error)}`);
+}
+
 /** Runs core `scan` rooted at GITHUB_WORKSPACE, reading files only through `readContained`. */
 export async function runScan(
   ctx: Pick<ActionContext, "workspace">,
   files: string[],
   config: NecroConfig,
   ports: Ports,
-  opts: { lineFilter?: Set<string>; lockReference?: LockReference; scheduler?: Scheduler; cache?: Cache },
+  opts: {
+    lineFilter?: Set<string>;
+    lockReference?: LockReference;
+    scheduler?: Scheduler;
+    cache?: Cache;
+    /** Called for each file whose links could not be read; the error message is the reason. */
+    onUnreadFile?: (file: string, error: unknown) => void;
+  },
 ): Promise<ScanResult> {
   const root = path.resolve(ctx.workspace);
   return scan(
@@ -157,9 +170,10 @@ export async function runScan(
       cache: opts.cache ?? new InMemoryCache(),
       ...(opts.scheduler ? { scheduler: opts.scheduler } : {}),
       ...(opts.lockReference ? { lockReference: opts.lockReference } : {}),
+      ...(opts.onUnreadFile ? { onUnreadFile: opts.onUnreadFile } : {}),
       async readFile(abs: string) {
         const r = await readContained(root, path.relative(root, abs), { maxBytes: MAX_FILE_BYTES });
-        if (r.status !== "ok") throw new RepoError(`skipped (${r.reason})`, "INVALID_PATH");
+        if (r.status !== "ok") throw new RepoError(r.reason, "INVALID_PATH");
         return r.content;
       },
     },

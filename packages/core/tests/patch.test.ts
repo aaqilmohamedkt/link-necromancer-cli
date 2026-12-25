@@ -388,6 +388,15 @@ describe("fix styles", () => {
     expect(twice.content).toEqual(once.content);
   });
 
+  it("annotate replaces the URL of an image inside a link, because a link cannot hold another link", async () => {
+    const text = "[![build](https://old.example.org/a)](https://ci.example.org/)\n";
+    const occs = await occurrencesOf(text, "a.md");
+    const f = finding([occs[0]!], [fix(SNAP, { source: "snapshot-pin", confidence: 0.9 })]);
+    const once = patchFile(Buffer.from(text), "a.md", [f], { style: "annotate" });
+    expect(once.content.toString()).toBe(`[![build](${SNAP})](https://ci.example.org/)\n`);
+    expect(patchFile(once.content, "a.md", [f], { style: "annotate" }).content).toEqual(once.content);
+  });
+
   it("a candidate's own style overrides fix.style", async () => {
     const text = "[p](https://old.example.org/a)\n";
     const occs = await occurrencesOf(text, "a.md");

@@ -11,6 +11,7 @@ import { makeMockBlameProvider } from "../src/ports/mocks/blame.js";
 import type { BlameProvider } from "../src/ports/blame.js";
 import type { Occurrence } from "../src/types.js";
 import type { NecroConfig } from "../src/config.js";
+import { isDocumentOccurrence } from "../src/check/service-origin.js";
 import { normalizeUrl } from "../src/normalize/index.js";
 import { hasTemplateText } from "../src/extract/template.js";
 import * as fc from "fast-check";
@@ -272,6 +273,40 @@ describe("markdown extraction", () => {
 });
 
 describe("html extraction", () => {
+  it.each([
+    ["iframe", "src"],
+    ["video", "src"],
+    ["video", "poster"],
+    ["audio", "src"],
+    ["embed", "src"],
+    ["object", "data"],
+    ["area", "href"],
+  ])("extracts the URL bytes for <%s %s>", async (tag, attr) => {
+    const url = "https://example.org/café?x=1&amp;y=2";
+    const buf = Buffer.from(`<p>你好</p><${tag} ${attr} = '${url}'></${tag}>`);
+    const occs = await extractUrls(buf, "page.html", noBlame, cfg);
+    expect(occs).toHaveLength(1);
+    assertRanges(buf, occs);
+    expect(occs[0].rawUrl).toBe(url);
+    expect(occs[0].url).toBe("https://example.org/café?x=1&y=2");
+    expect(occs[0].kind).toBe(tag === "area" ? "html-href" : "html-src");
+    expect(isDocumentOccurrence(occs[0])).toBe(tag === "area");
+    expect(occs[0].execution).toBeUndefined();
+  });
+
+  it("keeps both video URLs in source order and skips srcset lists", async () => {
+    const buf = Buffer.from(
+      '<video poster="https://example.org/cover.jpg" src=https://example.org/movie.mp4></video>' +
+        '<img srcset="https://example.org/small.jpg 1x, https://example.org/large.jpg 2x">',
+    );
+    const occs = await extractUrls(buf, "page.htm", noBlame, cfg);
+    assertRanges(buf, occs);
+    expect(occs.map((o) => o.rawUrl)).toEqual([
+      "https://example.org/cover.jpg",
+      "https://example.org/movie.mp4",
+    ]);
+  });
+
   const html = [
     "<!DOCTYPE html>",
     "<html><head>",
@@ -527,5 +562,38 @@ describe("blame and file paths", () => {
     expect(toPosixPath("docs\\guide\\a.md")).toBe("docs/guide/a.md");
     expect(toPosixPath("./a/../b/c.md")).toBe("b/c.md");
     expect(toPosixPath("a.md")).toBe("a.md");
+  });
+});
+
+describe("a file that is nested too deeply for its parser", () => {
+  const depth = 10_000;
+  const link = "https://acme.dev/hidden";
+
+  it.each([
+    ["quotes.md", `${">".repeat(depth)} x\n\n[hidden](${link})\n`],
+    ["quotes.mdx", `${">".repeat(depth)} x\n\n[hidden](${link})\n`],
+    ["deep.html", `${"<b>".repeat(depth)}x${"</b>".repeat(depth)}<a href="${link}">hidden</a>\n`],
+  ])("still gives the links of %s, as bare addresses", async (file, text) => {
+    const { occs } = await md(text, file);
+    expect(occs.map((o) => [o.canonicalUrl, o.kind])).toEqual([[link, "bare-url"]]);
+  });
+});
+
+describe("an image inside a link", () => {
+  it.each([
+    ["an inline link", "[![build](https://ci.acme.dev/b.svg)](https://ci.acme.dev/)\n"],
+    ["a reference link", "[![build](https://ci.acme.dev/b.svg)][ci]\n\n[ci]: https://ci.acme.dev/\n"],
+    ["emphasis in a link", "[**![build](https://ci.acme.dev/b.svg)**](https://ci.acme.dev/)\n"],
+  ])("is marked in %s", async (_name, text) => {
+    const { occs } = await md(text);
+    expect(occs.map((o) => [o.canonicalUrl, o.insideLink])).toEqual([
+      ["https://ci.acme.dev/b.svg", true],
+      ["https://ci.acme.dev/", undefined],
+    ]);
+  });
+
+  it("is not marked outside a link", async () => {
+    const { occs } = await md("![build](https://ci.acme.dev/b.svg)\n");
+    expect(occs[0]!.insideLink).toBeUndefined();
   });
 });

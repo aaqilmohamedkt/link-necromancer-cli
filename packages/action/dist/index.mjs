@@ -115,7 +115,7 @@ var require_cjs = __commonJS({
       let decoded;
       try {
         decoded = decodeURIComponent(hostname);
-      } catch (_a3) {
+      } catch (_a2) {
         return null;
       }
       if (FORBIDDEN_DOMAIN_CHAR.test(decoded)) {
@@ -8617,8 +8617,8 @@ var require_Readability = __commonJS({
             if (!elementToScore.parentNode || typeof elementToScore.parentNode.tagName === "undefined") {
               return;
             }
-            var innerText3 = this._getInnerText(elementToScore);
-            if (innerText3.length < 25) {
+            var innerText2 = this._getInnerText(elementToScore);
+            if (innerText2.length < 25) {
               return;
             }
             var ancestors2 = this._getNodeAncestors(elementToScore, 5);
@@ -8627,8 +8627,8 @@ var require_Readability = __commonJS({
             }
             var contentScore = 0;
             contentScore += 1;
-            contentScore += innerText3.split(this.REGEXPS.commas).length;
-            contentScore += Math.min(Math.floor(innerText3.length / 100), 3);
+            contentScore += innerText2.split(this.REGEXPS.commas).length;
+            contentScore += Math.min(Math.floor(innerText2.length / 100), 3);
             this._forEachNode(ancestors2, function(ancestor, level) {
               if (!ancestor.tagName || !ancestor.parentNode || typeof ancestor.parentNode.tagName === "undefined") {
                 return;
@@ -8747,7 +8747,7 @@ var require_Readability = __commonJS({
           var siblings = parentOfTopCandidate.children;
           for (var s = 0, sl = siblings.length; s < sl; s++) {
             var sibling2 = siblings[s];
-            var append4 = false;
+            var append3 = false;
             this.log(
               "Looking at sibling node:",
               sibling2,
@@ -8758,26 +8758,26 @@ var require_Readability = __commonJS({
               sibling2.readability ? sibling2.readability.contentScore : "Unknown"
             );
             if (sibling2 === topCandidate) {
-              append4 = true;
+              append3 = true;
             } else {
               var contentBonus = 0;
               if (sibling2.className === topCandidate.className && topCandidate.className !== "") {
                 contentBonus += topCandidate.readability.contentScore * 0.2;
               }
               if (sibling2.readability && sibling2.readability.contentScore + contentBonus >= siblingScoreThreshold) {
-                append4 = true;
+                append3 = true;
               } else if (sibling2.nodeName === "P") {
                 var linkDensity = this._getLinkDensity(sibling2);
                 var nodeContent = this._getInnerText(sibling2);
                 var nodeLength = nodeContent.length;
                 if (nodeLength > 80 && linkDensity < 0.25) {
-                  append4 = true;
+                  append3 = true;
                 } else if (nodeLength < 80 && nodeLength > 0 && linkDensity === 0 && nodeContent.search(/\.( |$)/) !== -1) {
-                  append4 = true;
+                  append3 = true;
                 }
               }
             }
-            if (append4) {
+            if (append3) {
               this.log("Appending node:", sibling2);
               if (!this.ALTER_TO_DIV_EXCEPTIONS.includes(sibling2.nodeName)) {
                 this.log("Altering sibling:", sibling2, "to div.");
@@ -9145,11 +9145,11 @@ var require_Readability = __commonJS({
        **/
       _getInnerText(e, normalizeSpaces) {
         normalizeSpaces = typeof normalizeSpaces === "undefined" ? true : normalizeSpaces;
-        var textContent4 = e.textContent.trim();
+        var textContent3 = e.textContent.trim();
         if (normalizeSpaces) {
-          return textContent4.replace(this.REGEXPS.normalize, " ");
+          return textContent3.replace(this.REGEXPS.normalize, " ");
         }
-        return textContent4;
+        return textContent3;
       },
       /**
        * Get the number of times a string s appears in the node e.
@@ -9508,11 +9508,11 @@ var require_Readability = __commonJS({
               }
               embedCount++;
             }
-            var innerText3 = this._getInnerText(node2);
-            if (this.REGEXPS.adWords.test(innerText3) || this.REGEXPS.loadingWords.test(innerText3)) {
+            var innerText2 = this._getInnerText(node2);
+            if (this.REGEXPS.adWords.test(innerText2) || this.REGEXPS.loadingWords.test(innerText2)) {
               return true;
             }
-            var contentLength = innerText3.length;
+            var contentLength = innerText2.length;
             var linkDensity = this._getLinkDensity(node2);
             var textishTags = ["SPAN", "LI", "TD"].concat(
               Array.from(this.DIV_TO_P_ELEMS)
@@ -9586,11 +9586,11 @@ var require_Readability = __commonJS({
        * @param Function determines whether a node should be removed
        * @return void
        **/
-      _cleanMatchedNodes(e, filter3) {
+      _cleanMatchedNodes(e, filter2) {
         var endOfSearchMarkerNode = this._getNextNode(e, true);
         var next = this._getNextNode(e);
         while (next && next != endOfSearchMarkerNode) {
-          if (filter3.call(this, next, next.className + " " + next.id)) {
+          if (filter2.call(this, next, next.className + " " + next.id)) {
             next = this._removeAndGetNext(next);
           } else {
             next = this._getNextNode(next);
@@ -9678,15 +9678,15 @@ var require_Readability = __commonJS({
             metadata.excerpt = paragraphs[0].textContent.trim();
           }
         }
-        var textContent4 = articleContent.textContent;
+        var textContent3 = articleContent.textContent;
         return {
           title: this._articleTitle,
           byline: metadata.byline || this._articleByline,
           dir: this._articleDir,
           lang: this._articleLang,
           content: this._serializer(articleContent),
-          textContent: textContent4,
-          length: textContent4.length,
+          textContent: textContent3,
+          length: textContent3.length,
           excerpt: metadata.excerpt,
           siteName: metadata.siteName || this._articleSiteName,
           publishedTime: metadata.publishedTime
@@ -15048,11 +15048,11 @@ var require_utils = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.enumToMap = enumToMap;
-    function enumToMap(obj, filter3 = [], exceptions = []) {
-      const emptyFilter = (filter3?.length ?? 0) === 0;
+    function enumToMap(obj, filter2 = [], exceptions = []) {
+      const emptyFilter = (filter2?.length ?? 0) === 0;
       const emptyExceptions = (exceptions?.length ?? 0) === 0;
       return Object.fromEntries(Object.entries(obj).filter(([, value]) => {
-        return typeof value === "number" && (emptyFilter || filter3.includes(value)) && (emptyExceptions || !exceptions.includes(value));
+        return typeof value === "number" && (emptyFilter || filter2.includes(value)) && (emptyExceptions || !exceptions.includes(value));
       }));
     }
   }
@@ -35974,7 +35974,7 @@ var require_fetch = __commonJS({
     function handleFetchDone(response) {
       finalizeAndReportTiming(response, "fetch");
     }
-    function fetch3(input2, init = void 0) {
+    function fetch2(input2, init = void 0) {
       webidl.argumentLengthCheck(arguments, 1, "globalThis.fetch");
       let p = Promise.withResolvers();
       let requestObject;
@@ -37004,7 +37004,7 @@ var require_fetch = __commonJS({
       }
     }
     module.exports = {
-      fetch: fetch3,
+      fetch: fetch2,
       Fetch,
       fetching,
       finalizeAndReportTiming
@@ -41369,7 +41369,7 @@ var require_undici = __commonJS({
       err.stack = stack ? `${stack}
 ${captureLines}` : capture.stack;
     }
-    module.exports.fetch = function fetch3(init, options = void 0) {
+    module.exports.fetch = function fetch2(init, options = void 0) {
       return fetchImpl(init, options).catch((err) => {
         if (currentFilename) {
           appendFetchStackTrace(err, currentFilename);
@@ -42955,7 +42955,11 @@ function entry(f) {
 }
 function bestFix(fixes) {
   let best;
-  for (const f of fixes) if (!best || f.confidence > best.confidence) best = f;
+  for (const c of fixes) {
+    if (!best || c.confidence > best.confidence || c.confidence === best.confidence && c.autoApply && !best.autoApply) {
+      best = c;
+    }
+  }
   return best;
 }
 function code(text5) {
@@ -43299,7 +43303,8 @@ function planFor(occ, fix2, style, content3) {
       const attrs = robustLinksAttributes(occ.rawUrl, fix2.url);
       if (attrs) return robustLinksPlan(occ, occ.openTagEnd, fix2.url, attrs);
     }
-    const annotatable = style === "annotate" && MARKDOWN_KINDS.has(occ.kind) && markdownShape(content3, occ.nodeRange) !== "definition";
+    const annotatable = style === "annotate" && MARKDOWN_KINDS.has(occ.kind) && // The annotation is a link, and a link inside a link breaks the outer one.
+    occ.insideLink !== true && markdownShape(content3, occ.nodeRange) !== "definition";
     if (annotatable) return annotatePlan(occ, fix2.url);
   }
   return replacePlan(occ, fix2.url);
@@ -45369,6 +45374,9 @@ function replaceCodePoint(codePoint) {
   }
   return codePoint;
 }
+function codePointToString(codePoint) {
+  return codePoint - 1 >>> 0 < 127 || codePoint - 160 >>> 0 < 55136 ? String.fromCharCode(codePoint) : String.fromCodePoint(replaceCodePoint(codePoint));
+}
 
 // ../../node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/generated/decode-data-html.js
 var htmlDecodeData = ["Q=¨`p0AEligMPacutebrevecircyfrgravelphamacrndogonpfpplyFunctionringscrsigntildeumlBackslashrvwedcyecausernoullistafropfrevescrumpeqCHcyOPYacutepitalDifferentialDyleyscaronedilirconintdotedillanterDotfrhiircleDotMinusPlusTimeslockwiseContourIntegralseCurlyDoubleQuoteQuoteolonengruentinttourIntegralpfroductunterClockwiseContourIntegralrossscrupCapDDotrahdJcyScyZcyaggerrrshvcaronyeltafriacriticalAcuteDotubleAcuteGraveTildemondfferentialDopftDotEqualubleContourIntegralDotwnArrowLeftArrowRightArrowTeeongLeftArrowRightArrowRightArrowRightArrowTeeUpArrowDownArrowVerticalBarwnArrowBarUpArrowBreveLeftRightVectorTeeVectorVectorBarRightTeeVectorVectorBarTeeArrowarrowscrtrokENGTHacutecaronircydotfrgravelementmacrptySmallSquareVerySmallSquareogonpfpsilonqualTildeilibriumscrimtaumlxistsponentialEFcyfrilledSmallSquareVerySmallSquareopfrAlluriertrfscrGJcyTammadbrevecedilircydotfrgopfreaterEqualLessFullEqualGreaterLessSlantEqualTildescrtHARDcyacektcircfrilbertSpaceopfrizontalLinescrtrokumpDownHumpEqualIEcyJligOcyacutecircydotfrgravemacrginaryIpliesntegralrsectionvisibleCommaTimesogonpftascrtildeukcymlJcircyfropfscrercyukcyKHcyJcyappacedilyfropfscrLJcyTacutembdangplacetrfrrcaronedilyeftAngleBracketrrowBarRightArrowCeilingDoubleBracketwnTeeVectorVectorBarFloorRightArrowVectorTeeArrowVectorriangleBarEqualUpDownVectorTeeVectorVectorBarVectorBararrowrightarrowssEqualGreaterFullEqualGreaterLessSlantEqualTildefrleftarrowmidotongLeftArrowRightArrowRightArrowleftarrowrightarrowrightarrowpfwerLeftArrowRightArrowscrhtroktMapcyediumSpacellintrffrinusPlusopfscruNJcyacutecaronedilyegativeMediumSpaceThickSpacenSpaceVeryThinSpacestedGreaterGreaterLessLesswLinefroBreaknBreakingSpacepftCongruentupCapDoubleVerticalBarElementqualTildexistsGreaterEqualFullEqualGreaterLessSlantEqualTildeHumpDownHumpEqualLeftTriangleBarEqualssEqualGreaterLessSlantEqualTildeNestedGreaterGreaterLessLessPrecedesEqualSlantEqualReverseElementightTriangleBarEqualSquareSubsetEqualpersetEqualubsetEqualcceedsEqualSlantEqualTildepersetEqualTildeEqualFullEqualTildeVerticalBarscrtildeuOEligacutecircydblacfrgravemacregaicronopfpenCurlyDoubleQuoteQuoterscrlashtildemesumlverBarraceketParenthesisPartialDcyfrhiilusMinusoincareplanepfrecedesEqualSlantEqualTildeimeoductportionalscriQUOTfropfscrRBarrEGacutengrrtlcaronedilyeverseElementquilibriumUpEquilibriumfrhoightAngleBracketrrowBarLeftArrowCeilingDoubleBracketwnTeeVectorVectorBarFloorTeeArrowVectorriangleBarEqualUpDownVectorTeeVectorVectorBarVectorBararrowopfundImpliesrightarrowscrhuleDelayedSHCHcycyOFTcyacutecaronedilircyfrhortDownArrowLeftArrowRightArrowUpArrowigmamallCircleopfqrtuareIntersectionSubsetEqualpersetEqualUnionscrtarubsetEqualcceedsEqualSlantEqualTildehThatmpersetEqualsetTHORNRADESHcycyabucaronedilyfrhereforetaickSpacenSpaceildeEqualFullEqualTildeopfripleDotscrtrokUacuterrocirbrcyevecircydblacfrgravemacrnderBarraceketParenthesisionPlusogonpfpArrowBarDownArrowDownArrowEquilibriumTeeArrowarrowdownarrowperLeftArrowRightArrowsilonringscrtildeumlVDashbarcydashleerbarticalBarLineSeparatorTildeyThinSpacefropfscrvdashWcircedgefropfscrXfriopfscrYAcyIcyUcyacutecircyfropfscrumlZHcyacutecaronydoteroWidthSpacetafropfscraacutebrevecEdircuteyeligfrgravelefsymphphamacrlgpndanddslopevgelemsdaabcdefghrtvbdsphtzarrogonpfpEacireidosproxeqringscrtympeqtildeumlwconintintbNotackcongepsilonprimesimeqrveewedgebrktbrkcongydquoecausemptyvpsirnoutahweenfrigcapircupodotplustimessqcuptartriangledownupuplusveewedgekarowlacklozengesquaretriangledownleftrightnkk12434ocknequivotopfttomwtiexDLRlrHDUduULRlrVHLRhlrboxdLRlrhDUduminusplustimesuLRlrvHLRhlrprimerevevbarscremiimeolbhsubulletmpEeqcacutepandbrcupcapupdotsretoncapsronedilircupssmdotedilmptyvnterdotfrhcyeckmarkiirEceqlearrowleftrightdRSastcircdashefnintmidscirlubsuitoloneqmmatpfnlementxesngdotintpfrodysrrarrossscrubepetdotudarrlreprsclarrppbrcapcapupdotorsrarrmlyeqprecsuccveewedgerenvearrowleftrightveewedwconintintylctydArrHaraggerlethrrshvbkarowlaccaronydaggerrrotseqegltamptyvfishtrharlriamondsuitsegammasinvideontimesonxjcylcornropollarpfteqdotminusplussquareublebarwedgewnarrowdownarrowsharpoonleftrightrbkarowcornropscryoltroktdotrifuarrharwanglezcyigrarreDDototacutestercaronircolonydotefDotrgravesdotlinterslsdotmacrptysetvsp134ngspogonpfparsllussilonvqcircolonsimlantgtrlessualsestivDDvparslrDotarrscrdotimtahumlroxclistpectationonentialefallingdotseqcyemalefiligligligriligjliglatligtnsnofopfrallkvpartintrac123456823534584556878slownscrgElacutemmadpbrevecircydotelqqslantsccdotollesfrggimeljcylEajnEapproxeqqsimopfravescrimeltccirdotlParquestrapproxrrdoteqlessqlesslesssimvertneqqnEhArrairsplfmiltrdcyrcirwbarcirceartsuitlliprconfrksearowwarowoarrmthtokleftarrowrightarrowpfrbarscrlashtrokybullpheniacutecircyecyxclffrgraveiiintntnfinotajligmacrgelinepartthofpedncarefintieodottcalegersrcallarhkprodocygonpftaprodquestscrinEdotsvvtildeukcymljcircyfrmathopfscrercyukcykappavcedilyfrgreenhcyjcyopfscrlAarrrrtailBarrEgHaracuteemptyvgranmbdangdlepquorrbfsfshklpplsimtltailesbarrbrkracekkeslducaronedililubydcaquorrdharusharsheftarrowtailharpoondownupleftarrowsrightarrowsharpoonssquigarrowthreetimesgqqslantsccdotorgessapproxdoteqgtrqgtrgtrsimfishtloorrgEhardulblkjcylarrcornerhardtrimidotoustachenEapproxeqqsimoangrrbrkngleftarrowrightarrowmapstorightarrowoparrowleftrightparflustimeswastbarzengefparltrarrcornerhardmtrisaquocrhimegqbuortroktccirdothreeimeslarrquestrPariefurdsharuharvertneqqnEmDDotacrletesepstodownleftuprkercommaydasheasuredanglefrhoicrodastcirdotnusbdulcpdrnplusodelspfpscrtposultimapmapnGgtvLeftarrowrightarrowltvRightarrowVDashdashablacutengpEidosproxturalsbspumpecapronedilongdotupydasheArrarhkrowdotquivsearimxistsfrgEeqqslantssimtrhArrarrparisdvjcylArrEarrdreftarrowrightarrowqqslantsssimtriemidopftinEdotvabcnivabcparallelsltolintrcueeceqrArrarrcwightarrowtriesccueerhortmidparallelimeqmidparqsubepeubEeseteqqcceqpEeseteqqtglildelgrianglelefteqrightequmerospvDashHarrapdashgetinfinlArretrierArrtriesimwArrarhkrownearoSacutestcircydashblacivotsoldeligfcirrgonravethbarmintlarrcirrossinetmacregaicrondnusopfparerplusrarrderoffmigoforslopevscrlasholtildemesasumlvbarparallelsimltcyercntiodmilptenkfrhivmmatoneitchforkvlanckhkvusacirbcirdouemnsimtwomointintpfundrEapcueecapproxcurlyeqeqnapproxeqqsimsimimesnEapsimodfalarlinesurfptosimurelscriuncspqfrintopfprimescruaternionsintesteqotrAarrrrtailBarrHaraceutedicemptyvngdelequorrapbfscfshklpplsimtlwtailionalsbarrbrkracekkeslducaronedililubydcaldharquorshealinepartsctgfishtloorrhardulovightarrowtailharpoondownupleftarrowsharpoonsrightarrowssquigarrowthreetimesngsingdotseqlarrharmmoustachenmidoangrrbrkparflustimespargtpolintrarrsaquocrhqbuorthreeimesriefltriuluharxsacutebquocEaproncueedilircnEapsimpolintsimydotbeeArrarhkrowctmiswartminusnxtfrownharpchcyyortmidparallelyigmafvmdoteqgElEneplusrarrlarrmallsetminusshpeparslidletesoftcylbarpfpadesuitrqcapsupssubeseteqpesetequareffrarrscretmnmiletarftarfraightepsilonphinsubEdotedotmultnEeplusrarrseteqqneqqimubpccapproxcurlyeqeqnapproxeqqsimsimmngp123EdotsubedothsolublarrmultnEeplusseteqqneqqimubpwArrarhkrownwarzligtargetubrkcaronedilydotelrecfrhere4foretasymvickapproxsimnspkapsimornildemesbardntoeapbotcirforksaprimeradeiangledownlefteqqrighteqdoteminusplussbtimepeziumscryhcytrokwixtoheadleftarrowrightarrowuArrHaracuterrbrcyevecircydarrblacharfishtrgraveharlrblklcornerroptrimacrlogonpfparrowdownarrowharpoonleftrightlussihlonuparrowsrcornerropingtriscrtdotilderifuarrmlwanglevArrBarvDashangrtrepsilonkappanothingphiiroptorhosigmaubsetneqqpsetneqqthetariangleleftrightcydasheebareqlliprbartfrltrinsubpopfproprtriscrubnEepnEezigzagwcircedbargeqierpfropfpreathscrxcapircupdtrifrhArrarrilArrarrmapnisodotpflustimerArrarrscrqcupuplustriveewedgeyacuteycircyenfricyopfscrucymlzacutecaronydoteetrftafrhcyigrarropfscrwjnjC(D%D($(D'%$$ED($'$'$%$'%E$/D'$F%'D(D&#,%%&&$%$)%+%%$E$F$'$&$(#'D&$(%$&4%($(E'%&%($&$)%*$%$%$+)()')($:&5-($'($%*&&&/%%&)%@$'$F$%&&#%%)$&$&$&$(%%%&$(%$$%&%$E$2.&0,.(.(&'%.$F%$&&&(%6)&+*),---&*/1---)-.&)*+,).%*,&,*'('2+,+)1&'1,)2&'&*('($F%'#&D%D($(E&%$$&$ED($)$'%1(2$'%E$)$'((&+$&%%$%D&$(%-#&$E$3)2$F%'%+$&#'D$$'($$($(%&%$$&$E$$$F$./'*,***'*-*($F$$#)$'%$$'$%$.$&%/$&%'$.'(#'$'$&D(D'%$$&$%D($$%&&*%($%&('+%/,($'%E%%$&$($'E%#(%$$E$F$F%'$'#'$&$'$(%$$E$F$F#'D$$(%'%%%+%%$(%'%$$2(',&,-'*'0).+)1&'('-,)'&*(*)(*/&/('/),))/&')-&'('-%1','*'''-'($E$$%+$($/+-'-',+-'-%E%/(-$&%$%'$$#&$%$-%*$E$+$F$&$$#'$($(%'%$$5+-.)+0%5)+%($E$)%1%%%$&,'(&4&*''+H'(&*-(-L-J-'-M-(&O*H&/2F2((%*(***G*M*(&W,K&+.H.-&1'/3F3(&O2(.I4('H,(().H.-.H(I.(&(+(+,+(&.$FD($$#(D(D'%$$($ED($'%&%($F$6,($$$FE'D(&&D&$)('+&'.#+$%$E$%$$$+$/%%$$%)+(+-+(%&%(&*-%$F%$C'$E$&$F#(D%$(%%%%'%$(%'%$$$%/+-*0$%$%$3)'-&-,(*(0*.,)2&(((&+(+))*0&0((/*,*)0&().&(($&%-$-$&%$$-#)%%$($($$%'%'%&%$$E$0(,(-(*$'$-$F$&%')/))/(+)1()($F$&$%&&)(%)+(+-+(&(%$%$&(+(&&C($'$'%%$%%$$(%'%$$E$+&%%K&)$'(((,(($F$+$F%'C)%%''$'&&D'%$$($ED($'$*)',&(.%&('$'%E$)*&*,%,%.%&((%(%,%/(-%%'&$'$F$(D&#($&$%$'($$%%'&$'*+'+,+(&-$E$F$F$(#($'$E$F$F#F$$$F$F#'$&$&D($'%$$E$F$F$&#'$($(%$$&$0%%$%$&$FC)$($$%D%$E&E&%$D'$$%DD($)&%%&$'&%E$$%&&&$&(&$%$&$&%&&)%*$*$*$*$*$*$*$&%(%*$&&'$&'$'%E$$%$%'%$%%%%%')%D'$F%$%&(%D(D&$*%&#'$*'*'('&*%%'&&)%$&''$'%$$'$()$%(%&%'%%&$&'$E$('&'%&''''(&('&&/.%&(&&&($($.()(+0'0'0(&%%&'$&%%&$E&G%%$F%$&&%'%&'$'$'$&$'$'$'$'$&%'$'$'$&$'$'$'$'$'$'$&&&%'$'$'$&$'$'$'$'$&(&'&(&%'$'$'$&$'$'$'$'$'$'$$($'E'$F%&%%'$%%'$''$&'%%%'$'$($#)%$&&&(&&'%&&&D%&&%$'&&E'%&%&(%$&D'%(E%'($E$&%&('%$$%&$&$'%'..()%*$*&*'*'&$&(&&&'$'(&$'($)$%&($&$'%'))&%%'&&&%E&&F$'%$'%&$F%%'$&$'$$'$))$%&&%%')$%$&(&&'%&&&%&D%')$&+*'(&((F&&.-(%&%&$*%&$(#'$&$(%'%%%%'$$)%&$(%$$$%(&%%(D%%&%($(%D$''$$&'&*''$%$%(%&%$F&)*&&$&$(&&$(%E%$&%(&&(&'&)%/%*'-'..($*%'&&$F&$%%%'$'%%'$$'%&$)$&%)#(%%D(%'$(%%G$%'%$$&$$$'%D$$E'%$&&$$%)%$%$&&$'%&(&($%%'%($$%%%$'%E$&'%%&%%'&'$$(&'%&&**'%'&&&%(%%)$'%&$&%&%%$%E$D&%%$&%&%,&,#0$%$($(%&&&%D$'$G$&%&%&$&$F%'&$'$$*D(($H$($($($'%($G%($($'%'%($'%&%%&$F#%%$$(%&($%$$($'%$$&$$%$%$&$&(%$&%&&)$*$&D'%$E$$%$$'$&$$%$%$%$$%%%''%$&$'$%&$F$'$&%%'$'$D$%%&%%&%'%(%*'%&&&)((&'&&$K%E#'$(%%%'%'&$'&'$$&$'$()&%'%'$E$*&($'%'%.'-%E%'$F%'%'$(%'C)$$E&%$$&E&$%%DD($$%'&%%'%&$'$'&%''''&%%%%&$$%'%&(&%'%$&&&(''&(&'$&%&%E%%$'D($F%%'$'&'$($'$$$%'$'E%#(%$$E$'$F$F%'$'#(($$(%$$E$($&$&$F$F#(%%%'$'$$%$$&$(%)%'%'%%'$'%%$E&%%'$(%'%'%'%'%'&'%%$&&&$'D$'%&%'($&%'&)$$(%'&%%%%$$&%&($%(&(%%$$%*,''..%'-'-1$,+,-'-%$%$&$&(%$&%&&)$*$&D'%&*'&'()''&'&$(%'%D$$%$$''$($%&$&$$%&%)%'%&$(%')'$%%%''%$&$'$%&$'&%%&%.+-')'-%.,(%&&D&&%(%'&&%$&'&$$&'%$'%)%&($%$%&$(%E%$%%'$'$%%&%($%'D$%%&%%&%'%'%'%(%'&$'$'$$*&'$K%E#(D&%%&$'&%$&&)')')%%'$(%$$'$/$E$%D'%$&&&&F&%&($($)$$&%%$($(%E$$$F%'$$%)%&#F%D&D$,(-%D%D&D$-$(%'$'%'%E%$&D&E&%&'%&(%*$D&%F(D$&&&%'%&(F%%%$$'$$%&%''$(%%F%'%'&E%')$$E$E%$&$'D'H&D%&%$&$$'%&%&$$%$&$%$$&$'%D%&%%%$&*(-&$'D'H&D'$%&%$&%($$&$FE$&%(D(F(%)$)$&%(%)$)$$&'('E'D%(%$&&&D'$(E$'%&(D(D%,%&($$%&&&D&D%*)+%%'$($%&%&%((%%%'D'$'F*%,D&%(E&$'D'$'F*%,D$&E'%%%.0%,(1%$$%$&&&%$(%'%E%'%E&D%(%'&D&D'F%'&G%F$'%''$(%%'#%D(%%$&G$%$$'%'%%%%%'$'$'%D$&E'%$$'%$$&$'%&&'%&%$$'%&%(&$&&$F$&%&%&$$%&%$&%(%F$F$%'%%%(%$$&E'%%D(&&)%D&$'#&F$''&&'$&$$%$(&&&&&$&'$E$%&$%'%&$$%*%$$()$'%%%'''$'&'%($'$G%'&'&$$$*%EE&$$%$%%%&%$&$')'*'%'*(&(&'&%&($%%&%&&%%&(''''&$'%%&%'$F%$$(#F$&$F$($F$-'&%&(%E%#(%%%'$'$&$F&&%&%)%%'$'$'%E&%%'%'$(%'$'%'%'%'%'&'%'$%'&%('$'%&%'($&%'&)$$(%'&%%%%$$&%(%&($%%$&'&'''$%%E$$(%'%D$''$($%$&$$,-'(./%(-,+(.(-(-%%%-$'%&%$$()'$'$'&%%&%&&D&&%($&'%%)$'$(%E%$%%&%($$(%'%%'$'$''$)$$#)$'$$%$%%&&%&%$&&%&%%&%&&%)%&%$$&'$'$$'%''$(%E%%%%'%)'$%%$E&&$'%'&$%)(+E$$'($($%$&&&$'$&$'$&$'$&%&'&'$'$/&&%)%%&%%$&$'D$(%$&$'%%E$()&&$$'(D&%(D%&($(&+%'$($(&+%%$&&($&$$'$F%'%'%'$&'$%0+&&%$%&$&&&$'&&'&%'$&'&'&&)%+$)&,$'%'%($%%')'*'%'*(&(&'&%$%%%$F$F$F$&$&&'&&$'&&'(%&'&'&%'$&'&&)%+$)&,$'%'%($$'%''$(%%'D'#)%$$&$(%'%$$&$($E$(('&%(&($%,(&&&%&&&E&$'E&($)%($%%$&%$&&&&&D'&%%$($'%)+'+'/%+$+(0%&&&$&(&'&%&'%)$F&$%&%'$'%1*-#'$&D(%%$'&&D'%$$'%'%&$(%DD($''$%&$()%&&%&$'E$$'%E$)%,%.,(%&%%'$'&%+$()%&&%&%&$F$'%'%%'$$'E%$)#'$&'$$'$(%+&(&*&&'$'(&$'%&('K/D(J/D&('..($%$'$%&&&%%'%'&$$E$'$G'D$F$'$'$F%G(D&F(D$)#($(&%($%'$E$F$$$$%'$F#'%&%%$'$E$'%&$$$'%&$&$&$'%E&&%'$'%&$F%'$(%&$&$(C)&$$'%$D%$E$&$F$F$&E%#)$(%$$&$(%%$E$&$)$F$F$%%%0@0000H8H40H000047P00P@001000@0B0HP@:H9T8P000LB8d@800@I0<110000QQ8400P10030005940@410020000Q02000@0200000@P0101@8000440400000000808000000000@00000000P`0000000040400@0004<000000000008000030000000000P020T400020@0@00000000000000000000000000P0000000400400000400220080000100000000000000000P000000000000P000000@00402000000000@00000000000000000000040000000000000", 'Æ&ÁĂÂА𝔄ÀΑĀ⩓Ą𝔸⁡Å𝒜≔ÃÄ∖⫧⌆Б∵ℬΒ𝔅𝔹˘ℬ≎Ч©Ć⋒ⅅℭČÇĈ∰Ċ¸·ℭΧ⊙⊖⊕⊗∲”’∷⩴≡∯∮ℂ∐∳⨯𝒞⋓≍ⅅ⤑ЂЅЏ‡↡⫤ĎД∇Δ𝔇´˙˝`˜⋄ⅆ𝔻¨⃜≐∯¨⇓⇐⇔⫤⟸⟺⟹⇒⊨⇑⇕∥↓⤓⇵̑⥐⥞↽⥖⥟⇁⥗⊤↧⇓𝒟ĐŊÐÉĚÊЭĖ𝔈È∈Ē◻▫Ę𝔼Ε⩵≂⇌ℰ⩳ΗË∃ⅇФ𝔉◼▪𝔽∀ℱℱЃ>ΓϜĞĢĜГĠ𝔊⋙𝔾≥⋛≧⪢≷⩾≳𝒢≫Ъˇ^Ĥℌℋℍ─ℋĦ≎≏ЕĲЁÍÎИİℑÌℑĪⅈ⇒∬∫⋂⁣⁢Į𝕀ΙℐĨІÏĴЙ𝔍𝕁𝒥ЈЄХЌΚĶК𝔎𝕂𝒦Љ<ĹΛ⟪ℒ↞ĽĻЛ⟨←⇤⇆⌈⟦⥡⇃⥙⌊↔⥎⊣↤⥚⊲⧏⊴⥑⥠↿⥘↼⥒⇐⇔⋚≦≶⪡⩽≲𝔏⋘⇚Ŀ⟵⟷⟶⟸⟺⟹𝕃↙↘ℒ↰Ł≪⤅М ℳ𝔐∓𝕄ℳΜЊŃŇŅН​​​​≫≪\n𝔑⁠ ℕ⫬≢≭∦∉≠≂̸∄≯≱≧̸≫̸≹⩾̸≵≎̸≏̸⋪⧏̸⋬≮≰≸≪̸⩽̸≴⪢̸⪡̸⊀⪯̸⋠∌⋫⧐̸⋭⊏̸⋢⊐̸⋣⊂⃒⊈⊁⪰̸⋡≿̸⊃⃒⊉≁≄≇≉∤𝒩ÑΝŒÓÔОŐ𝔒ÒŌΩΟ𝕆“‘⩔𝒪ØÕ⨷Ö‾⏞⎴⏜∂П𝔓ΦΠ±ℌℙ⪻≺⪯≼≾″∏∷∝𝒫Ψ"𝔔ℚ𝒬⤐®Ŕ⟫↠⤖ŘŖРℜ∋⇋⥯ℜΡ⟩→⇥⇄⌉⟧⥝⇂⥕⌋⊢↦⥛⊳⧐⊵⥏⥜↾⥔⇀⥓⇒ℝ⥰⇛ℛ↱⧴ЩШЬŚ⪼ŠŞŜС𝔖↓←→↑Σ∘𝕊√□⊓⊏⊑⊐⊒⊔𝒮⋆⋐⋐⊆≻⪰≽≿∋∑⋑⊃⊇⋑Þ™ЋЦ	ΤŤŢТ𝔗∴Θ   ∼≃≅≈𝕋⃛𝒯ŦÚ↟⥉ЎŬÛУŰ𝔘ÙŪ_⏟⎵⏝⋃⊎Ų𝕌↑⤒⇅↕⥮⊥↥⇑⇕↖↗ϒΥŮ𝒰ŨÜ⊫⫫В⊩⫦⋁‖‖∣|❘≀ 𝔙𝕍𝒱⊪Ŵ⋀𝔚𝕎𝒲𝔛Ξ𝕏𝒳ЯЇЮÝŶЫ𝔜𝕐𝒴ŸЖŹŽЗŻ​Ζℨℤ𝒵áă∾∾̳∿â´аæ⁡𝔞àℵℵαā⨿&∧⩕⩜⩘⩚∠⦤∠∡⦨⦩⦪⦫⦬⦭⦮⦯∟⊾⦝∢Å⍼ą𝕒≈⩰⩯≊≋\'≈≊å𝒶*≈≍ãä∳⨑⫭≌϶‵∽⋍⊽⌅⌅⎵⎶≌б„∵∵⦰϶ℬβℶ≬𝔟⋂◯⋃⨀⨁⨂⨆★▽△⨄⋁⋀⤍⧫▪▴▾◂▸␣▒░▓█=⃥≡⃥⌐𝕓⊥⊥⋈╗╔╖╓═╦╩╤╧╝╚╜╙║╬╣╠╫╢╟⧉╕╒┐┌─╥╨┬┴⊟⊞⊠╛╘┘└│╪╡╞┼┤├‵˘¦𝒷⁏∽⋍\\⧅⟈••≎⪮≏≏ć∩⩄⩉⩋⩇⩀∩︀⁁ˇ⩍čçĉ⩌⩐ċ¸⦲¢·𝔠ч✓✓χ○⧃ˆ≗↺↻®Ⓢ⊛⊚⊝≗⨐⫯⧂♣♣:≔≔,@∁∘∁ℂ≅⩭∮𝕔∐©℗↵✗𝒸⫏⫑⫐⫒⋯⤸⤵⋞⋟↶⤽∪⩈⩆⩊⊍⩅∪︀↷⤼⋞⋟⋎⋏¤↶↷⋎⋏∲∱⌭⇓⥥†ℸ↓‐⊣⤏˝ďдⅆ‡⇊⩷°δ⦱⥿𝔡⇃⇂⋄⋄♦♦¨ϝ⋲÷÷⋇⋇ђ⌞⌍$𝕕˙≐≑∸∔⊡⌆↓⇊⇃⇂⤐⌟⌌𝒹ѕ⧶đ⋱▿▾⇵⥯⦦џ⟿⩷≑é⩮ě≖ê≕эėⅇ≒𝔢⪚è⪖⪘⪙⏧ℓ⪕⪗ē∅∅∅   ŋ ę𝕖⋕⧣⩱εεϵ≖≕≂⪖⪕=≟≡⩸⧥≓⥱ℯ≐≂ηðë€!∃ℰⅇ≒ф♀ﬃﬀﬄ𝔣ﬁfj♭ﬂ▱ƒ𝕗∀⋔⫙⨍½⅓¼⅕⅙⅛⅔⅖¾⅗⅜⅘⅚⅝⅞⁄⌢𝒻≧⪌ǵγϝ⪆ğĝгġ≥⋛≥≧⩾⩾⪩⪀⪂⪄⋛︀⪔𝔤≫⋙ℷѓ≷⪒⪥⪤≩⪊⪊⪈⪈≩⋧𝕘`ℊ≳⪎⪐>⪧⩺⋗⦕⩼⪆⥸⋗⋛⪌≷≳≩︀≩︀⇔ ½ℋъ↔⥈↭ℏĥ♥♥…⊹𝔥⤥⤦⇿∻↩↪𝕙―𝒽ℏħ⁃‐í⁣îие¡⇔𝔦ìⅈ⨌∭⧜℩ĳīℑℐℑı⊷Ƶ∈℅∞⧝ı∫⊺ℤ⊺⨗⨼ёį𝕚ι⨼¿𝒾∈⋹⋵⋴⋳∈⁢ĩіïĵй𝔧ȷ𝕛𝒿јєκϰķк𝔨ĸхќ𝕜𝓀⇚⇐⤛⤎≦⪋⥢ĺ⦴ℒλ⟨⦑⟨⪅«←⇤⤟⤝↩↫⤹⥳↢⪫⤙⪭⪭︀⤌❲{[⦋⦏⦍ľļ⌈{л⤶“„⥧⥋↲≤←↢↽↼⇇↔⇆⇋↭⋋⋚≤≦⩽⩽⪨⩿⪁⪃⋚︀⪓⪅⋖⋚⪋≶≲⥼⌊𝔩≶⪑↽↼⥪▄љ≪⇇⌞⥫◺ŀ⎰⎰≨⪉⪉⪇⪇≨⋦⟬⇽⟦⟵⟷⟼⟶↫↬⦅𝕝⨭⨴∗_◊◊⧫(⦓⇆⌟⇋⥭‎⊿‹𝓁↰≲⪍⪏[‘‚ł<⪦⩹⋖⋋⋉⥶⩻⦖◃⊴◂⥊⥦≨︀≨︀∺¯♂✠✠↦↦↧↤↥▮⨩м—∡𝔪℧µ∣*⫰·−⊟∸⨪⫛…∓⊧𝕞∓𝓂∾μ⊸⊸⋙̸≫⃒≫̸⇍⇎⋘̸≪⃒≪̸⇏⊯⊮∇ń∠⃒≉⩰̸≋̸ŉ≉♮♮ℕ ≎̸≏̸⩃ňņ≇⩭̸⩂н–≠⇗⤤↗↗≐̸≢⤨≂̸∄∄𝔫≧̸≱≱≧̸⩾̸⩾̸≵≯≯⇎↮⫲∋⋼⋺∋њ⇍≦̸↚‥≰↚↮≰≦̸⩽̸⩽̸≮≴≮⋪⋬∤𝕟¬∉⋹̸⋵̸∉⋷⋶∌∌⋾⋽∦∦⫽⃥∂̸⨔⊀⋠⪯̸⊀⪯̸⇏↛⤳̸↝̸↛⋫⋭⊁⋡⪰̸𝓃∤∦≁≄≄∤∦⋢⋣⊄⫅̸⊈⊂⃒⊈⫅̸⊁⪰̸⊅⫆̸⊉⊃⃒⊉⫆̸≹ñ≸⋪⋬⋫⋭ν#№ ⊭⤄≍⃒⊬≥⃒>⃒⧞⤂≤⃒<⃒⊴⃒⤃⊵⃒∼⃒⇖⤣↖↖⤧Ⓢó⊛⊚ôо⊝ő⨸⊙⦼œ⦿𝔬˛ò⧁⦵Ω∮↺⦾⦻‾⧀ōωο⦶⊖𝕠⦷⦹⊕∨↻⩝ℴℴªº⊶⩖⩗⩛ℴø⊘õ⊗⨶ö⌽∥¶∥⫳⫽∂п%.‰⊥‱𝔭φϕℳ☎π⋔ϖℏℎℏ+⨣⊞⨢∔⨥⩲±⨦⨧±⨕𝕡£≺⪳⪷≼⪯≺⪷≼⪯⪹⪵⋨≾′ℙ⪵⪹⋨∏⌮⌒⌓∝∝≾⊰𝓅ψ 𝔮⨌𝕢⁗𝓆ℍ⨖?≟"⇛⇒⤜⤏⥤∽̱ŕ√⦳⟩⦒⦥⟩»→⥵⇥⤠⤳⤞↪↬⥅⥴↣↝⤚∶ℚ⤍❳}]⦌⦎⦐řŗ⌉}р⤷⥩””↳ℜℛℜℝ▭®⥽⌋𝔯⇁⇀⥬ρϱ→↣⇁⇀⇄⇌⇉↝⋌˚≓⇄⇌‏⎱⎱⫮⟭⇾⟧⦆𝕣⨮⨵)⦔⨒⇉›𝓇↱]’’⋌⋊▹⊵▸⧎⥨℞ś‚≻⪴⪸š≽⪰şŝ⪶⪺⋩⨓≿с⋅⊡⩦⇘⤥↘↘§;⤩∖∖✶𝔰⌢♯щш∣∥­σςς∼⩪≃≃⪞⪠⪝⪟≆⨤⥲←∖⨳⧤∣⌣⪪⪬⪬︀ь/⧄⌿𝕤♠♠∥⊓⊓︀⊔⊔︀⊏⊑⊏⊑⊐⊒⊐⊒□□▪▪→𝓈∖⌣⋆☆★ϵϕ¯⊂⫅⪽⊆⫃⫁⫋⊊⪿⥹⊂⊆⫅⊊⫋⫇⫕⫓≻⪸≽⪰⪺⪶⋩≿∑♪⊃¹²³⫆⪾⫘⊇⫄⟉⫗⥻⫂⫌⊋⫀⊃⊇⫆⊋⫌⫈⫔⫖⇙⤦↙↙⤪ß⌖τ⎴ťţт⃛⌕𝔱∴∴θϑϑ≈∼ ≈∼þ˜×⊠⨱⨰∭⤨⊤⌶⫱𝕥⫚⤩‴™▵▿◃⊴≜▹⊵◬≜⨺⨹⧍⨻⏢𝓉цћŧ≬↞↠⇑⥣ú↑ўŭûу⇅ű⥮⥾𝔲ù↿↾▀⌜⌜⌏◸ū¨ų𝕦↑↕↿↾⊎υϒυ⇈⌝⌝⌎ů◹𝓊⋰ũ▵▴⇈ü⦧⇕⫨⫩⊨⦜ϵϰ∅ϕϖ∝↕ϱς⊊︀⫋︀⊋︀⫌︀ϑ⊲⊳в⊢∨⊻≚⋮||𝔳⊲⊂⃒⊃⃒𝕧∝⊳𝓋⫋︀⊊︀⫌︀⊋︀⦚ŵ⩟∧≙℘𝔴𝕨℘≀≀𝓌⋂◯⋃▽𝔵⟺⟷ξ⟸⟵⟼⋻⨀𝕩⨁⨂⟹⟶𝓍⨆⨄△⋁⋀ýяŷы¥𝔶ї𝕪𝓎юÿźžзżℨζ𝔷ж⇝𝕫𝓏‍‌'];
@@ -45467,6 +45475,7 @@ function initDecodeData(packed) {
 }
 
 // ../../node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/decode.js
+var CHAR_AMP = 38;
 var CHAR_NUM = 35;
 var CHAR_SEMI = 59;
 var CHAR_EQUALS = 61;
@@ -45485,10 +45494,10 @@ function isEntityInAttributeInvalidEnd(code5) {
   return code5 === CHAR_EQUALS || isAlphaNumeric(code5);
 }
 var DecodingMode;
-(function(DecodingMode4) {
-  DecodingMode4[DecodingMode4["Legacy"] = 0] = "Legacy";
-  DecodingMode4[DecodingMode4["Strict"] = 1] = "Strict";
-  DecodingMode4[DecodingMode4["Attribute"] = 2] = "Attribute";
+(function(DecodingMode3) {
+  DecodingMode3[DecodingMode3["Legacy"] = 0] = "Legacy";
+  DecodingMode3[DecodingMode3["Strict"] = 1] = "Strict";
+  DecodingMode3[DecodingMode3["Attribute"] = 2] = "Attribute";
 })(DecodingMode || (DecodingMode = {}));
 var htmlDecode = /* @__PURE__ */ initDecodeData(htmlDecodeData);
 var htmlKeys = /* @__PURE__ */ (() => htmlDecode.keys)();
@@ -45498,6 +45507,10 @@ var htmlLengthBits = /* @__PURE__ */ (() => htmlDecode.lengthBits)();
 var htmlMiddles = /* @__PURE__ */ (() => htmlDecode.middles)();
 var htmlSlotValue = /* @__PURE__ */ (() => htmlDecode.slotValue)();
 var htmlValues = /* @__PURE__ */ (() => htmlDecode.values)();
+function emitHtmlValue(packed) {
+  const off = packed >> 2;
+  return (packed & 1) === 0 ? htmlValues.charAt(off) : htmlValues.slice(off, off + (packed & 1) + 1);
+}
 function findSlotHtml(text5, start2, length) {
   const c0 = text5.charCodeAt(start2);
   const c12 = text5.charCodeAt(start2 + 1);
@@ -45530,6 +45543,14 @@ function isMidMatchHtml(slot, text5, start2, length) {
   }
   return index2 === end || text5.charCodeAt(index2) === (htmlMiddles[wordIndex] & 65535);
 }
+var NUMERIC_CONSUMED_SHIFT = 21;
+var NUMERIC_CODE_POINT_MASK = 2097151;
+var NUMERIC_CONSUMED_OVERFLOW = 2047;
+var longNumericConsumed = 0;
+function unpackConsumed(packed) {
+  const consumed = packed >>> NUMERIC_CONSUMED_SHIFT;
+  return consumed === NUMERIC_CONSUMED_OVERFLOW ? longNumericConsumed : consumed;
+}
 var numericDigits = /* @__PURE__ */ (() => {
   const digits = new Uint8Array(128).fill(255);
   for (let digit = 0; digit < 10; digit++) {
@@ -45541,6 +45562,57 @@ var numericDigits = /* @__PURE__ */ (() => {
   }
   return digits;
 })();
+function parseNumericEntity(input2, offset2, isStrict) {
+  const inputLength = input2.length;
+  let index2 = offset2;
+  let codePoint = 0;
+  let digitsStart;
+  if ((input2.charCodeAt(index2) | TO_LOWER_BIT) === CHAR_LOWER_X) {
+    index2 += 1;
+    digitsStart = index2;
+    while (index2 < inputLength) {
+      const char = input2.charCodeAt(index2);
+      if (char >= 128)
+        break;
+      const digit = numericDigits[char];
+      if (digit <= 15) {
+        codePoint = codePoint * 16 + digit;
+        index2++;
+      } else {
+        break;
+      }
+    }
+  } else {
+    digitsStart = index2;
+    while (index2 < inputLength) {
+      const char = input2.charCodeAt(index2);
+      if (char >= 128)
+        break;
+      const digit = numericDigits[char];
+      if (digit <= 9) {
+        codePoint = codePoint * 10 + digit;
+        index2++;
+      } else {
+        break;
+      }
+    }
+  }
+  if (index2 === digitsStart)
+    return 0;
+  if (codePoint > 1114111)
+    codePoint = 1114112;
+  let consumed = index2 - offset2 + 2;
+  if (index2 < inputLength && input2.charCodeAt(index2) === CHAR_SEMI) {
+    consumed += 1;
+  } else if (isStrict) {
+    return 0;
+  }
+  if (consumed >= NUMERIC_CONSUMED_OVERFLOW) {
+    longNumericConsumed = consumed;
+    consumed = NUMERIC_CONSUMED_OVERFLOW;
+  }
+  return consumed << NUMERIC_CONSUMED_SHIFT | codePoint;
+}
 function findLegacySlot(input2, start2, maxLength) {
   let legacy = htmlLengthBits[pairIndex(input2.charCodeAt(start2), input2.charCodeAt(start2 + 1))] >>> 16 & 31;
   while (legacy !== 0) {
@@ -45571,6 +45643,98 @@ function findLongClassMatch(input2, start2, mode) {
     }
   }
   return -1;
+}
+function nextOffset(input2, last) {
+  if (last >= input2.length)
+    return -1;
+  return input2.charCodeAt(last) === CHAR_AMP ? last : input2.indexOf("&", last);
+}
+function decodeHtmlText(input2, mode) {
+  const isLegacyAllowed = mode !== DecodingMode.Strict;
+  let offset2 = input2.indexOf("&");
+  if (offset2 < 0)
+    return input2;
+  const inputLength = input2.length;
+  let result = "";
+  let last = 0;
+  do {
+    const start2 = offset2 + 1;
+    if (start2 + 1 >= inputLength)
+      break;
+    const c0 = input2.charCodeAt(start2);
+    if (c0 === CHAR_AMP) {
+      offset2 = start2;
+      continue;
+    }
+    if (c0 === CHAR_NUM) {
+      const packed = parseNumericEntity(input2, start2 + 1, !isLegacyAllowed);
+      const consumed = unpackConsumed(packed);
+      if (consumed === 0) {
+        offset2 = input2.indexOf("&", start2);
+      } else {
+        if (last !== offset2) {
+          result += input2.slice(last, offset2);
+        }
+        result += codePointToString(packed & NUMERIC_CODE_POINT_MASK);
+        last = offset2 + consumed;
+        offset2 = nextOffset(input2, last);
+      }
+      continue;
+    }
+    const bits = htmlLengthBits[pairIndex(c0, input2.charCodeAt(start2 + 1))];
+    if ((bits & 32768) !== 0) {
+      const packed = findLongClassMatch(input2, start2, mode);
+      if (packed >= 0) {
+        if (last !== offset2)
+          result += input2.slice(last, offset2);
+        result += emitHtmlValue(htmlSlotValue[packed >> 6]);
+        last = start2 + (packed & 63);
+        offset2 = nextOffset(input2, last);
+      } else {
+        offset2 = input2.indexOf("&", start2);
+      }
+      continue;
+    }
+    let probed = bits & 32767;
+    let matched = -1;
+    while (probed !== 0) {
+      const low = probed & -probed;
+      probed ^= low;
+      const length = 33 - Math.clz32(low);
+      const end = start2 + length;
+      if (end > inputLength)
+        break;
+      const isTerminated = end < inputLength && input2.charCodeAt(end) === CHAR_SEMI;
+      if (!(isTerminated || isLegacyAllowed && (bits >>> length + 14 & 1) !== 0))
+        continue;
+      const slot = findSlotHtml(input2, start2, length);
+      if (slot < 0)
+        continue;
+      if (isTerminated) {
+        matched = slot << 6 | 32 | length + 1;
+        break;
+      }
+      if ((htmlSlotValue[slot] & 2) !== 0) {
+        matched = slot << 6 | length;
+      }
+    }
+    if (matched >= 0) {
+      const length = matched & 31;
+      if ((matched & 32) !== 0 || mode !== DecodingMode.Attribute || start2 + length >= inputLength || !isEntityInAttributeInvalidEnd(input2.charCodeAt(start2 + length))) {
+        if (last !== offset2)
+          result += input2.slice(last, offset2);
+        result += emitHtmlValue(htmlSlotValue[matched >> 6]);
+        last = start2 + length;
+        offset2 = nextOffset(input2, last);
+        continue;
+      }
+    }
+    offset2 = input2.indexOf("&", start2 + 1);
+  } while (offset2 >= 0);
+  return result + input2.slice(last);
+}
+function decodeHTMLAttribute(htmlAttribute) {
+  return decodeHtmlText(htmlAttribute, DecodingMode.Attribute);
 }
 var STATE_ENTITY_START = 0;
 var STATE_NUMERIC_START = 1;
@@ -46345,8 +46509,8 @@ var TAG_NAME_TO_ID = /* @__PURE__ */ new Map([
   [TAG_NAMES.XMP, TAG_ID.XMP]
 ]);
 function getTagID(tagName19) {
-  var _a3;
-  return (_a3 = TAG_NAME_TO_ID.get(tagName19)) !== null && _a3 !== void 0 ? _a3 : TAG_ID.UNKNOWN;
+  var _a2;
+  return (_a2 = TAG_NAME_TO_ID.get(tagName19)) !== null && _a2 !== void 0 ? _a2 : TAG_ID.UNKNOWN;
 }
 var $ = TAG_ID;
 var SPECIAL_ELEMENTS = {
@@ -46619,8 +46783,8 @@ var Tokenizer = class {
   }
   //Errors
   _err(code5, cpOffset = 0) {
-    var _a3, _b;
-    (_b = (_a3 = this.handler).onParseError) === null || _b === void 0 ? void 0 : _b.call(_a3, this.preprocessor.getError(code5, cpOffset));
+    var _a2, _b;
+    (_b = (_a2 = this.handler).onParseError) === null || _b === void 0 ? void 0 : _b.call(_a2, this.preprocessor.getError(code5, cpOffset));
   }
   // NOTE: `offset` may never run across line boundaries.
   getCurrentLocation(offset2) {
@@ -46652,11 +46816,11 @@ var Tokenizer = class {
   //API
   /** Emit buffered character tokens without completing the current token or emitting EOF. */
   flushCharacters() {
-    var _a3;
+    var _a2;
     if (this.inLoop) {
       throw new Error("Cannot flush characters from a tokenizer callback");
     }
-    const location = (_a3 = this.currentCharacterToken) === null || _a3 === void 0 ? void 0 : _a3.location;
+    const location = (_a2 = this.currentCharacterToken) === null || _a2 === void 0 ? void 0 : _a2.location;
     let nextLocation = null;
     if (location) {
       nextLocation = this.getCharacterTokenEndLocation(location);
@@ -46696,9 +46860,9 @@ var Tokenizer = class {
   }
   // Return the input boundary before any unfinished token or buffered delimiter.
   getCharacterTokenEndOffset() {
-    var _a3;
+    var _a2;
     const end = this.preprocessor.droppedBufferSize + this.preprocessor.pos + 1;
-    const tokenLocation = (_a3 = this.currentToken) === null || _a3 === void 0 ? void 0 : _a3.location;
+    const tokenLocation = (_a2 = this.currentToken) === null || _a2 === void 0 ? void 0 : _a2.location;
     switch (this.state) {
       case State.TAG_OPEN:
       case State.RCDATA_LESS_THAN_SIGN:
@@ -46873,7 +47037,7 @@ var Tokenizer = class {
     this.currentAttrLocation = this.getCurrentLocation(0);
   }
   _leaveAttrName() {
-    var _a3;
+    var _a2;
     var _b;
     const token = this.currentToken;
     const { name: name2 } = this.currentAttr;
@@ -46894,7 +47058,7 @@ var Tokenizer = class {
     } else {
       token.attrs.push(this.currentAttr);
       if (token.location && this.currentAttrLocation) {
-        const attrLocations = (_a3 = (_b = token.location).attrs) !== null && _a3 !== void 0 ? _a3 : _b.attrs = /* @__PURE__ */ Object.create(null);
+        const attrLocations = (_a2 = (_b = token.location).attrs) !== null && _a2 !== void 0 ? _a2 : _b.attrs = /* @__PURE__ */ Object.create(null);
         attrLocations[this.currentAttr.name] = this.currentAttrLocation;
         this._leaveAttrValue();
       }
@@ -47028,14 +47192,14 @@ var Tokenizer = class {
     }
   }
   _emitEOFToken() {
-    var _a3, _b;
+    var _a2, _b;
     const location = this.getCurrentLocation(0);
     if (location) {
       location.endLine = location.startLine;
       location.endCol = location.startCol;
       location.endOffset = location.startOffset;
     }
-    this._emitCurrentCharacterToken((_b = (_a3 = this.currentToken) === null || _a3 === void 0 ? void 0 : _a3.location) !== null && _b !== void 0 ? _b : location);
+    this._emitCurrentCharacterToken((_b = (_a2 = this.currentToken) === null || _a2 === void 0 ? void 0 : _a2.location) !== null && _b !== void 0 ? _b : location);
     this.handler.onEof({ type: TokenType.EOF, location });
     this.active = false;
   }
@@ -49416,9 +49580,9 @@ var OpenElementStack = class {
   }
   //Index
   _nameKey(ns, tagName19, create3) {
-    var _a3, _b;
+    var _a2, _b;
     const name2 = `${ns} ${tagName19}`;
-    let key2 = (_a3 = this.nameKeys) === null || _a3 === void 0 ? void 0 : _a3.get(name2);
+    let key2 = (_a2 = this.nameKeys) === null || _a2 === void 0 ? void 0 : _a2.get(name2);
     if (key2 === void 0 && create3) {
       (_b = this.nameKeys) !== null && _b !== void 0 ? _b : this.nameKeys = /* @__PURE__ */ new Map();
       key2 = NAME_KEYS + this.nameKeys.size;
@@ -49992,7 +50156,7 @@ var FormattingElementList = class {
     this._insertElementEntry(element, token, bookmark);
   }
   removeEntry(entry2) {
-    var _a3;
+    var _a2;
     if (entry2.newer === null ? this.newest !== entry2 : entry2.newer.older !== entry2) {
       return;
     }
@@ -50009,7 +50173,7 @@ var FormattingElementList = class {
       const { entries: entries2, key: key2 } = entry2.ark;
       entries2.splice(entries2.indexOf(entry2), 1);
       if (entries2.length === 0)
-        (_a3 = this.index) === null || _a3 === void 0 ? void 0 : _a3.arks.delete(key2);
+        (_a2 = this.index) === null || _a2 === void 0 ? void 0 : _a2.arks.delete(key2);
     }
     if (entry2.newerSameTag !== null) {
       entry2.newerSameTag.olderSameTag = entry2.olderSameTag;
@@ -50042,9 +50206,9 @@ var FormattingElementList = class {
   }
   //Search
   getElementEntryInScopeWithTagName(tagName19) {
-    var _a3, _b;
+    var _a2, _b;
     if (this.index !== null) {
-      return (_b = (_a3 = this.index.tagNames.get(tagName19)) === null || _a3 === void 0 ? void 0 : _a3.olderSameTag) !== null && _b !== void 0 ? _b : null;
+      return (_b = (_a2 = this.index.tagNames.get(tagName19)) === null || _a2 === void 0 ? void 0 : _a2.olderSameTag) !== null && _b !== void 0 ? _b : null;
     }
     for (let entry2 = this.newest; entry2 !== null && entry2.type === EntryType.Element; entry2 = entry2.older) {
       if (entry2.token.tagName === tagName19) {
@@ -50184,9 +50348,9 @@ var defaultTreeAdapter = {
       return;
     const cached3 = attrListIndexes.get(recipient.attrs);
     const isIndexed = (cached3 === null || cached3 === void 0 ? void 0 : cached3.size) === recipient.attrs.length && attrs.every(({ name: name2 }) => {
-      var _a3;
+      var _a2;
       const index2 = cached3.get(name2);
-      return index2 === void 0 || ((_a3 = recipient.attrs[index2]) === null || _a3 === void 0 ? void 0 : _a3.name) === name2;
+      return index2 === void 0 || ((_a2 = recipient.attrs[index2]) === null || _a2 === void 0 ? void 0 : _a2.name) === name2;
     });
     const recipientAttrsMap = isIndexed ? cached3 : /* @__PURE__ */ new Map();
     if (!isIndexed) {
@@ -50727,10 +50891,10 @@ var Parser = class {
   //Errors
   /** @internal */
   _err(token, code5, beforeToken) {
-    var _a3;
+    var _a2;
     if (!this.onParseError)
       return;
-    const loc = (_a3 = token.location) !== null && _a3 !== void 0 ? _a3 : BASE_LOC;
+    const loc = (_a2 = token.location) !== null && _a2 !== void 0 ? _a2 : BASE_LOC;
     const err = {
       code: code5,
       startLine: loc.startLine,
@@ -50745,18 +50909,18 @@ var Parser = class {
   //Stack events
   /** @internal */
   onItemPush(node2, tid, isTop) {
-    var _a3, _b;
-    (_b = (_a3 = this.treeAdapter).onItemPush) === null || _b === void 0 ? void 0 : _b.call(_a3, node2);
+    var _a2, _b;
+    (_b = (_a2 = this.treeAdapter).onItemPush) === null || _b === void 0 ? void 0 : _b.call(_a2, node2);
     if (isTop && this.openElements.stackTop > 0)
       this._setContextModes(node2, tid);
   }
   /** @internal */
   onItemPop(node2, isTop) {
-    var _a3, _b, _c;
+    var _a2, _b, _c;
     if (this.options.sourceCodeLocationInfo) {
       this._setEndLocation(node2, this.currentToken);
     }
-    (_b = (_a3 = this.treeAdapter).onItemPop) === null || _b === void 0 ? void 0 : _b.call(_a3, node2, this.openElements.current);
+    (_b = (_a2 = this.treeAdapter).onItemPop) === null || _b === void 0 ? void 0 : _b.call(_a2, node2, this.openElements.current);
     (_c = this.annotationXmlIntegrationPoints) === null || _c === void 0 ? void 0 : _c.delete(node2);
     if (isTop) {
       let current2;
@@ -50865,20 +51029,20 @@ var Parser = class {
   }
   /** @protected */
   _getInsertionLocation() {
-    var _a3;
+    var _a2;
     if (this._shouldFosterParentOnInsertion()) {
       return this._findFosterParentingLocation();
     }
     return {
-      parent: (_a3 = this.openElements.currentTmplContentOrNode) !== null && _a3 !== void 0 ? _a3 : this.document,
+      parent: (_a2 = this.openElements.currentTmplContentOrNode) !== null && _a2 !== void 0 ? _a2 : this.document,
       beforeElement: null
     };
   }
   /** @protected */
   _createElement(tagName19, namespaceURI, attrs, intendedParent) {
-    var _a3, _b;
+    var _a2, _b;
     const element = this.treeAdapter.createElement(tagName19, namespaceURI, attrs);
-    (_b = (_a3 = this.treeAdapter).onElementCreated) === null || _b === void 0 ? void 0 : _b.call(_a3, element, {
+    (_b = (_a2 = this.treeAdapter).onElementCreated) === null || _b === void 0 ? void 0 : _b.call(_a2, element, {
       intendedParent,
       formElement: this.formElement,
       isInTemplate: this.openElements.tmplCount > 0
@@ -51057,10 +51221,10 @@ var Parser = class {
   }
   /** @protected */
   _isIntegrationPoint(tid, element, foreignNS) {
-    var _a3;
+    var _a2;
     const ns = this.treeAdapter.getNamespaceURI(element);
     if (tid === TAG_ID.ANNOTATION_XML && ns === NS.MATHML && foreignNS !== NS.MATHML) {
-      const verdicts = (_a3 = this.annotationXmlIntegrationPoints) !== null && _a3 !== void 0 ? _a3 : this.annotationXmlIntegrationPoints = /* @__PURE__ */ new Map();
+      const verdicts = (_a2 = this.annotationXmlIntegrationPoints) !== null && _a2 !== void 0 ? _a2 : this.annotationXmlIntegrationPoints = /* @__PURE__ */ new Map();
       let isIntegrationPoint2 = verdicts.get(element);
       if (isIntegrationPoint2 === void 0) {
         isIntegrationPoint2 = isIntegrationPoint(tid, ns, this.treeAdapter.getAttrList(element));
@@ -52855,9 +53019,9 @@ function eofInBody(p, token) {
   }
 }
 function endTagInText(p, token) {
-  var _a3;
+  var _a2;
   if (token.tagID === TAG_ID.SCRIPT) {
-    (_a3 = p.scriptHandler) === null || _a3 === void 0 ? void 0 : _a3.call(p, p.openElements.current);
+    (_a2 = p.scriptHandler) === null || _a2 === void 0 ? void 0 : _a2.call(p, p.openElements.current);
   }
   p.openElements.pop();
   p.insertionMode = p.originalInsertionMode;
@@ -53521,7 +53685,7 @@ function startTagAfterBody(p, token) {
   }
 }
 function endTagAfterBody(p, token) {
-  var _a3;
+  var _a2;
   if (token.tagID === TAG_ID.HTML) {
     if (!p.fragmentContext) {
       p.insertionMode = InsertionMode.AFTER_AFTER_BODY;
@@ -53529,7 +53693,7 @@ function endTagAfterBody(p, token) {
     if (p.options.sourceCodeLocationInfo && p.openElements.tagIDs[0] === TAG_ID.HTML) {
       p._setEndLocation(p.openElements.items[0], token);
       const bodyElement = p.openElements.items[1];
-      if (bodyElement && !((_a3 = p.treeAdapter.getNodeSourceCodeLocation(bodyElement)) === null || _a3 === void 0 ? void 0 : _a3.endTag)) {
+      if (bodyElement && !((_a2 = p.treeAdapter.getNodeSourceCodeLocation(bodyElement)) === null || _a2 === void 0 ? void 0 : _a2.endTag)) {
         p._setEndLocation(bodyElement, token);
       }
     }
@@ -53668,6 +53832,86 @@ function endTagInForeignContent(p, token) {
   }
 }
 
+// ../../node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/escape.js
+function getEscape(char) {
+  return char === 34 ? "&quot;" : char === 38 ? "&amp;" : char === 39 ? "&apos;" : char === 60 ? "&lt;" : char === 62 ? "&gt;" : "&nbsp;";
+}
+var XML_BITSET_VALUE = 1342177476;
+var xmlEncodeRegex = /["&'<>\u0080-\uFFFF]/g;
+function isXmlEscapable(code5) {
+  return code5 >= 128 || code5 >= 32 && code5 < 64 && (XML_BITSET_VALUE >>> code5 & 1) === 1;
+}
+function encodeXML(input2) {
+  const { length } = input2;
+  let out;
+  let last = 0;
+  let index2 = 0;
+  while (index2 < length) {
+    const char = input2.charCodeAt(index2);
+    if (!isXmlEscapable(char)) {
+      const bound = Math.min(index2 + 32, length);
+      let next = index2 + 1;
+      while (next < bound && !isXmlEscapable(input2.charCodeAt(next))) {
+        next++;
+      }
+      if (next < bound) {
+        index2 = next;
+        continue;
+      }
+      if (next >= length)
+        break;
+      xmlEncodeRegex.lastIndex = next;
+      if (!xmlEncodeRegex.test(input2))
+        break;
+      index2 = xmlEncodeRegex.lastIndex - 1;
+      continue;
+    }
+    if (out === void 0)
+      out = input2.substring(0, index2);
+    else if (last !== index2)
+      out += input2.substring(last, index2);
+    if (char < 64) {
+      out += getEscape(char);
+      last = index2 += 1;
+      continue;
+    }
+    const cp = input2.codePointAt(index2);
+    out += `&#${cp};`;
+    if (cp !== char)
+      index2++;
+    last = index2 += 1;
+  }
+  if (out === void 0)
+    return input2;
+  if (last < length)
+    out += input2.substr(last);
+  return out;
+}
+function escapeWithRegex(re, data2) {
+  re.lastIndex = 0;
+  if (!re.test(data2))
+    return data2;
+  let out = "";
+  let last = 0;
+  do {
+    const index2 = re.lastIndex - 1;
+    if (last !== index2)
+      out += data2.substring(last, index2);
+    const char = data2.charCodeAt(index2);
+    out += getEscape(char);
+    last = index2 + 1;
+  } while (re.test(data2));
+  return out + data2.substring(last);
+}
+var attributeEscapeRegex = /["&<>\u{A0}]/gu;
+function escapeAttribute(data2) {
+  return escapeWithRegex(attributeEscapeRegex, data2);
+}
+var textEscapeRegex = /[&<>\u{A0}]/gu;
+function escapeText(data2) {
+  return escapeWithRegex(textEscapeRegex, data2);
+}
+
 // ../../node_modules/.pnpm/parse5@8.1.1/node_modules/parse5/dist/serializer/index.js
 var VOID_ELEMENTS = /* @__PURE__ */ new Set([
   TAG_NAMES.AREA,
@@ -53706,13 +53950,19 @@ function parseFragment(fragmentContext, html2, options) {
 }
 
 // ../core/src/extract/html.ts
-var URL_ATTRS = {
-  a: { attr: "href", kind: "html-href" },
-  link: { attr: "href", kind: "html-href" },
-  img: { attr: "src", kind: "html-src" },
-  script: { attr: "src", kind: "html-src" },
-  source: { attr: "src", kind: "html-src" }
-};
+var URL_ATTRS = /* @__PURE__ */ new Map([
+  ["a", ["href"]],
+  ["area", ["href"]],
+  ["link", ["href"]],
+  ["img", ["src"]],
+  ["script", ["src"]],
+  ["source", ["src"]],
+  ["iframe", ["src"]],
+  ["video", ["src", "poster"]],
+  ["audio", ["src"]],
+  ["embed", ["src"]],
+  ["object", ["data"]]
+]);
 function isElement(node2) {
   return "tagName" in node2;
 }
@@ -53750,13 +54000,14 @@ function extractHtml(html2, offset2 = 0, asFragment2 = false) {
   const hits = [];
   const visit3 = (node2) => {
     if (isElement(node2)) {
-      const spec = URL_ATTRS[node2.tagName];
+      const attrs = URL_ATTRS.get(node2.tagName);
       const loc = node2.sourceCodeLocation;
-      const attr = spec && node2.attrs.find((a) => a.name === spec.attr);
-      const attrLoc = spec && loc?.attrs?.[spec.attr];
       const rel = node2.tagName === "link" ? node2.attrs.find((a) => a.name === "rel") : void 0;
       const hint = rel !== void 0 && isConnectionHintRel(rel.value);
-      if (spec && attr && loc && attrLoc && !hint) {
+      for (const attr of node2.attrs) {
+        if (!attrs?.includes(attr.name) || hint || !loc || attr.prefix) continue;
+        const attrLoc = loc.attrs?.[attr.name];
+        if (!attrLoc) continue;
         const attrSrc = html2.slice(attrLoc.startOffset, attrLoc.endOffset);
         const span = valueSpan(attrSrc);
         if (span && span.end > span.start) {
@@ -53766,7 +54017,7 @@ function extractHtml(html2, offset2 = 0, asFragment2 = false) {
           const startTag = loc.startTag ?? loc;
           const nodeEnd = isAnchor ? loc.endTag?.endOffset ?? loc.endOffset : loc.endOffset;
           const altAttr = node2.attrs.find((a) => a.name === "alt");
-          const linkText = isAnchor ? collapseWhitespace(textContent(node2)) : node2.tagName === "img" ? altAttr?.value ?? "" : "";
+          const linkText = isAnchor ? collapseWhitespace(textContent(node2)) : node2.tagName === "img" || node2.tagName === "area" ? altAttr?.value ?? "" : "";
           hits.push({
             rawUrl: html2.slice(urlStart, urlEnd),
             url: attr.value.trim(),
@@ -53774,8 +54025,8 @@ function extractHtml(html2, offset2 = 0, asFragment2 = false) {
             urlEnd: offset2 + urlEnd,
             nodeStart: offset2 + loc.startOffset,
             nodeEnd: offset2 + nodeEnd,
-            openTagEnd: isAnchor ? offset2 + startTag.endOffset - 1 : void 0,
-            kind: spec.kind,
+            openTagEnd: isAnchor || node2.tagName === "area" ? offset2 + startTag.endOffset - 1 : void 0,
+            kind: attr.name === "href" ? "html-href" : "html-src",
             linkText,
             ...node2.tagName === "script" ? { execution: "script-src" } : {}
           });
@@ -59301,9 +59552,9 @@ function factoryTitle(effects, ok3, nok, type, markerType, stringType) {
       return atBreak(code5);
     }
     effects.consume(code5);
-    return code5 === 92 ? escape4 : inside;
+    return code5 === 92 ? escape3 : inside;
   }
-  function escape4(code5) {
+  function escape3(code5) {
     if (code5 === marker || code5 === 92) {
       effects.consume(code5);
       return inside;
@@ -62591,13 +62842,13 @@ function findAndReplace(tree, list4, options) {
   }
   function handler5(node2, parents, index2) {
     const parent = parents[parents.length - 1];
-    const find3 = pairs[pairIndex2][0];
+    const find2 = pairs[pairIndex2][0];
     const replace3 = pairs[pairIndex2][1];
     let start2 = 0;
     let change = false;
     let nodes = [];
-    find3.lastIndex = 0;
-    let match = find3.exec(node2.value);
+    find2.lastIndex = 0;
+    let match = find2.exec(node2.value);
     while (match) {
       const position2 = match.index;
       const matchObject = {
@@ -62623,12 +62874,12 @@ function findAndReplace(tree, list4, options) {
       }
       if (value === false || match[0].length === 0) {
         const code5 = node2.value.codePointAt(position2) || 0;
-        find3.lastIndex = position2 + (/[uv]/.test(find3.flags) && code5 > 65535 ? 2 : 1);
+        find2.lastIndex = position2 + (/[uv]/.test(find2.flags) && code5 > 65535 ? 2 : 1);
       }
-      if (!find3.global) {
+      if (!find2.global) {
         break;
       }
-      match = find3.exec(node2.value);
+      match = find2.exec(node2.value);
     }
     if (change) {
       if (start2 < node2.value.length) {
@@ -62668,8 +62919,8 @@ function toPairs(tupleOrList) {
   }
   return result;
 }
-function toExpression(find3) {
-  return typeof find3 === "string" ? new RegExp(escapeStringRegexp(find3), "g") : find3;
+function toExpression(find2) {
+  return typeof find2 === "string" ? new RegExp(escapeStringRegexp(find2), "g") : find2;
 }
 function toFunction(replace3) {
   return typeof replace3 === "function" ? replace3 : function() {
@@ -74331,7 +74582,7 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
   const tree = parseTree(body, mdx);
   const hits = [];
   const excluded = [];
-  const push3 = (node2, span, dest, kind, linkText, parsedUrl = node2.url ?? "") => {
+  const push3 = (node2, span, dest, kind, linkText, parsedUrl = node2.url ?? "", insideLink = false) => {
     const url = parsedUrl;
     const where = dest && dest.end > dest.start ? dest : literalFallback(body, url, span);
     if (!where || url === "") return;
@@ -74343,10 +74594,11 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
       nodeStart: span.start,
       nodeEnd: span.end,
       kind,
-      linkText
+      linkText,
+      ...insideLink ? { insideLink } : {}
     });
   };
-  const visit3 = (node2) => {
+  const visit3 = (node2, insideLink) => {
     const span = spanOf(node2);
     if (span && EXCLUDED_TYPES.has(node2.type)) excluded.push(span);
     if (span && node2.type === "link") {
@@ -74368,7 +74620,7 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
     } else if (span && node2.type === "image") {
       const close = body.charAt(span.start) === "!" ? findCloseBracket(body, span.start + 1, span.end) : -1;
       const dest = close !== -1 && body.charAt(close + 1) === "(" ? parseDestination(body, close + 2, span.end) : void 0;
-      push3(node2, span, dest, "image", node2.alt ?? "");
+      push3(node2, span, dest, "image", node2.alt ?? "", node2.url ?? "", insideLink);
     } else if (span && node2.type === "definition") {
       const close = findCloseBracket(body, span.start, span.end);
       const dest = close !== -1 && body.charAt(close + 1) === ":" ? parseDestination(body, close + 2, span.end) : void 0;
@@ -74382,9 +74634,10 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
     } else if (span && node2.type === "inlineCode") {
       hits.push(...inlineCodeHits(body, span));
     }
-    for (const child of node2.children ?? []) visit3(child);
+    const childInsideLink = insideLink || node2.type === "link" || node2.type === "linkReference";
+    for (const child of node2.children ?? []) visit3(child, childInsideLink);
   };
-  visit3(tree);
+  visit3(tree, false);
   hits.push(...extractBareUrls(body, excluded));
   hits.sort((a, b) => a.urlStart - b.urlStart);
   return hits.map((h) => ({
@@ -74633,6 +74886,13 @@ function looksBinary(content3) {
   return content3.subarray(0, 8e3).includes(0);
 }
 function runHandler(type, src) {
+  try {
+    return parseWithHandler(type, src);
+  } catch {
+    return extractBareUrls(src.text);
+  }
+}
+function parseWithHandler(type, src) {
   const body = src.body;
   const off = src.bomLength;
   switch (type) {
@@ -74643,11 +74903,7 @@ function runHandler(type, src) {
     case "html":
       return extractHtml(body, off, false);
     case "package-json":
-      try {
-        return extractPackageJson(body, off);
-      } catch {
-        return extractBareUrls(src.text);
-      }
+      return extractPackageJson(body, off);
     case "workflow":
       return [...extractBareUrls(src.text), ...workflowHits(src.text)].sort((a, b) => a.urlStart - b.urlStart);
     case "text":
@@ -74734,6 +74990,7 @@ async function extractUrlsWithSkipped(content3, filePath, blame, config) {
         linkedAt
       };
       if (openTagEnd !== void 0) occurrence.openTagEnd = openTagEnd;
+      if (h.insideLink === true) occurrence.insideLink = true;
       if (h.execution !== void 0) occurrence.execution = h.execution;
       const skip = canonicalUrl === void 0 || isIgnored(canonicalUrl);
       return { occurrence, skip };
@@ -74824,8 +75081,11 @@ var WaybackSlot = class {
    * On `RateLimitedError`, releases the permit, waits out the exponential
    * backoff sleep (outside the permit), then retries. Non-`RateLimitedError`
    * errors propagate immediately without retry.
+   *
+   * `gate` is a second semaphore held only while `fn` runs, so neither the
+   * wait for the slot nor the gap takes one of its permits.
    */
-  async run(fn) {
+  async run(fn, gate) {
     let backoffMs = INITIAL_BACKOFF_MS;
     while (true) {
       await this.semaphore.acquire();
@@ -74833,12 +75093,17 @@ var WaybackSlot = class {
       if (elapsed < MIN_GAP_MS) {
         await sleep(MIN_GAP_MS - elapsed);
       }
+      await gate?.acquire();
       this.lastRequestAt = Date.now();
       let result;
       let rateLimited = false;
       let rateLimitRetryAfterMs = 0;
       try {
-        result = await fn();
+        try {
+          result = await fn();
+        } finally {
+          gate?.release();
+        }
       } catch (err) {
         this.semaphore.release();
         if (err instanceof RateLimitedError) {
@@ -74888,24 +75153,19 @@ var Scheduler = class {
    */
   async run(host, fn) {
     if (host === WAYBACK_HOST) {
-      await this.globalSemaphore.acquire();
-      try {
-        return await getWaybackSlot().run(fn);
-      } finally {
-        this.globalSemaphore.release();
-      }
+      return getWaybackSlot().run(fn, this.globalSemaphore);
     }
     const hostSemaphore = this.getOrCreateHostSemaphore(host);
-    await this.globalSemaphore.acquire();
+    await hostSemaphore.acquire();
     try {
-      await hostSemaphore.acquire();
+      await this.globalSemaphore.acquire();
       try {
         return await fn();
       } finally {
-        hostSemaphore.release();
+        this.globalSemaphore.release();
       }
     } finally {
-      this.globalSemaphore.release();
+      hostSemaphore.release();
     }
   }
   getOrCreateHostSemaphore(host) {
@@ -74935,7 +75195,7 @@ var Diff = class {
     return this.diffWithOptionsObj(oldTokens, newTokens, options, callback);
   }
   diffWithOptionsObj(oldTokens, newTokens, options, callback) {
-    var _a3;
+    var _a2;
     const done = (value) => {
       value = this.postProcess(value, options);
       if (callback) {
@@ -74953,7 +75213,7 @@ var Diff = class {
     if (options.maxEditLength != null) {
       maxEditLength = Math.min(maxEditLength, options.maxEditLength);
     }
-    const maxExecutionTime = (_a3 = options.timeout) !== null && _a3 !== void 0 ? _a3 : Infinity;
+    const maxExecutionTime = (_a2 = options.timeout) !== null && _a2 !== void 0 ? _a2 : Infinity;
     const abortAfterTimestamp = Date.now() + maxExecutionTime;
     const bestPath = [{ oldPos: -1, lastComponent: void 0 }];
     let newPos = this.extractCommon(bestPath[0], newTokens, oldTokens, 0, options);
@@ -75326,7 +75586,7 @@ function structuredPatch(oldFileName, newFileName, oldStr, newStr, oldHeader, ne
   }
 }
 function formatPatch2(patch, headerOptions) {
-  var _a3, _b, _c, _d, _e, _f;
+  var _a2, _b, _c, _d, _e, _f;
   if (!headerOptions) {
     headerOptions = INCLUDE_HEADERS;
   }
@@ -75354,7 +75614,7 @@ function formatPatch2(patch, headerOptions) {
     }
     ret.push("diff --git " + quoteFileNameIfNeeded(gitOldName) + " " + quoteFileNameIfNeeded(gitNewName));
     if (patch.isDelete) {
-      ret.push("deleted file mode " + ((_a3 = patch.oldMode) !== null && _a3 !== void 0 ? _a3 : "100644"));
+      ret.push("deleted file mode " + ((_a2 = patch.oldMode) !== null && _a2 !== void 0 ? _a2 : "100644"));
     }
     if (patch.isCreate) {
       ret.push("new file mode " + ((_b = patch.newMode) !== null && _b !== void 0 ? _b : "100644"));
@@ -75669,11 +75929,11 @@ var UPGRADE = /* @__PURE__ */ Symbol("upgrade");
 var VALUE = /* @__PURE__ */ Symbol("value");
 
 // ../../node_modules/.pnpm/htmlparser2@10.1.0/node_modules/htmlparser2/dist/esm/index.js
-var esm_exports3 = {};
-__export(esm_exports3, {
+var esm_exports2 = {};
+__export(esm_exports2, {
   DefaultHandler: () => DomHandler,
   DomHandler: () => DomHandler,
-  DomUtils: () => esm_exports2,
+  DomUtils: () => dist_exports2,
   ElementType: () => esm_exports,
   Parser: () => Parser4,
   QuoteType: () => QuoteType,
@@ -75733,11 +75993,11 @@ var fromCodePoint = (
   })
 );
 function replaceCodePoint2(codePoint) {
-  var _a3;
+  var _a2;
   if (codePoint >= 55296 && codePoint <= 57343 || codePoint > 1114111) {
     return 65533;
   }
-  return (_a3 = decodeMap.get(codePoint)) !== null && _a3 !== void 0 ? _a3 : codePoint;
+  return (_a2 = decodeMap.get(codePoint)) !== null && _a2 !== void 0 ? _a2 : codePoint;
 }
 
 // ../../node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/internal/decode-shared.js
@@ -75778,28 +76038,28 @@ var xmlDecodeTree = /* @__PURE__ */ decodeBase64("AAJhZ2xxBwARABMAFQBtAg0AAAAAAA
 
 // ../../node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/internal/bin-trie-flags.js
 var BinTrieFlags;
-(function(BinTrieFlags3) {
-  BinTrieFlags3[BinTrieFlags3["VALUE_LENGTH"] = 49152] = "VALUE_LENGTH";
-  BinTrieFlags3[BinTrieFlags3["FLAG13"] = 8192] = "FLAG13";
-  BinTrieFlags3[BinTrieFlags3["BRANCH_LENGTH"] = 8064] = "BRANCH_LENGTH";
-  BinTrieFlags3[BinTrieFlags3["JUMP_TABLE"] = 127] = "JUMP_TABLE";
+(function(BinTrieFlags2) {
+  BinTrieFlags2[BinTrieFlags2["VALUE_LENGTH"] = 49152] = "VALUE_LENGTH";
+  BinTrieFlags2[BinTrieFlags2["FLAG13"] = 8192] = "FLAG13";
+  BinTrieFlags2[BinTrieFlags2["BRANCH_LENGTH"] = 8064] = "BRANCH_LENGTH";
+  BinTrieFlags2[BinTrieFlags2["JUMP_TABLE"] = 127] = "JUMP_TABLE";
 })(BinTrieFlags || (BinTrieFlags = {}));
 
 // ../../node_modules/.pnpm/entities@7.0.1/node_modules/entities/dist/esm/decode.js
 var CharCodes;
-(function(CharCodes4) {
-  CharCodes4[CharCodes4["NUM"] = 35] = "NUM";
-  CharCodes4[CharCodes4["SEMI"] = 59] = "SEMI";
-  CharCodes4[CharCodes4["EQUALS"] = 61] = "EQUALS";
-  CharCodes4[CharCodes4["ZERO"] = 48] = "ZERO";
-  CharCodes4[CharCodes4["NINE"] = 57] = "NINE";
-  CharCodes4[CharCodes4["LOWER_A"] = 97] = "LOWER_A";
-  CharCodes4[CharCodes4["LOWER_F"] = 102] = "LOWER_F";
-  CharCodes4[CharCodes4["LOWER_X"] = 120] = "LOWER_X";
-  CharCodes4[CharCodes4["LOWER_Z"] = 122] = "LOWER_Z";
-  CharCodes4[CharCodes4["UPPER_A"] = 65] = "UPPER_A";
-  CharCodes4[CharCodes4["UPPER_F"] = 70] = "UPPER_F";
-  CharCodes4[CharCodes4["UPPER_Z"] = 90] = "UPPER_Z";
+(function(CharCodes3) {
+  CharCodes3[CharCodes3["NUM"] = 35] = "NUM";
+  CharCodes3[CharCodes3["SEMI"] = 59] = "SEMI";
+  CharCodes3[CharCodes3["EQUALS"] = 61] = "EQUALS";
+  CharCodes3[CharCodes3["ZERO"] = 48] = "ZERO";
+  CharCodes3[CharCodes3["NINE"] = 57] = "NINE";
+  CharCodes3[CharCodes3["LOWER_A"] = 97] = "LOWER_A";
+  CharCodes3[CharCodes3["LOWER_F"] = 102] = "LOWER_F";
+  CharCodes3[CharCodes3["LOWER_X"] = 120] = "LOWER_X";
+  CharCodes3[CharCodes3["LOWER_Z"] = 122] = "LOWER_Z";
+  CharCodes3[CharCodes3["UPPER_A"] = 65] = "UPPER_A";
+  CharCodes3[CharCodes3["UPPER_F"] = 70] = "UPPER_F";
+  CharCodes3[CharCodes3["UPPER_Z"] = 90] = "UPPER_Z";
 })(CharCodes || (CharCodes = {}));
 var TO_LOWER_BIT2 = 32;
 function isNumber2(code5) {
@@ -75815,18 +76075,18 @@ function isEntityInAttributeInvalidEnd2(code5) {
   return code5 === CharCodes.EQUALS || isAsciiAlphaNumeric2(code5);
 }
 var EntityDecoderState;
-(function(EntityDecoderState3) {
-  EntityDecoderState3[EntityDecoderState3["EntityStart"] = 0] = "EntityStart";
-  EntityDecoderState3[EntityDecoderState3["NumericStart"] = 1] = "NumericStart";
-  EntityDecoderState3[EntityDecoderState3["NumericDecimal"] = 2] = "NumericDecimal";
-  EntityDecoderState3[EntityDecoderState3["NumericHex"] = 3] = "NumericHex";
-  EntityDecoderState3[EntityDecoderState3["NamedEntity"] = 4] = "NamedEntity";
+(function(EntityDecoderState2) {
+  EntityDecoderState2[EntityDecoderState2["EntityStart"] = 0] = "EntityStart";
+  EntityDecoderState2[EntityDecoderState2["NumericStart"] = 1] = "NumericStart";
+  EntityDecoderState2[EntityDecoderState2["NumericDecimal"] = 2] = "NumericDecimal";
+  EntityDecoderState2[EntityDecoderState2["NumericHex"] = 3] = "NumericHex";
+  EntityDecoderState2[EntityDecoderState2["NamedEntity"] = 4] = "NamedEntity";
 })(EntityDecoderState || (EntityDecoderState = {}));
 var DecodingMode2;
-(function(DecodingMode4) {
-  DecodingMode4[DecodingMode4["Legacy"] = 0] = "Legacy";
-  DecodingMode4[DecodingMode4["Strict"] = 1] = "Strict";
-  DecodingMode4[DecodingMode4["Attribute"] = 2] = "Attribute";
+(function(DecodingMode3) {
+  DecodingMode3[DecodingMode3["Legacy"] = 0] = "Legacy";
+  DecodingMode3[DecodingMode3["Strict"] = 1] = "Strict";
+  DecodingMode3[DecodingMode3["Attribute"] = 2] = "Attribute";
 })(DecodingMode2 || (DecodingMode2 = {}));
 var EntityDecoder = class {
   constructor(decodeTree, emitCodePoint, errors) {
@@ -75967,9 +76227,9 @@ var EntityDecoder = class {
    * @returns The number of characters that were consumed.
    */
   emitNumericEntity(lastCp, expectedLength) {
-    var _a3;
+    var _a2;
     if (this.consumed <= expectedLength) {
-      (_a3 = this.errors) === null || _a3 === void 0 ? void 0 : _a3.absenceOfDigitsInNumericCharacterReference(this.consumed);
+      (_a2 = this.errors) === null || _a2 === void 0 ? void 0 : _a2.absenceOfDigitsInNumericCharacterReference(this.consumed);
       return 0;
     }
     if (lastCp === CharCodes.SEMI) {
@@ -76067,11 +76327,11 @@ var EntityDecoder = class {
    * @returns The number of characters consumed.
    */
   emitNotTerminatedNamedEntity() {
-    var _a3;
+    var _a2;
     const { result, decodeTree } = this;
     const valueLength = (decodeTree[result] & BinTrieFlags.VALUE_LENGTH) >> 14;
     this.emitNamedEntityData(result, valueLength, this.consumed);
-    (_a3 = this.errors) === null || _a3 === void 0 ? void 0 : _a3.missingSemicolonAfterCharacterReference();
+    (_a2 = this.errors) === null || _a2 === void 0 ? void 0 : _a2.missingSemicolonAfterCharacterReference();
     return this.consumed;
   }
   /**
@@ -76099,7 +76359,7 @@ var EntityDecoder = class {
    * @returns The number of characters consumed.
    */
   end() {
-    var _a3;
+    var _a2;
     switch (this.state) {
       case EntityDecoderState.NamedEntity: {
         return this.result !== 0 && (this.decodeMode !== DecodingMode2.Attribute || this.result === this.treeIndex) ? this.emitNotTerminatedNamedEntity() : 0;
@@ -76112,7 +76372,7 @@ var EntityDecoder = class {
         return this.emitNumericEntity(0, 3);
       }
       case EntityDecoderState.NumericStart: {
-        (_a3 = this.errors) === null || _a3 === void 0 ? void 0 : _a3.absenceOfDigitsInNumericCharacterReference(this.consumed);
+        (_a2 = this.errors) === null || _a2 === void 0 ? void 0 : _a2.absenceOfDigitsInNumericCharacterReference(this.consumed);
         return 0;
       }
       case EntityDecoderState.EntityStart: {
@@ -76152,34 +76412,34 @@ function determineBranch(decodeTree, current2, nodeIndex, char) {
 
 // ../../node_modules/.pnpm/htmlparser2@10.1.0/node_modules/htmlparser2/dist/esm/Tokenizer.js
 var CharCodes2;
-(function(CharCodes4) {
-  CharCodes4[CharCodes4["Tab"] = 9] = "Tab";
-  CharCodes4[CharCodes4["NewLine"] = 10] = "NewLine";
-  CharCodes4[CharCodes4["FormFeed"] = 12] = "FormFeed";
-  CharCodes4[CharCodes4["CarriageReturn"] = 13] = "CarriageReturn";
-  CharCodes4[CharCodes4["Space"] = 32] = "Space";
-  CharCodes4[CharCodes4["ExclamationMark"] = 33] = "ExclamationMark";
-  CharCodes4[CharCodes4["Number"] = 35] = "Number";
-  CharCodes4[CharCodes4["Amp"] = 38] = "Amp";
-  CharCodes4[CharCodes4["SingleQuote"] = 39] = "SingleQuote";
-  CharCodes4[CharCodes4["DoubleQuote"] = 34] = "DoubleQuote";
-  CharCodes4[CharCodes4["Dash"] = 45] = "Dash";
-  CharCodes4[CharCodes4["Slash"] = 47] = "Slash";
-  CharCodes4[CharCodes4["Zero"] = 48] = "Zero";
-  CharCodes4[CharCodes4["Nine"] = 57] = "Nine";
-  CharCodes4[CharCodes4["Semi"] = 59] = "Semi";
-  CharCodes4[CharCodes4["Lt"] = 60] = "Lt";
-  CharCodes4[CharCodes4["Eq"] = 61] = "Eq";
-  CharCodes4[CharCodes4["Gt"] = 62] = "Gt";
-  CharCodes4[CharCodes4["Questionmark"] = 63] = "Questionmark";
-  CharCodes4[CharCodes4["UpperA"] = 65] = "UpperA";
-  CharCodes4[CharCodes4["LowerA"] = 97] = "LowerA";
-  CharCodes4[CharCodes4["UpperF"] = 70] = "UpperF";
-  CharCodes4[CharCodes4["LowerF"] = 102] = "LowerF";
-  CharCodes4[CharCodes4["UpperZ"] = 90] = "UpperZ";
-  CharCodes4[CharCodes4["LowerZ"] = 122] = "LowerZ";
-  CharCodes4[CharCodes4["LowerX"] = 120] = "LowerX";
-  CharCodes4[CharCodes4["OpeningSquareBracket"] = 91] = "OpeningSquareBracket";
+(function(CharCodes3) {
+  CharCodes3[CharCodes3["Tab"] = 9] = "Tab";
+  CharCodes3[CharCodes3["NewLine"] = 10] = "NewLine";
+  CharCodes3[CharCodes3["FormFeed"] = 12] = "FormFeed";
+  CharCodes3[CharCodes3["CarriageReturn"] = 13] = "CarriageReturn";
+  CharCodes3[CharCodes3["Space"] = 32] = "Space";
+  CharCodes3[CharCodes3["ExclamationMark"] = 33] = "ExclamationMark";
+  CharCodes3[CharCodes3["Number"] = 35] = "Number";
+  CharCodes3[CharCodes3["Amp"] = 38] = "Amp";
+  CharCodes3[CharCodes3["SingleQuote"] = 39] = "SingleQuote";
+  CharCodes3[CharCodes3["DoubleQuote"] = 34] = "DoubleQuote";
+  CharCodes3[CharCodes3["Dash"] = 45] = "Dash";
+  CharCodes3[CharCodes3["Slash"] = 47] = "Slash";
+  CharCodes3[CharCodes3["Zero"] = 48] = "Zero";
+  CharCodes3[CharCodes3["Nine"] = 57] = "Nine";
+  CharCodes3[CharCodes3["Semi"] = 59] = "Semi";
+  CharCodes3[CharCodes3["Lt"] = 60] = "Lt";
+  CharCodes3[CharCodes3["Eq"] = 61] = "Eq";
+  CharCodes3[CharCodes3["Gt"] = 62] = "Gt";
+  CharCodes3[CharCodes3["Questionmark"] = 63] = "Questionmark";
+  CharCodes3[CharCodes3["UpperA"] = 65] = "UpperA";
+  CharCodes3[CharCodes3["LowerA"] = 97] = "LowerA";
+  CharCodes3[CharCodes3["UpperF"] = 70] = "UpperF";
+  CharCodes3[CharCodes3["LowerF"] = 102] = "LowerF";
+  CharCodes3[CharCodes3["UpperZ"] = 90] = "UpperZ";
+  CharCodes3[CharCodes3["LowerZ"] = 122] = "LowerZ";
+  CharCodes3[CharCodes3["LowerX"] = 120] = "LowerX";
+  CharCodes3[CharCodes3["OpeningSquareBracket"] = 91] = "OpeningSquareBracket";
 })(CharCodes2 || (CharCodes2 = {}));
 var State2;
 (function(State3) {
@@ -76954,7 +77214,7 @@ var htmlIntegrationElements = /* @__PURE__ */ new Set([
 var reNameEnd = /\s|\//;
 var Parser4 = class {
   constructor(cbs, options = {}) {
-    var _a3, _b, _c, _d, _e, _f;
+    var _a2, _b, _c, _d, _e, _f;
     this.options = options;
     this.startIndex = 0;
     this.endIndex = 0;
@@ -76970,7 +77230,7 @@ var Parser4 = class {
     this.ended = false;
     this.cbs = cbs !== null && cbs !== void 0 ? cbs : {};
     this.htmlMode = !this.options.xmlMode;
-    this.lowerCaseTagNames = (_a3 = options.lowerCaseTags) !== null && _a3 !== void 0 ? _a3 : this.htmlMode;
+    this.lowerCaseTagNames = (_a2 = options.lowerCaseTags) !== null && _a2 !== void 0 ? _a2 : this.htmlMode;
     this.lowerCaseAttributeNames = (_b = options.lowerCaseAttributeNames) !== null && _b !== void 0 ? _b : this.htmlMode;
     this.recognizeSelfClosing = (_c = options.recognizeSelfClosing) !== null && _c !== void 0 ? _c : !this.htmlMode;
     this.tokenizer = new ((_d = options.Tokenizer) !== null && _d !== void 0 ? _d : Tokenizer2)(this.options, this);
@@ -76980,17 +77240,17 @@ var Parser4 = class {
   // Tokenizer event handlers
   /** @internal */
   ontext(start2, endIndex) {
-    var _a3, _b;
+    var _a2, _b;
     const data2 = this.getSlice(start2, endIndex);
     this.endIndex = endIndex - 1;
-    (_b = (_a3 = this.cbs).ontext) === null || _b === void 0 ? void 0 : _b.call(_a3, data2);
+    (_b = (_a2 = this.cbs).ontext) === null || _b === void 0 ? void 0 : _b.call(_a2, data2);
     this.startIndex = endIndex;
   }
   /** @internal */
   ontextentity(cp, endIndex) {
-    var _a3, _b;
+    var _a2, _b;
     this.endIndex = endIndex - 1;
-    (_b = (_a3 = this.cbs).ontext) === null || _b === void 0 ? void 0 : _b.call(_a3, fromCodePoint(cp));
+    (_b = (_a2 = this.cbs).ontext) === null || _b === void 0 ? void 0 : _b.call(_a2, fromCodePoint(cp));
     this.startIndex = endIndex;
   }
   /**
@@ -77010,14 +77270,14 @@ var Parser4 = class {
     this.emitOpenTag(name2);
   }
   emitOpenTag(name2) {
-    var _a3, _b, _c, _d;
+    var _a2, _b, _c, _d;
     this.openTagStart = this.startIndex;
     this.tagname = name2;
     const impliesClose = this.htmlMode && openImpliesClose.get(name2);
     if (impliesClose) {
       while (this.stack.length > 0 && impliesClose.has(this.stack[0])) {
         const element = this.stack.shift();
-        (_b = (_a3 = this.cbs).onclosetag) === null || _b === void 0 ? void 0 : _b.call(_a3, element, true);
+        (_b = (_a2 = this.cbs).onclosetag) === null || _b === void 0 ? void 0 : _b.call(_a2, element, true);
       }
     }
     if (!this.isVoidElement(name2)) {
@@ -77035,10 +77295,10 @@ var Parser4 = class {
       this.attribs = {};
   }
   endOpenTag(isImplied) {
-    var _a3, _b;
+    var _a2, _b;
     this.startIndex = this.openTagStart;
     if (this.attribs) {
-      (_b = (_a3 = this.cbs).onopentag) === null || _b === void 0 ? void 0 : _b.call(_a3, this.tagname, this.attribs, isImplied);
+      (_b = (_a2 = this.cbs).onopentag) === null || _b === void 0 ? void 0 : _b.call(_a2, this.tagname, this.attribs, isImplied);
       this.attribs = null;
     }
     if (this.cbs.onclosetag && this.isVoidElement(this.tagname)) {
@@ -77054,7 +77314,7 @@ var Parser4 = class {
   }
   /** @internal */
   onclosetag(start2, endIndex) {
-    var _a3, _b, _c, _d, _e, _f, _g, _h;
+    var _a2, _b, _c, _d, _e, _f, _g, _h;
     this.endIndex = endIndex;
     let name2 = this.getSlice(start2, endIndex);
     if (this.lowerCaseTagNames) {
@@ -77068,7 +77328,7 @@ var Parser4 = class {
       if (pos !== -1) {
         for (let index2 = 0; index2 <= pos; index2++) {
           const element = this.stack.shift();
-          (_b = (_a3 = this.cbs).onclosetag) === null || _b === void 0 ? void 0 : _b.call(_a3, element, index2 !== pos);
+          (_b = (_a2 = this.cbs).onclosetag) === null || _b === void 0 ? void 0 : _b.call(_a2, element, index2 !== pos);
         }
       } else if (this.htmlMode && name2 === "p") {
         this.emitOpenTag("p");
@@ -77092,11 +77352,11 @@ var Parser4 = class {
     }
   }
   closeCurrentTag(isOpenImplied) {
-    var _a3, _b;
+    var _a2, _b;
     const name2 = this.tagname;
     this.endOpenTag(isOpenImplied);
     if (this.stack[0] === name2) {
-      (_b = (_a3 = this.cbs).onclosetag) === null || _b === void 0 ? void 0 : _b.call(_a3, name2, !isOpenImplied);
+      (_b = (_a2 = this.cbs).onclosetag) === null || _b === void 0 ? void 0 : _b.call(_a2, name2, !isOpenImplied);
       this.stack.shift();
     }
   }
@@ -77116,9 +77376,9 @@ var Parser4 = class {
   }
   /** @internal */
   onattribend(quote, endIndex) {
-    var _a3, _b;
+    var _a2, _b;
     this.endIndex = endIndex;
-    (_b = (_a3 = this.cbs).onattribute) === null || _b === void 0 ? void 0 : _b.call(_a3, this.attribname, this.attribvalue, quote === QuoteType.Double ? '"' : quote === QuoteType.Single ? "'" : quote === QuoteType.NoValue ? void 0 : null);
+    (_b = (_a2 = this.cbs).onattribute) === null || _b === void 0 ? void 0 : _b.call(_a2, this.attribname, this.attribvalue, quote === QuoteType.Double ? '"' : quote === QuoteType.Single ? "'" : quote === QuoteType.NoValue ? void 0 : null);
     if (this.attribs && !Object.prototype.hasOwnProperty.call(this.attribs, this.attribname)) {
       this.attribs[this.attribname] = this.attribvalue;
     }
@@ -77154,19 +77414,19 @@ var Parser4 = class {
   }
   /** @internal */
   oncomment(start2, endIndex, offset2) {
-    var _a3, _b, _c, _d;
+    var _a2, _b, _c, _d;
     this.endIndex = endIndex;
-    (_b = (_a3 = this.cbs).oncomment) === null || _b === void 0 ? void 0 : _b.call(_a3, this.getSlice(start2, endIndex - offset2));
+    (_b = (_a2 = this.cbs).oncomment) === null || _b === void 0 ? void 0 : _b.call(_a2, this.getSlice(start2, endIndex - offset2));
     (_d = (_c = this.cbs).oncommentend) === null || _d === void 0 ? void 0 : _d.call(_c);
     this.startIndex = endIndex + 1;
   }
   /** @internal */
   oncdata(start2, endIndex, offset2) {
-    var _a3, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+    var _a2, _b, _c, _d, _e, _f, _g, _h, _j, _k;
     this.endIndex = endIndex;
     const value = this.getSlice(start2, endIndex - offset2);
     if (!this.htmlMode || this.options.recognizeCDATA) {
-      (_b = (_a3 = this.cbs).oncdatastart) === null || _b === void 0 ? void 0 : _b.call(_a3);
+      (_b = (_a2 = this.cbs).oncdatastart) === null || _b === void 0 ? void 0 : _b.call(_a2);
       (_d = (_c = this.cbs).ontext) === null || _d === void 0 ? void 0 : _d.call(_c, value);
       (_f = (_e = this.cbs).oncdataend) === null || _f === void 0 ? void 0 : _f.call(_e);
     } else {
@@ -77177,21 +77437,21 @@ var Parser4 = class {
   }
   /** @internal */
   onend() {
-    var _a3, _b;
+    var _a2, _b;
     if (this.cbs.onclosetag) {
       this.endIndex = this.startIndex;
       for (let index2 = 0; index2 < this.stack.length; index2++) {
         this.cbs.onclosetag(this.stack[index2], true);
       }
     }
-    (_b = (_a3 = this.cbs).onend) === null || _b === void 0 ? void 0 : _b.call(_a3);
+    (_b = (_a2 = this.cbs).onend) === null || _b === void 0 ? void 0 : _b.call(_a2);
   }
   /**
    * Resets the parser to a blank state, ready to parse a new HTML document
    */
   reset() {
-    var _a3, _b, _c, _d;
-    (_b = (_a3 = this.cbs).onreset) === null || _b === void 0 ? void 0 : _b.call(_a3);
+    var _a2, _b, _c, _d;
+    (_b = (_a2 = this.cbs).onreset) === null || _b === void 0 ? void 0 : _b.call(_a2);
     this.tokenizer.reset();
     this.tagname = "";
     this.attribname = "";
@@ -77239,9 +77499,9 @@ var Parser4 = class {
    * @param chunk Chunk to parse.
    */
   write(chunk) {
-    var _a3, _b;
+    var _a2, _b;
     if (this.ended) {
-      (_b = (_a3 = this.cbs).onerror) === null || _b === void 0 ? void 0 : _b.call(_a3, new Error(".write() after done!"));
+      (_b = (_a2 = this.cbs).onerror) === null || _b === void 0 ? void 0 : _b.call(_a2, new Error(".write() after done!"));
       return;
     }
     this.buffers.push(chunk);
@@ -77256,9 +77516,9 @@ var Parser4 = class {
    * @param chunk Optional final chunk to parse.
    */
   end(chunk) {
-    var _a3, _b;
+    var _a2, _b;
     if (this.ended) {
-      (_b = (_a3 = this.cbs).onerror) === null || _b === void 0 ? void 0 : _b.call(_a3, new Error(".end() after done!"));
+      (_b = (_a2 = this.cbs).onerror) === null || _b === void 0 ? void 0 : _b.call(_a2, new Error(".end() after done!"));
       return;
     }
     if (chunk)
@@ -77451,8 +77711,8 @@ var NodeWithChildren = class extends Node3 {
   // Aliases
   /** First child of the node. */
   get firstChild() {
-    var _a3;
-    return (_a3 = this.children[0]) !== null && _a3 !== void 0 ? _a3 : null;
+    var _a2;
+    return (_a2 = this.children[0]) !== null && _a2 !== void 0 ? _a2 : null;
   }
   /** Last child of the node. */
   get lastChild() {
@@ -77515,11 +77775,11 @@ var Element = class extends NodeWithChildren {
   }
   get attributes() {
     return Object.keys(this.attribs).map((name2) => {
-      var _a3, _b;
+      var _a2, _b;
       return {
         name: name2,
         value: this.attribs[name2],
-        namespace: (_a3 = this["x-attribsNamespace"]) === null || _a3 === void 0 ? void 0 : _a3[name2],
+        namespace: (_a2 = this["x-attribsNamespace"]) === null || _a2 === void 0 ? void 0 : _a2[name2],
         prefix: (_b = this["x-attribsPrefix"]) === null || _b === void 0 ? void 0 : _b[name2]
       };
     });
@@ -77542,9 +77802,6 @@ function isDirective(node2) {
 }
 function isDocument(node2) {
   return node2.type === ElementType.Root;
-}
-function hasChildren(node2) {
-  return Object.prototype.hasOwnProperty.call(node2, "children");
 }
 function cloneNode(node2, recursive = false) {
   let result;
@@ -77740,9 +77997,9 @@ var DomHandler = class {
   }
 };
 
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/index.js
-var esm_exports2 = {};
-__export(esm_exports2, {
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/index.js
+var dist_exports2 = {};
+__export(dist_exports2, {
   DocumentPosition: () => DocumentPosition,
   append: () => append,
   appendChild: () => appendChild,
@@ -77752,7 +78009,6 @@ __export(esm_exports2, {
   find: () => find,
   findAll: () => findAll,
   findOne: () => findOne,
-  findOneChild: () => findOneChild,
   getAttributeValue: () => getAttributeValue,
   getChildren: () => getChildren,
   getElementById: () => getElementById,
@@ -77768,13 +78024,7 @@ __export(esm_exports2, {
   getSiblings: () => getSiblings,
   getText: () => getText,
   hasAttrib: () => hasAttrib,
-  hasChildren: () => hasChildren,
   innerText: () => innerText,
-  isCDATA: () => isCDATA,
-  isComment: () => isComment,
-  isDocument: () => isDocument,
-  isTag: () => isTag2,
-  isText: () => isText,
   nextElementSibling: () => nextElementSibling,
   prepend: () => prepend,
   prependChild: () => prependChild,
@@ -77787,1179 +78037,623 @@ __export(esm_exports2, {
   uniqueSort: () => uniqueSort
 });
 
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/generated/decode-data-html.js
-var decode_data_html_default = new Uint16Array(
-  // prettier-ignore
-  'ᵁ<Õıʊҝջאٵ۞ޢߖࠏ੊ઑඡ๭༉༦჊ረዡᐕᒝᓃᓟᔥ\0\0\0\0\0\0ᕫᛍᦍᰒᷝ὾⁠↰⊍⏀⏻⑂⠤⤒ⴈ⹈⿎〖㊺㘹㞬㣾㨨㩱㫠㬮ࠀEMabcfglmnoprstu\\bfms¦³¹ÈÏlig耻Æ䃆P耻&䀦cute耻Á䃁reve;䄂Āiyx}rc耻Â䃂;䐐r;쀀𝔄rave耻À䃀pha;䎑acr;䄀d;橓Āgp¡on;䄄f;쀀𝔸plyFunction;恡ing耻Å䃅Ācs¾Ãr;쀀𝒜ign;扔ilde耻Ã䃃ml耻Ä䃄ЀaceforsuåûþėĜĢħĪĀcrêòkslash;或Ŷöø;櫧ed;挆y;䐑ƀcrtąċĔause;戵noullis;愬a;䎒r;쀀𝔅pf;쀀𝔹eve;䋘còēmpeq;扎܀HOacdefhilorsuōőŖƀƞƢƵƷƺǜȕɳɸɾcy;䐧PY耻©䂩ƀcpyŝŢźute;䄆Ā;iŧŨ拒talDifferentialD;慅leys;愭ȀaeioƉƎƔƘron;䄌dil耻Ç䃇rc;䄈nint;戰ot;䄊ĀdnƧƭilla;䂸terDot;䂷òſi;䎧rcleȀDMPTǇǋǑǖot;抙inus;抖lus;投imes;抗oĀcsǢǸkwiseContourIntegral;戲eCurlyĀDQȃȏoubleQuote;思uote;怙ȀlnpuȞȨɇɕonĀ;eȥȦ户;橴ƀgitȯȶȺruent;扡nt;戯ourIntegral;戮ĀfrɌɎ;愂oduct;成nterClockwiseContourIntegral;戳oss;樯cr;쀀𝒞pĀ;Cʄʅ拓ap;才րDJSZacefiosʠʬʰʴʸˋ˗ˡ˦̳ҍĀ;oŹʥtrahd;椑cy;䐂cy;䐅cy;䐏ƀgrsʿ˄ˇger;怡r;憡hv;櫤Āayː˕ron;䄎;䐔lĀ;t˝˞戇a;䎔r;쀀𝔇Āaf˫̧Ācm˰̢riticalȀADGT̖̜̀̆cute;䂴oŴ̋̍;䋙bleAcute;䋝rave;䁠ilde;䋜ond;拄ferentialD;慆Ѱ̽\0\0\0͔͂\0Ѕf;쀀𝔻ƀ;DE͈͉͍䂨ot;惜qual;扐blèCDLRUVͣͲ΂ϏϢϸontourIntegraìȹoɴ͹\0\0ͻ»͉nArrow;懓Āeo·ΤftƀARTΐΖΡrrow;懐ightArrow;懔eåˊngĀLRΫτeftĀARγιrrow;柸ightArrow;柺ightArrow;柹ightĀATϘϞrrow;懒ee;抨pɁϩ\0\0ϯrrow;懑ownArrow;懕erticalBar;戥ǹABLRTaВЪаўѿͼrrowƀ;BUНОТ憓ar;椓pArrow;懵reve;䌑eft˒к\0ц\0ѐightVector;楐eeVector;楞ectorĀ;Bљњ憽ar;楖ightǔѧ\0ѱeeVector;楟ectorĀ;BѺѻ懁ar;楗eeĀ;A҆҇护rrow;憧ĀctҒҗr;쀀𝒟rok;䄐ࠀNTacdfglmopqstuxҽӀӄӋӞӢӧӮӵԡԯԶՒ՝ՠեG;䅊H耻Ð䃐cute耻É䃉ƀaiyӒӗӜron;䄚rc耻Ê䃊;䐭ot;䄖r;쀀𝔈rave耻È䃈ement;戈ĀapӺӾcr;䄒tyɓԆ\0\0ԒmallSquare;旻erySmallSquare;斫ĀgpԦԪon;䄘f;쀀𝔼silon;䎕uĀaiԼՉlĀ;TՂՃ橵ilde;扂librium;懌Āci՗՚r;愰m;橳a;䎗ml耻Ë䃋Āipժկsts;戃onentialE;慇ʀcfiosօֈ֍ֲ׌y;䐤r;쀀𝔉lledɓ֗\0\0֣mallSquare;旼erySmallSquare;斪Ͱֺ\0ֿ\0\0ׄf;쀀𝔽All;戀riertrf;愱cò׋؀JTabcdfgorstר׬ׯ׺؀ؒؖ؛؝أ٬ٲcy;䐃耻>䀾mmaĀ;d׷׸䎓;䏜reve;䄞ƀeiy؇،ؐdil;䄢rc;䄜;䐓ot;䄠r;쀀𝔊;拙pf;쀀𝔾eater̀EFGLSTصلَٖٛ٦qualĀ;Lؾؿ扥ess;招ullEqual;执reater;檢ess;扷lantEqual;橾ilde;扳cr;쀀𝒢;扫ЀAacfiosuڅڋږڛڞڪھۊRDcy;䐪Āctڐڔek;䋇;䁞irc;䄤r;愌lbertSpace;愋ǰگ\0ڲf;愍izontalLine;攀Āctۃۅòکrok;䄦mpńېۘownHumðįqual;扏܀EJOacdfgmnostuۺ۾܃܇܎ܚܞܡܨ݄ݸދޏޕcy;䐕lig;䄲cy;䐁cute耻Í䃍Āiyܓܘrc耻Î䃎;䐘ot;䄰r;愑rave耻Ì䃌ƀ;apܠܯܿĀcgܴܷr;䄪inaryI;慈lieóϝǴ݉\0ݢĀ;eݍݎ戬Āgrݓݘral;戫section;拂isibleĀCTݬݲomma;恣imes;恢ƀgptݿރވon;䄮f;쀀𝕀a;䎙cr;愐ilde;䄨ǫޚ\0ޞcy;䐆l耻Ï䃏ʀcfosuެ޷޼߂ߐĀiyޱ޵rc;䄴;䐙r;쀀𝔍pf;쀀𝕁ǣ߇\0ߌr;쀀𝒥rcy;䐈kcy;䐄΀HJacfosߤߨ߽߬߱ࠂࠈcy;䐥cy;䐌ppa;䎚Āey߶߻dil;䄶;䐚r;쀀𝔎pf;쀀𝕂cr;쀀𝒦րJTaceflmostࠥࠩࠬࡐࡣ঳সে্਷ੇcy;䐉耻<䀼ʀcmnpr࠷࠼ࡁࡄࡍute;䄹bda;䎛g;柪lacetrf;愒r;憞ƀaeyࡗ࡜ࡡron;䄽dil;䄻;䐛Āfsࡨ॰tԀACDFRTUVarࡾࢩࢱࣦ࣠ࣼयज़ΐ४Ānrࢃ࢏gleBracket;柨rowƀ;BR࢙࢚࢞憐ar;懤ightArrow;懆eiling;挈oǵࢷ\0ࣃbleBracket;柦nǔࣈ\0࣒eeVector;楡ectorĀ;Bࣛࣜ懃ar;楙loor;挊ightĀAV࣯ࣵrrow;憔ector;楎Āerँगeƀ;AVउऊऐ抣rrow;憤ector;楚iangleƀ;BEतथऩ抲ar;槏qual;抴pƀDTVषूौownVector;楑eeVector;楠ectorĀ;Bॖॗ憿ar;楘ectorĀ;B॥०憼ar;楒ightáΜs̀EFGLSTॾঋকঝঢভqualGreater;拚ullEqual;扦reater;扶ess;檡lantEqual;橽ilde;扲r;쀀𝔏Ā;eঽা拘ftarrow;懚idot;䄿ƀnpw৔ਖਛgȀLRlr৞৷ਂਐeftĀAR০৬rrow;柵ightArrow;柷ightArrow;柶eftĀarγਊightáοightáϊf;쀀𝕃erĀLRਢਬeftArrow;憙ightArrow;憘ƀchtਾੀੂòࡌ;憰rok;䅁;扪Ѐacefiosuਗ਼੝੠੷੼અઋ઎p;椅y;䐜Ādl੥੯iumSpace;恟lintrf;愳r;쀀𝔐nusPlus;戓pf;쀀𝕄cò੶;䎜ҀJacefostuણધભીଔଙඑ඗ඞcy;䐊cute;䅃ƀaey઴હાron;䅇dil;䅅;䐝ƀgswે૰଎ativeƀMTV૓૟૨ediumSpace;怋hiĀcn૦૘ë૙eryThiî૙tedĀGL૸ଆreaterGreateòٳessLesóੈLine;䀊r;쀀𝔑ȀBnptଢନଷ଺reak;恠BreakingSpace;䂠f;愕ڀ;CDEGHLNPRSTV୕ୖ୪୼஡௫ఄ౞಄ದ೘ൡඅ櫬Āou୛୤ngruent;扢pCap;扭oubleVerticalBar;戦ƀlqxஃஊ஛ement;戉ualĀ;Tஒஓ扠ilde;쀀≂̸ists;戄reater΀;EFGLSTஶஷ஽௉௓௘௥扯qual;扱ullEqual;쀀≧̸reater;쀀≫̸ess;批lantEqual;쀀⩾̸ilde;扵umpń௲௽ownHump;쀀≎̸qual;쀀≏̸eĀfsఊధtTriangleƀ;BEచఛడ拪ar;쀀⧏̸qual;括s̀;EGLSTవశ఼ౄోౘ扮qual;扰reater;扸ess;쀀≪̸lantEqual;쀀⩽̸ilde;扴estedĀGL౨౹reaterGreater;쀀⪢̸essLess;쀀⪡̸recedesƀ;ESಒಓಛ技qual;쀀⪯̸lantEqual;拠ĀeiಫಹverseElement;戌ghtTriangleƀ;BEೋೌ೒拫ar;쀀⧐̸qual;拭ĀquೝഌuareSuĀbp೨೹setĀ;E೰ೳ쀀⊏̸qual;拢ersetĀ;Eഃആ쀀⊐̸qual;拣ƀbcpഓതൎsetĀ;Eഛഞ쀀⊂⃒qual;抈ceedsȀ;ESTലള഻െ抁qual;쀀⪰̸lantEqual;拡ilde;쀀≿̸ersetĀ;E൘൛쀀⊃⃒qual;抉ildeȀ;EFT൮൯൵ൿ扁qual;扄ullEqual;扇ilde;扉erticalBar;戤cr;쀀𝒩ilde耻Ñ䃑;䎝܀Eacdfgmoprstuvලෂ෉෕ෛ෠෧෼ขภยา฿ไlig;䅒cute耻Ó䃓Āiy෎ීrc耻Ô䃔;䐞blac;䅐r;쀀𝔒rave耻Ò䃒ƀaei෮ෲ෶cr;䅌ga;䎩cron;䎟pf;쀀𝕆enCurlyĀDQฎบoubleQuote;怜uote;怘;橔Āclวฬr;쀀𝒪ash耻Ø䃘iŬื฼de耻Õ䃕es;樷ml耻Ö䃖erĀBP๋๠Āar๐๓r;怾acĀek๚๜;揞et;掴arenthesis;揜Ҁacfhilors๿ງຊຏຒດຝະ໼rtialD;戂y;䐟r;쀀𝔓i;䎦;䎠usMinus;䂱Āipຢອncareplanåڝf;愙Ȁ;eio຺ູ໠໤檻cedesȀ;EST່້໏໚扺qual;檯lantEqual;扼ilde;找me;怳Ādp໩໮uct;戏ortionĀ;aȥ໹l;戝Āci༁༆r;쀀𝒫;䎨ȀUfos༑༖༛༟OT耻"䀢r;쀀𝔔pf;愚cr;쀀𝒬؀BEacefhiorsu༾གྷཇའཱིྦྷྪྭ႖ႩႴႾarr;椐G耻®䂮ƀcnrཎནབute;䅔g;柫rĀ;tཛྷཝ憠l;椖ƀaeyཧཬཱron;䅘dil;䅖;䐠Ā;vླྀཹ愜erseĀEUྂྙĀlq྇ྎement;戋uilibrium;懋pEquilibrium;楯r»ཹo;䎡ghtЀACDFTUVa࿁࿫࿳ဢဨၛႇϘĀnr࿆࿒gleBracket;柩rowƀ;BL࿜࿝࿡憒ar;懥eftArrow;懄eiling;按oǵ࿹\0စbleBracket;柧nǔည\0နeeVector;楝ectorĀ;Bဝသ懂ar;楕loor;挋Āerိ၃eƀ;AVဵံြ抢rrow;憦ector;楛iangleƀ;BEၐၑၕ抳ar;槐qual;抵pƀDTVၣၮၸownVector;楏eeVector;楜ectorĀ;Bႂႃ憾ar;楔ectorĀ;B႑႒懀ar;楓Āpuႛ႞f;愝ndImplies;楰ightarrow;懛ĀchႹႼr;愛;憱leDelayed;槴ڀHOacfhimoqstuფჱჷჽᄙᄞᅑᅖᅡᅧᆵᆻᆿĀCcჩხHcy;䐩y;䐨FTcy;䐬cute;䅚ʀ;aeiyᄈᄉᄎᄓᄗ檼ron;䅠dil;䅞rc;䅜;䐡r;쀀𝔖ortȀDLRUᄪᄴᄾᅉownArrow»ОeftArrow»࢚ightArrow»࿝pArrow;憑gma;䎣allCircle;战pf;쀀𝕊ɲᅭ\0\0ᅰt;戚areȀ;ISUᅻᅼᆉᆯ斡ntersection;抓uĀbpᆏᆞsetĀ;Eᆗᆘ抏qual;抑ersetĀ;Eᆨᆩ抐qual;抒nion;抔cr;쀀𝒮ar;拆ȀbcmpᇈᇛሉላĀ;sᇍᇎ拐etĀ;Eᇍᇕqual;抆ĀchᇠህeedsȀ;ESTᇭᇮᇴᇿ扻qual;檰lantEqual;扽ilde;承Tháྌ;我ƀ;esሒሓሣ拑rsetĀ;Eሜም抃qual;抇et»ሓրHRSacfhiorsሾቄ቉ቕ቞ቱቶኟዂወዑORN耻Þ䃞ADE;愢ĀHc቎ቒcy;䐋y;䐦Ābuቚቜ;䀉;䎤ƀaeyብቪቯron;䅤dil;䅢;䐢r;쀀𝔗Āeiቻ኉ǲኀ\0ኇefore;戴a;䎘Ācn኎ኘkSpace;쀀  Space;怉ldeȀ;EFTካኬኲኼ戼qual;扃ullEqual;扅ilde;扈pf;쀀𝕋ipleDot;惛Āctዖዛr;쀀𝒯rok;䅦ૡዷጎጚጦ\0ጬጱ\0\0\0\0\0ጸጽ፷ᎅ\0᏿ᐄᐊᐐĀcrዻጁute耻Ú䃚rĀ;oጇገ憟cir;楉rǣጓ\0጖y;䐎ve;䅬Āiyጞጣrc耻Û䃛;䐣blac;䅰r;쀀𝔘rave耻Ù䃙acr;䅪Ādiፁ፩erĀBPፈ፝Āarፍፐr;䁟acĀekፗፙ;揟et;掵arenthesis;揝onĀ;P፰፱拃lus;抎Āgp፻፿on;䅲f;쀀𝕌ЀADETadps᎕ᎮᎸᏄϨᏒᏗᏳrrowƀ;BDᅐᎠᎤar;椒ownArrow;懅ownArrow;憕quilibrium;楮eeĀ;AᏋᏌ报rrow;憥ownáϳerĀLRᏞᏨeftArrow;憖ightArrow;憗iĀ;lᏹᏺ䏒on;䎥ing;䅮cr;쀀𝒰ilde;䅨ml耻Ü䃜ҀDbcdefosvᐧᐬᐰᐳᐾᒅᒊᒐᒖash;披ar;櫫y;䐒ashĀ;lᐻᐼ抩;櫦Āerᑃᑅ;拁ƀbtyᑌᑐᑺar;怖Ā;iᑏᑕcalȀBLSTᑡᑥᑪᑴar;戣ine;䁼eparator;杘ilde;所ThinSpace;怊r;쀀𝔙pf;쀀𝕍cr;쀀𝒱dash;抪ʀcefosᒧᒬᒱᒶᒼirc;䅴dge;拀r;쀀𝔚pf;쀀𝕎cr;쀀𝒲Ȁfiosᓋᓐᓒᓘr;쀀𝔛;䎞pf;쀀𝕏cr;쀀𝒳ҀAIUacfosuᓱᓵᓹᓽᔄᔏᔔᔚᔠcy;䐯cy;䐇cy;䐮cute耻Ý䃝Āiyᔉᔍrc;䅶;䐫r;쀀𝔜pf;쀀𝕐cr;쀀𝒴ml;䅸ЀHacdefosᔵᔹᔿᕋᕏᕝᕠᕤcy;䐖cute;䅹Āayᕄᕉron;䅽;䐗ot;䅻ǲᕔ\0ᕛoWidtè૙a;䎖r;愨pf;愤cr;쀀𝒵௡ᖃᖊᖐ\0ᖰᖶᖿ\0\0\0\0ᗆᗛᗫᙟ᙭\0ᚕ᚛ᚲᚹ\0ᚾcute耻á䃡reve;䄃̀;Ediuyᖜᖝᖡᖣᖨᖭ戾;쀀∾̳;房rc耻â䃢te肻´̆;䐰lig耻æ䃦Ā;r²ᖺ;쀀𝔞rave耻à䃠ĀepᗊᗖĀfpᗏᗔsym;愵èᗓha;䎱ĀapᗟcĀclᗤᗧr;䄁g;樿ɤᗰ\0\0ᘊʀ;adsvᗺᗻᗿᘁᘇ戧nd;橕;橜lope;橘;橚΀;elmrszᘘᘙᘛᘞᘿᙏᙙ戠;榤e»ᘙsdĀ;aᘥᘦ戡ѡᘰᘲᘴᘶᘸᘺᘼᘾ;榨;榩;榪;榫;榬;榭;榮;榯tĀ;vᙅᙆ戟bĀ;dᙌᙍ抾;榝Āptᙔᙗh;戢»¹arr;捼Āgpᙣᙧon;䄅f;쀀𝕒΀;Eaeiop዁ᙻᙽᚂᚄᚇᚊ;橰cir;橯;扊d;手s;䀧roxĀ;e዁ᚒñᚃing耻å䃥ƀctyᚡᚦᚨr;쀀𝒶;䀪mpĀ;e዁ᚯñʈilde耻ã䃣ml耻ä䃤Āciᛂᛈoninôɲnt;樑ࠀNabcdefiklnoprsu᛭ᛱᜰ᜼ᝃᝈ᝸᝽០៦ᠹᡐᜍ᤽᥈ᥰot;櫭Ācrᛶ᜞kȀcepsᜀᜅᜍᜓong;扌psilon;䏶rime;怵imĀ;e᜚᜛戽q;拍Ŷᜢᜦee;抽edĀ;gᜬᜭ挅e»ᜭrkĀ;t፜᜷brk;掶Āoyᜁᝁ;䐱quo;怞ʀcmprtᝓ᝛ᝡᝤᝨausĀ;eĊĉptyv;榰séᜌnoõēƀahwᝯ᝱ᝳ;䎲;愶een;扬r;쀀𝔟g΀costuvwឍឝឳេ៕៛៞ƀaiuបពរðݠrc;旯p»፱ƀdptឤឨឭot;樀lus;樁imes;樂ɱឹ\0\0ើcup;樆ar;昅riangleĀdu៍្own;施p;斳plus;樄eåᑄåᒭarow;植ƀako៭ᠦᠵĀcn៲ᠣkƀlst៺֫᠂ozenge;槫riangleȀ;dlr᠒᠓᠘᠝斴own;斾eft;旂ight;斸k;搣Ʊᠫ\0ᠳƲᠯ\0ᠱ;斒;斑4;斓ck;斈ĀeoᠾᡍĀ;qᡃᡆ쀀=⃥uiv;쀀≡⃥t;挐Ȁptwxᡙᡞᡧᡬf;쀀𝕓Ā;tᏋᡣom»Ꮜtie;拈؀DHUVbdhmptuvᢅᢖᢪᢻᣗᣛᣬ᣿ᤅᤊᤐᤡȀLRlrᢎᢐᢒᢔ;敗;敔;敖;敓ʀ;DUduᢡᢢᢤᢦᢨ敐;敦;敩;敤;敧ȀLRlrᢳᢵᢷᢹ;敝;敚;敜;教΀;HLRhlrᣊᣋᣍᣏᣑᣓᣕ救;敬;散;敠;敫;敢;敟ox;槉ȀLRlrᣤᣦᣨᣪ;敕;敒;攐;攌ʀ;DUduڽ᣷᣹᣻᣽;敥;敨;攬;攴inus;抟lus;択imes;抠ȀLRlrᤙᤛᤝ᤟;敛;敘;攘;攔΀;HLRhlrᤰᤱᤳᤵᤷ᤻᤹攂;敪;敡;敞;攼;攤;攜Āevģ᥂bar耻¦䂦Ȁceioᥑᥖᥚᥠr;쀀𝒷mi;恏mĀ;e᜚᜜lƀ;bhᥨᥩᥫ䁜;槅sub;柈Ŭᥴ᥾lĀ;e᥹᥺怢t»᥺pƀ;Eeįᦅᦇ;檮Ā;qۜۛೡᦧ\0᧨ᨑᨕᨲ\0ᨷᩐ\0\0᪴\0\0᫁\0\0ᬡᬮ᭍᭒\0᯽\0ᰌƀcpr᦭ᦲ᧝ute;䄇̀;abcdsᦿᧀᧄ᧊᧕᧙戩nd;橄rcup;橉Āau᧏᧒p;橋p;橇ot;橀;쀀∩︀Āeo᧢᧥t;恁îړȀaeiu᧰᧻ᨁᨅǰ᧵\0᧸s;橍on;䄍dil耻ç䃧rc;䄉psĀ;sᨌᨍ橌m;橐ot;䄋ƀdmnᨛᨠᨦil肻¸ƭptyv;榲t脀¢;eᨭᨮ䂢räƲr;쀀𝔠ƀceiᨽᩀᩍy;䑇ckĀ;mᩇᩈ朓ark»ᩈ;䏇r΀;Ecefms᩟᩠ᩢᩫ᪤᪪᪮旋;槃ƀ;elᩩᩪᩭ䋆q;扗eɡᩴ\0\0᪈rrowĀlr᩼᪁eft;憺ight;憻ʀRSacd᪒᪔᪖᪚᪟»ཇ;擈st;抛irc;抚ash;抝nint;樐id;櫯cir;槂ubsĀ;u᪻᪼晣it»᪼ˬ᫇᫔᫺\0ᬊonĀ;eᫍᫎ䀺Ā;qÇÆɭ᫙\0\0᫢aĀ;t᫞᫟䀬;䁀ƀ;fl᫨᫩᫫戁îᅠeĀmx᫱᫶ent»᫩eóɍǧ᫾\0ᬇĀ;dኻᬂot;橭nôɆƀfryᬐᬔᬗ;쀀𝕔oäɔ脀©;sŕᬝr;愗Āaoᬥᬩrr;憵ss;朗Ācuᬲᬷr;쀀𝒸Ābpᬼ᭄Ā;eᭁᭂ櫏;櫑Ā;eᭉᭊ櫐;櫒dot;拯΀delprvw᭠᭬᭷ᮂᮬᯔ᯹arrĀlr᭨᭪;椸;椵ɰ᭲\0\0᭵r;拞c;拟arrĀ;p᭿ᮀ憶;椽̀;bcdosᮏᮐᮖᮡᮥᮨ截rcap;橈Āauᮛᮞp;橆p;橊ot;抍r;橅;쀀∪︀Ȁalrv᮵ᮿᯞᯣrrĀ;mᮼᮽ憷;椼yƀevwᯇᯔᯘqɰᯎ\0\0ᯒreã᭳uã᭵ee;拎edge;拏en耻¤䂤earrowĀlrᯮ᯳eft»ᮀight»ᮽeäᯝĀciᰁᰇoninôǷnt;戱lcty;挭ঀAHabcdefhijlorstuwz᰸᰻᰿ᱝᱩᱵᲊᲞᲬᲷ᳻᳿ᴍᵻᶑᶫᶻ᷆᷍rò΁ar;楥Ȁglrs᱈ᱍ᱒᱔ger;怠eth;愸òᄳhĀ;vᱚᱛ怐»ऊūᱡᱧarow;椏aã̕Āayᱮᱳron;䄏;䐴ƀ;ao̲ᱼᲄĀgrʿᲁr;懊tseq;橷ƀglmᲑᲔᲘ耻°䂰ta;䎴ptyv;榱ĀirᲣᲨsht;楿;쀀𝔡arĀlrᲳᲵ»ࣜ»သʀaegsv᳂͸᳖᳜᳠mƀ;oș᳊᳔ndĀ;ș᳑uit;晦amma;䏝in;拲ƀ;io᳧᳨᳸䃷de脀÷;o᳧ᳰntimes;拇nø᳷cy;䑒cɯᴆ\0\0ᴊrn;挞op;挍ʀlptuwᴘᴝᴢᵉᵕlar;䀤f;쀀𝕕ʀ;emps̋ᴭᴷᴽᵂqĀ;d͒ᴳot;扑inus;戸lus;戔quare;抡blebarwedgåúnƀadhᄮᵝᵧownarrowóᲃarpoonĀlrᵲᵶefôᲴighôᲶŢᵿᶅkaro÷གɯᶊ\0\0ᶎrn;挟op;挌ƀcotᶘᶣᶦĀryᶝᶡ;쀀𝒹;䑕l;槶rok;䄑Ādrᶰᶴot;拱iĀ;fᶺ᠖斿Āah᷀᷃ròЩaòྦangle;榦Āci᷒ᷕy;䑟grarr;柿ऀDacdefglmnopqrstuxḁḉḙḸոḼṉṡṾấắẽỡἪἷὄ὎὚ĀDoḆᴴoôᲉĀcsḎḔute耻é䃩ter;橮ȀaioyḢḧḱḶron;䄛rĀ;cḭḮ扖耻ê䃪lon;払;䑍ot;䄗ĀDrṁṅot;扒;쀀𝔢ƀ;rsṐṑṗ檚ave耻è䃨Ā;dṜṝ檖ot;檘Ȁ;ilsṪṫṲṴ檙nters;揧;愓Ā;dṹṺ檕ot;檗ƀapsẅẉẗcr;䄓tyƀ;svẒẓẕ戅et»ẓpĀ1;ẝẤĳạả;怄;怅怃ĀgsẪẬ;䅋p;怂ĀgpẴẸon;䄙f;쀀𝕖ƀalsỄỎỒrĀ;sỊị拕l;槣us;橱iƀ;lvỚớở䎵on»ớ;䏵ȀcsuvỪỳἋἣĀioữḱrc»Ḯɩỹ\0\0ỻíՈantĀglἂἆtr»ṝess»Ṻƀaeiἒ἖Ἒls;䀽st;扟vĀ;DȵἠD;橸parsl;槥ĀDaἯἳot;打rr;楱ƀcdiἾὁỸr;愯oô͒ĀahὉὋ;䎷耻ð䃰Āmrὓὗl耻ë䃫o;悬ƀcipὡὤὧl;䀡sôծĀeoὬὴctatioîՙnentialåչৡᾒ\0ᾞ\0ᾡᾧ\0\0ῆῌ\0ΐ\0ῦῪ \0 ⁚llingdotseñṄy;䑄male;晀ƀilrᾭᾳ῁lig;耀ﬃɩᾹ\0\0᾽g;耀ﬀig;耀ﬄ;쀀𝔣lig;耀ﬁlig;쀀fjƀaltῙ῜ῡt;晭ig;耀ﬂns;斱of;䆒ǰ΅\0ῳf;쀀𝕗ĀakֿῷĀ;vῼ´拔;櫙artint;樍Āao‌⁕Ācs‑⁒α‚‰‸⁅⁈\0⁐β•‥‧‪‬\0‮耻½䂽;慓耻¼䂼;慕;慙;慛Ƴ‴\0‶;慔;慖ʴ‾⁁\0\0⁃耻¾䂾;慗;慜5;慘ƶ⁌\0⁎;慚;慝8;慞l;恄wn;挢cr;쀀𝒻ࢀEabcdefgijlnorstv₂₉₟₥₰₴⃰⃵⃺⃿℃ℒℸ̗ℾ⅒↞Ā;lٍ₇;檌ƀcmpₐₕ₝ute;䇵maĀ;dₜ᳚䎳;檆reve;䄟Āiy₪₮rc;䄝;䐳ot;䄡Ȁ;lqsؾق₽⃉ƀ;qsؾٌ⃄lanô٥Ȁ;cdl٥⃒⃥⃕c;檩otĀ;o⃜⃝檀Ā;l⃢⃣檂;檄Ā;e⃪⃭쀀⋛︀s;檔r;쀀𝔤Ā;gٳ؛mel;愷cy;䑓Ȁ;Eajٚℌℎℐ;檒;檥;檤ȀEaesℛℝ℩ℴ;扩pĀ;p℣ℤ檊rox»ℤĀ;q℮ℯ檈Ā;q℮ℛim;拧pf;쀀𝕘Āci⅃ⅆr;愊mƀ;el٫ⅎ⅐;檎;檐茀>;cdlqr׮ⅠⅪⅮⅳⅹĀciⅥⅧ;檧r;橺ot;拗Par;榕uest;橼ʀadelsↄⅪ←ٖ↛ǰ↉\0↎proø₞r;楸qĀlqؿ↖lesó₈ií٫Āen↣↭rtneqq;쀀≩︀Å↪ԀAabcefkosy⇄⇇⇱⇵⇺∘∝∯≨≽ròΠȀilmr⇐⇔⇗⇛rsðᒄf»․ilôکĀdr⇠⇤cy;䑊ƀ;cwࣴ⇫⇯ir;楈;憭ar;意irc;䄥ƀalr∁∎∓rtsĀ;u∉∊晥it»∊lip;怦con;抹r;쀀𝔥sĀew∣∩arow;椥arow;椦ʀamopr∺∾≃≞≣rr;懿tht;戻kĀlr≉≓eftarrow;憩ightarrow;憪f;쀀𝕙bar;怕ƀclt≯≴≸r;쀀𝒽asè⇴rok;䄧Ābp⊂⊇ull;恃hen»ᱛૡ⊣\0⊪\0⊸⋅⋎\0⋕⋳\0\0⋸⌢⍧⍢⍿\0⎆⎪⎴cute耻í䃭ƀ;iyݱ⊰⊵rc耻î䃮;䐸Ācx⊼⊿y;䐵cl耻¡䂡ĀfrΟ⋉;쀀𝔦rave耻ì䃬Ȁ;inoܾ⋝⋩⋮Āin⋢⋦nt;樌t;戭fin;槜ta;愩lig;䄳ƀaop⋾⌚⌝ƀcgt⌅⌈⌗r;䄫ƀelpܟ⌏⌓inåގarôܠh;䄱f;抷ed;䆵ʀ;cfotӴ⌬⌱⌽⍁are;愅inĀ;t⌸⌹戞ie;槝doô⌙ʀ;celpݗ⍌⍐⍛⍡al;抺Āgr⍕⍙eróᕣã⍍arhk;樗rod;樼Ȁcgpt⍯⍲⍶⍻y;䑑on;䄯f;쀀𝕚a;䎹uest耻¿䂿Āci⎊⎏r;쀀𝒾nʀ;EdsvӴ⎛⎝⎡ӳ;拹ot;拵Ā;v⎦⎧拴;拳Ā;iݷ⎮lde;䄩ǫ⎸\0⎼cy;䑖l耻ï䃯̀cfmosu⏌⏗⏜⏡⏧⏵Āiy⏑⏕rc;䄵;䐹r;쀀𝔧ath;䈷pf;쀀𝕛ǣ⏬\0⏱r;쀀𝒿rcy;䑘kcy;䑔Ѐacfghjos␋␖␢␧␭␱␵␻ppaĀ;v␓␔䎺;䏰Āey␛␠dil;䄷;䐺r;쀀𝔨reen;䄸cy;䑅cy;䑜pf;쀀𝕜cr;쀀𝓀஀ABEHabcdefghjlmnoprstuv⑰⒁⒆⒍⒑┎┽╚▀♎♞♥♹♽⚚⚲⛘❝❨➋⟀⠁⠒ƀart⑷⑺⑼rò৆òΕail;椛arr;椎Ā;gঔ⒋;檋ar;楢ॣ⒥\0⒪\0⒱\0\0\0\0\0⒵Ⓔ\0ⓆⓈⓍ\0⓹ute;䄺mptyv;榴raîࡌbda;䎻gƀ;dlࢎⓁⓃ;榑åࢎ;檅uo耻«䂫rЀ;bfhlpst࢙ⓞⓦⓩ⓫⓮⓱⓵Ā;f࢝ⓣs;椟s;椝ë≒p;憫l;椹im;楳l;憢ƀ;ae⓿─┄檫il;椙Ā;s┉┊檭;쀀⪭︀ƀabr┕┙┝rr;椌rk;杲Āak┢┬cĀek┨┪;䁻;䁛Āes┱┳;榋lĀdu┹┻;榏;榍Ȁaeuy╆╋╖╘ron;䄾Ādi═╔il;䄼ìࢰâ┩;䐻Ȁcqrs╣╦╭╽a;椶uoĀ;rนᝆĀdu╲╷har;楧shar;楋h;憲ʀ;fgqs▋▌উ◳◿扤tʀahlrt▘▤▷◂◨rrowĀ;t࢙□aé⓶arpoonĀdu▯▴own»њp»०eftarrows;懇ightƀahs◍◖◞rrowĀ;sࣴࢧarpoonó྘quigarro÷⇰hreetimes;拋ƀ;qs▋ও◺lanôবʀ;cdgsব☊☍☝☨c;檨otĀ;o☔☕橿Ā;r☚☛檁;檃Ā;e☢☥쀀⋚︀s;檓ʀadegs☳☹☽♉♋pproøⓆot;拖qĀgq♃♅ôউgtò⒌ôছiíলƀilr♕࣡♚sht;楼;쀀𝔩Ā;Eজ♣;檑š♩♶rĀdu▲♮Ā;l॥♳;楪lk;斄cy;䑙ʀ;achtੈ⚈⚋⚑⚖rò◁orneòᴈard;楫ri;旺Āio⚟⚤dot;䅀ustĀ;a⚬⚭掰che»⚭ȀEaes⚻⚽⛉⛔;扨pĀ;p⛃⛄檉rox»⛄Ā;q⛎⛏檇Ā;q⛎⚻im;拦Ѐabnoptwz⛩⛴⛷✚✯❁❇❐Ānr⛮⛱g;柬r;懽rëࣁgƀlmr⛿✍✔eftĀar০✇ightá৲apsto;柼ightá৽parrowĀlr✥✩efô⓭ight;憬ƀafl✶✹✽r;榅;쀀𝕝us;樭imes;樴š❋❏st;戗áፎƀ;ef❗❘᠀旊nge»❘arĀ;l❤❥䀨t;榓ʀachmt❳❶❼➅➇ròࢨorneòᶌarĀ;d྘➃;業;怎ri;抿̀achiqt➘➝ੀ➢➮➻quo;怹r;쀀𝓁mƀ;egল➪➬;檍;檏Ābu┪➳oĀ;rฟ➹;怚rok;䅂萀<;cdhilqrࠫ⟒☹⟜⟠⟥⟪⟰Āci⟗⟙;檦r;橹reå◲mes;拉arr;楶uest;橻ĀPi⟵⟹ar;榖ƀ;ef⠀भ᠛旃rĀdu⠇⠍shar;楊har;楦Āen⠗⠡rtneqq;쀀≨︀Å⠞܀Dacdefhilnopsu⡀⡅⢂⢎⢓⢠⢥⢨⣚⣢⣤ઃ⣳⤂Dot;戺Ȁclpr⡎⡒⡣⡽r耻¯䂯Āet⡗⡙;時Ā;e⡞⡟朠se»⡟Ā;sျ⡨toȀ;dluျ⡳⡷⡻owîҌefôएðᏑker;斮Āoy⢇⢌mma;権;䐼ash;怔asuredangle»ᘦr;쀀𝔪o;愧ƀcdn⢯⢴⣉ro耻µ䂵Ȁ;acdᑤ⢽⣀⣄sôᚧir;櫰ot肻·Ƶusƀ;bd⣒ᤃ⣓戒Ā;uᴼ⣘;横ţ⣞⣡p;櫛ò−ðઁĀdp⣩⣮els;抧f;쀀𝕞Āct⣸⣽r;쀀𝓂pos»ᖝƀ;lm⤉⤊⤍䎼timap;抸ఀGLRVabcdefghijlmoprstuvw⥂⥓⥾⦉⦘⧚⧩⨕⨚⩘⩝⪃⪕⪤⪨⬄⬇⭄⭿⮮ⰴⱧⱼ⳩Āgt⥇⥋;쀀⋙̸Ā;v⥐௏쀀≫⃒ƀelt⥚⥲⥶ftĀar⥡⥧rrow;懍ightarrow;懎;쀀⋘̸Ā;v⥻ే쀀≪⃒ightarrow;懏ĀDd⦎⦓ash;抯ash;抮ʀbcnpt⦣⦧⦬⦱⧌la»˞ute;䅄g;쀀∠⃒ʀ;Eiop඄⦼⧀⧅⧈;쀀⩰̸d;쀀≋̸s;䅉roø඄urĀ;a⧓⧔普lĀ;s⧓ସǳ⧟\0⧣p肻 ଷmpĀ;e௹ఀʀaeouy⧴⧾⨃⨐⨓ǰ⧹\0⧻;橃on;䅈dil;䅆ngĀ;dൾ⨊ot;쀀⩭̸p;橂;䐽ash;怓΀;Aadqsxஒ⨩⨭⨻⩁⩅⩐rr;懗rĀhr⨳⨶k;椤Ā;oᏲᏰot;쀀≐̸uiöୣĀei⩊⩎ar;椨í஘istĀ;s஠டr;쀀𝔫ȀEest௅⩦⩹⩼ƀ;qs஼⩭௡ƀ;qs஼௅⩴lanô௢ií௪Ā;rஶ⪁»ஷƀAap⪊⪍⪑rò⥱rr;憮ar;櫲ƀ;svྍ⪜ྌĀ;d⪡⪢拼;拺cy;䑚΀AEadest⪷⪺⪾⫂⫅⫶⫹rò⥦;쀀≦̸rr;憚r;急Ȁ;fqs఻⫎⫣⫯tĀar⫔⫙rro÷⫁ightarro÷⪐ƀ;qs఻⪺⫪lanôౕĀ;sౕ⫴»శiíౝĀ;rవ⫾iĀ;eచథiäඐĀpt⬌⬑f;쀀𝕟膀¬;in⬙⬚⬶䂬nȀ;Edvஉ⬤⬨⬮;쀀⋹̸ot;쀀⋵̸ǡஉ⬳⬵;拷;拶iĀ;vಸ⬼ǡಸ⭁⭃;拾;拽ƀaor⭋⭣⭩rȀ;ast୻⭕⭚⭟lleì୻l;쀀⫽⃥;쀀∂̸lint;樔ƀ;ceಒ⭰⭳uåಥĀ;cಘ⭸Ā;eಒ⭽ñಘȀAait⮈⮋⮝⮧rò⦈rrƀ;cw⮔⮕⮙憛;쀀⤳̸;쀀↝̸ghtarrow»⮕riĀ;eೋೖ΀chimpqu⮽⯍⯙⬄୸⯤⯯Ȁ;cerല⯆ഷ⯉uå൅;쀀𝓃ortɭ⬅\0\0⯖ará⭖mĀ;e൮⯟Ā;q൴൳suĀbp⯫⯭å೸åഋƀbcp⯶ⰑⰙȀ;Ees⯿ⰀഢⰄ抄;쀀⫅̸etĀ;eഛⰋqĀ;qണⰀcĀ;eലⰗñസȀ;EesⰢⰣൟⰧ抅;쀀⫆̸etĀ;e൘ⰮqĀ;qൠⰣȀgilrⰽⰿⱅⱇìௗlde耻ñ䃱çృiangleĀlrⱒⱜeftĀ;eచⱚñదightĀ;eೋⱥñ೗Ā;mⱬⱭ䎽ƀ;esⱴⱵⱹ䀣ro;愖p;怇ҀDHadgilrsⲏⲔⲙⲞⲣⲰⲶⳓⳣash;抭arr;椄p;쀀≍⃒ash;抬ĀetⲨⲬ;쀀≥⃒;쀀>⃒nfin;槞ƀAetⲽⳁⳅrr;椂;쀀≤⃒Ā;rⳊⳍ쀀<⃒ie;쀀⊴⃒ĀAtⳘⳜrr;椃rie;쀀⊵⃒im;쀀∼⃒ƀAan⳰⳴ⴂrr;懖rĀhr⳺⳽k;椣Ā;oᏧᏥear;椧ቓ᪕\0\0\0\0\0\0\0\0\0\0\0\0\0ⴭ\0ⴸⵈⵠⵥ⵲ⶄᬇ\0\0ⶍⶫ\0ⷈⷎ\0ⷜ⸙⸫⸾⹃Ācsⴱ᪗ute耻ó䃳ĀiyⴼⵅrĀ;c᪞ⵂ耻ô䃴;䐾ʀabios᪠ⵒⵗǈⵚlac;䅑v;樸old;榼lig;䅓Ācr⵩⵭ir;榿;쀀𝔬ͯ⵹\0\0⵼\0ⶂn;䋛ave耻ò䃲;槁Ābmⶈ෴ar;榵Ȁacitⶕ⶘ⶥⶨrò᪀Āir⶝ⶠr;榾oss;榻nå๒;槀ƀaeiⶱⶵⶹcr;䅍ga;䏉ƀcdnⷀⷅǍron;䎿;榶pf;쀀𝕠ƀaelⷔ⷗ǒr;榷rp;榹΀;adiosvⷪⷫⷮ⸈⸍⸐⸖戨rò᪆Ȁ;efmⷷⷸ⸂⸅橝rĀ;oⷾⷿ愴f»ⷿ耻ª䂪耻º䂺gof;抶r;橖lope;橗;橛ƀclo⸟⸡⸧ò⸁ash耻ø䃸l;折iŬⸯ⸴de耻õ䃵esĀ;aǛ⸺s;樶ml耻ö䃶bar;挽ૡ⹞\0⹽\0⺀⺝\0⺢⺹\0\0⻋ຜ\0⼓\0\0⼫⾼\0⿈rȀ;astЃ⹧⹲຅脀¶;l⹭⹮䂶leìЃɩ⹸\0\0⹻m;櫳;櫽y;䐿rʀcimpt⺋⺏⺓ᡥ⺗nt;䀥od;䀮il;怰enk;怱r;쀀𝔭ƀimo⺨⺰⺴Ā;v⺭⺮䏆;䏕maô੶ne;明ƀ;tv⺿⻀⻈䏀chfork»´;䏖Āau⻏⻟nĀck⻕⻝kĀ;h⇴⻛;愎ö⇴sҀ;abcdemst⻳⻴ᤈ⻹⻽⼄⼆⼊⼎䀫cir;樣ir;樢Āouᵀ⼂;樥;橲n肻±ຝim;樦wo;樧ƀipu⼙⼠⼥ntint;樕f;쀀𝕡nd耻£䂣Ԁ;Eaceinosu່⼿⽁⽄⽇⾁⾉⾒⽾⾶;檳p;檷uå໙Ā;c໎⽌̀;acens່⽙⽟⽦⽨⽾pproø⽃urlyeñ໙ñ໎ƀaes⽯⽶⽺pprox;檹qq;檵im;拨iíໟmeĀ;s⾈ຮ怲ƀEas⽸⾐⽺ð⽵ƀdfp໬⾙⾯ƀals⾠⾥⾪lar;挮ine;挒urf;挓Ā;t໻⾴ï໻rel;抰Āci⿀⿅r;쀀𝓅;䏈ncsp;怈̀fiopsu⿚⋢⿟⿥⿫⿱r;쀀𝔮pf;쀀𝕢rime;恗cr;쀀𝓆ƀaeo⿸〉〓tĀei⿾々rnionóڰnt;樖stĀ;e【】䀿ñἙô༔઀ABHabcdefhilmnoprstux぀けさすムㄎㄫㅇㅢㅲㆎ㈆㈕㈤㈩㉘㉮㉲㊐㊰㊷ƀartぇおがròႳòϝail;検aròᱥar;楤΀cdenqrtとふへみわゔヌĀeuねぱ;쀀∽̱te;䅕iãᅮmptyv;榳gȀ;del࿑らるろ;榒;榥å࿑uo耻»䂻rր;abcfhlpstw࿜ガクシスゼゾダッデナp;極Ā;f࿠ゴs;椠;椳s;椞ë≝ð✮l;楅im;楴l;憣;憝Āaiパフil;椚oĀ;nホボ戶aló༞ƀabrョリヮrò៥rk;杳ĀakンヽcĀekヹ・;䁽;䁝Āes㄂㄄;榌lĀduㄊㄌ;榎;榐Ȁaeuyㄗㄜㄧㄩron;䅙Ādiㄡㄥil;䅗ì࿲âヺ;䑀Ȁclqsㄴㄷㄽㅄa;椷dhar;楩uoĀ;rȎȍh;憳ƀacgㅎㅟངlȀ;ipsླྀㅘㅛႜnåႻarôྩt;断ƀilrㅩဣㅮsht;楽;쀀𝔯ĀaoㅷㆆrĀduㅽㅿ»ѻĀ;l႑ㆄ;楬Ā;vㆋㆌ䏁;䏱ƀgns㆕ㇹㇼht̀ahlrstㆤㆰ㇂㇘㇤㇮rrowĀ;t࿜ㆭaéトarpoonĀduㆻㆿowîㅾp»႒eftĀah㇊㇐rrowó࿪arpoonóՑightarrows;應quigarro÷ニhreetimes;拌g;䋚ingdotseñἲƀahm㈍㈐㈓rò࿪aòՑ;怏oustĀ;a㈞㈟掱che»㈟mid;櫮Ȁabpt㈲㈽㉀㉒Ānr㈷㈺g;柭r;懾rëဃƀafl㉇㉊㉎r;榆;쀀𝕣us;樮imes;樵Āap㉝㉧rĀ;g㉣㉤䀩t;榔olint;樒arò㇣Ȁachq㉻㊀Ⴜ㊅quo;怺r;쀀𝓇Ābu・㊊oĀ;rȔȓƀhir㊗㊛㊠reåㇸmes;拊iȀ;efl㊪ၙᠡ㊫方tri;槎luhar;楨;愞ൡ㋕㋛㋟㌬㌸㍱\0㍺㎤\0\0㏬㏰\0㐨㑈㑚㒭㒱㓊㓱\0㘖\0\0㘳cute;䅛quï➺Ԁ;Eaceinpsyᇭ㋳㋵㋿㌂㌋㌏㌟㌦㌩;檴ǰ㋺\0㋼;檸on;䅡uåᇾĀ;dᇳ㌇il;䅟rc;䅝ƀEas㌖㌘㌛;檶p;檺im;择olint;樓iíሄ;䑁otƀ;be㌴ᵇ㌵担;橦΀Aacmstx㍆㍊㍗㍛㍞㍣㍭rr;懘rĀhr㍐㍒ë∨Ā;oਸ਼਴t耻§䂧i;䀻war;椩mĀin㍩ðnuóñt;朶rĀ;o㍶⁕쀀𝔰Ȁacoy㎂㎆㎑㎠rp;景Āhy㎋㎏cy;䑉;䑈rtɭ㎙\0\0㎜iäᑤaraì⹯耻­䂭Āgm㎨㎴maƀ;fv㎱㎲㎲䏃;䏂Ѐ;deglnprካ㏅㏉㏎㏖㏞㏡㏦ot;橪Ā;q኱ኰĀ;E㏓㏔檞;檠Ā;E㏛㏜檝;檟e;扆lus;樤arr;楲aròᄽȀaeit㏸㐈㐏㐗Āls㏽㐄lsetmé㍪hp;樳parsl;槤Ādlᑣ㐔e;挣Ā;e㐜㐝檪Ā;s㐢㐣檬;쀀⪬︀ƀflp㐮㐳㑂tcy;䑌Ā;b㐸㐹䀯Ā;a㐾㐿槄r;挿f;쀀𝕤aĀdr㑍ЂesĀ;u㑔㑕晠it»㑕ƀcsu㑠㑹㒟Āau㑥㑯pĀ;sᆈ㑫;쀀⊓︀pĀ;sᆴ㑵;쀀⊔︀uĀbp㑿㒏ƀ;esᆗᆜ㒆etĀ;eᆗ㒍ñᆝƀ;esᆨᆭ㒖etĀ;eᆨ㒝ñᆮƀ;afᅻ㒦ְrť㒫ֱ»ᅼaròᅈȀcemt㒹㒾㓂㓅r;쀀𝓈tmîñiì㐕aræᆾĀar㓎㓕rĀ;f㓔ឿ昆Āan㓚㓭ightĀep㓣㓪psiloîỠhé⺯s»⡒ʀbcmnp㓻㕞ሉ㖋㖎Ҁ;Edemnprs㔎㔏㔑㔕㔞㔣㔬㔱㔶抂;櫅ot;檽Ā;dᇚ㔚ot;櫃ult;櫁ĀEe㔨㔪;櫋;把lus;檿arr;楹ƀeiu㔽㕒㕕tƀ;en㔎㕅㕋qĀ;qᇚ㔏eqĀ;q㔫㔨m;櫇Ābp㕚㕜;櫕;櫓c̀;acensᇭ㕬㕲㕹㕻㌦pproø㋺urlyeñᇾñᇳƀaes㖂㖈㌛pproø㌚qñ㌗g;晪ڀ123;Edehlmnps㖩㖬㖯ሜ㖲㖴㗀㗉㗕㗚㗟㗨㗭耻¹䂹耻²䂲耻³䂳;櫆Āos㖹㖼t;檾ub;櫘Ā;dሢ㗅ot;櫄sĀou㗏㗒l;柉b;櫗arr;楻ult;櫂ĀEe㗤㗦;櫌;抋lus;櫀ƀeiu㗴㘉㘌tƀ;enሜ㗼㘂qĀ;qሢ㖲eqĀ;q㗧㗤m;櫈Ābp㘑㘓;櫔;櫖ƀAan㘜㘠㘭rr;懙rĀhr㘦㘨ë∮Ā;oਫ਩war;椪lig耻ß䃟௡㙑㙝㙠ዎ㙳㙹\0㙾㛂\0\0\0\0\0㛛㜃\0㜉㝬\0\0\0㞇ɲ㙖\0\0㙛get;挖;䏄rë๟ƀaey㙦㙫㙰ron;䅥dil;䅣;䑂lrec;挕r;쀀𝔱Ȁeiko㚆㚝㚵㚼ǲ㚋\0㚑eĀ4fኄኁaƀ;sv㚘㚙㚛䎸ym;䏑Ācn㚢㚲kĀas㚨㚮pproø዁im»ኬsðኞĀas㚺㚮ð዁rn耻þ䃾Ǭ̟㛆⋧es膀×;bd㛏㛐㛘䃗Ā;aᤏ㛕r;樱;樰ƀeps㛡㛣㜀á⩍Ȁ;bcf҆㛬㛰㛴ot;挶ir;櫱Ā;o㛹㛼쀀𝕥rk;櫚á㍢rime;怴ƀaip㜏㜒㝤dåቈ΀adempst㜡㝍㝀㝑㝗㝜㝟ngleʀ;dlqr㜰㜱㜶㝀㝂斵own»ᶻeftĀ;e⠀㜾ñम;扜ightĀ;e㊪㝋ñၚot;旬inus;樺lus;樹b;槍ime;樻ezium;揢ƀcht㝲㝽㞁Āry㝷㝻;쀀𝓉;䑆cy;䑛rok;䅧Āio㞋㞎xô᝷headĀlr㞗㞠eftarro÷ࡏightarrow»ཝऀAHabcdfghlmoprstuw㟐㟓㟗㟤㟰㟼㠎㠜㠣㠴㡑㡝㡫㢩㣌㣒㣪㣶ròϭar;楣Ācr㟜㟢ute耻ú䃺òᅐrǣ㟪\0㟭y;䑞ve;䅭Āiy㟵㟺rc耻û䃻;䑃ƀabh㠃㠆㠋ròᎭlac;䅱aòᏃĀir㠓㠘sht;楾;쀀𝔲rave耻ù䃹š㠧㠱rĀlr㠬㠮»ॗ»ႃlk;斀Āct㠹㡍ɯ㠿\0\0㡊rnĀ;e㡅㡆挜r»㡆op;挏ri;旸Āal㡖㡚cr;䅫肻¨͉Āgp㡢㡦on;䅳f;쀀𝕦̀adhlsuᅋ㡸㡽፲㢑㢠ownáᎳarpoonĀlr㢈㢌efô㠭ighô㠯iƀ;hl㢙㢚㢜䏅»ᏺon»㢚parrows;懈ƀcit㢰㣄㣈ɯ㢶\0\0㣁rnĀ;e㢼㢽挝r»㢽op;挎ng;䅯ri;旹cr;쀀𝓊ƀdir㣙㣝㣢ot;拰lde;䅩iĀ;f㜰㣨»᠓Āam㣯㣲rò㢨l耻ü䃼angle;榧ހABDacdeflnoprsz㤜㤟㤩㤭㦵㦸㦽㧟㧤㧨㧳㧹㧽㨁㨠ròϷarĀ;v㤦㤧櫨;櫩asèϡĀnr㤲㤷grt;榜΀eknprst㓣㥆㥋㥒㥝㥤㦖appá␕othinçẖƀhir㓫⻈㥙opô⾵Ā;hᎷ㥢ïㆍĀiu㥩㥭gmá㎳Ābp㥲㦄setneqĀ;q㥽㦀쀀⊊︀;쀀⫋︀setneqĀ;q㦏㦒쀀⊋︀;쀀⫌︀Āhr㦛㦟etá㚜iangleĀlr㦪㦯eft»थight»ၑy;䐲ash»ံƀelr㧄㧒㧗ƀ;beⷪ㧋㧏ar;抻q;扚lip;拮Ābt㧜ᑨaòᑩr;쀀𝔳tré㦮suĀbp㧯㧱»ജ»൙pf;쀀𝕧roð໻tré㦴Ācu㨆㨋r;쀀𝓋Ābp㨐㨘nĀEe㦀㨖»㥾nĀEe㦒㨞»㦐igzag;榚΀cefoprs㨶㨻㩖㩛㩔㩡㩪irc;䅵Ādi㩀㩑Ābg㩅㩉ar;機eĀ;qᗺ㩏;扙erp;愘r;쀀𝔴pf;쀀𝕨Ā;eᑹ㩦atèᑹcr;쀀𝓌ૣណ㪇\0㪋\0㪐㪛\0\0㪝㪨㪫㪯\0\0㫃㫎\0㫘ៜ៟tré៑r;쀀𝔵ĀAa㪔㪗ròσrò৶;䎾ĀAa㪡㪤ròθrò৫að✓is;拻ƀdptឤ㪵㪾Āfl㪺ឩ;쀀𝕩imåឲĀAa㫇㫊ròώròਁĀcq㫒ីr;쀀𝓍Āpt៖㫜ré។Ѐacefiosu㫰㫽㬈㬌㬑㬕㬛㬡cĀuy㫶㫻te耻ý䃽;䑏Āiy㬂㬆rc;䅷;䑋n耻¥䂥r;쀀𝔶cy;䑗pf;쀀𝕪cr;쀀𝓎Ācm㬦㬩y;䑎l耻ÿ䃿Ԁacdefhiosw㭂㭈㭔㭘㭤㭩㭭㭴㭺㮀cute;䅺Āay㭍㭒ron;䅾;䐷ot;䅼Āet㭝㭡træᕟa;䎶r;쀀𝔷cy;䐶grarr;懝pf;쀀𝕫cr;쀀𝓏Ājn㮅㮇;怍j;怌'.split("").map((c) => c.charCodeAt(0))
-);
+// ../../node_modules/.pnpm/domelementtype@3.0.0/node_modules/domelementtype/dist/index.js
+var ElementType2;
+(function(ElementType3) {
+  ElementType3["Root"] = "root";
+  ElementType3["Text"] = "text";
+  ElementType3["Directive"] = "directive";
+  ElementType3["Comment"] = "comment";
+  ElementType3["Script"] = "script";
+  ElementType3["Style"] = "style";
+  ElementType3["Tag"] = "tag";
+  ElementType3["CDATA"] = "cdata";
+  ElementType3["Doctype"] = "doctype";
+})(ElementType2 || (ElementType2 = {}));
+function isTag3(element) {
+  return element.type === ElementType2.Tag || element.type === ElementType2.Script || element.type === ElementType2.Style;
+}
+var Root2 = ElementType2.Root;
+var Text3 = ElementType2.Text;
+var Directive2 = ElementType2.Directive;
+var Comment3 = ElementType2.Comment;
+var Script2 = ElementType2.Script;
+var Style2 = ElementType2.Style;
+var Tag2 = ElementType2.Tag;
+var CDATA3 = ElementType2.CDATA;
+var Doctype2 = ElementType2.Doctype;
 
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/generated/decode-data-xml.js
-var decode_data_xml_default = new Uint16Array(
-  // prettier-ignore
-  "Ȁaglq	\x1Bɭ\0\0p;䀦os;䀧t;䀾t;䀼uot;䀢".split("").map((c) => c.charCodeAt(0))
-);
-
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/decode_codepoint.js
-var _a2;
-var decodeMap2 = /* @__PURE__ */ new Map([
-  [0, 65533],
-  // C1 Unicode control character reference replacements
-  [128, 8364],
-  [130, 8218],
-  [131, 402],
-  [132, 8222],
-  [133, 8230],
-  [134, 8224],
-  [135, 8225],
-  [136, 710],
-  [137, 8240],
-  [138, 352],
-  [139, 8249],
-  [140, 338],
-  [142, 381],
-  [145, 8216],
-  [146, 8217],
-  [147, 8220],
-  [148, 8221],
-  [149, 8226],
-  [150, 8211],
-  [151, 8212],
-  [152, 732],
-  [153, 8482],
-  [154, 353],
-  [155, 8250],
-  [156, 339],
-  [158, 382],
-  [159, 376]
-]);
-var fromCodePoint2 = (
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition, node/no-unsupported-features/es-builtins
-  (_a2 = String.fromCodePoint) !== null && _a2 !== void 0 ? _a2 : function(codePoint) {
-    let output = "";
-    if (codePoint > 65535) {
-      codePoint -= 65536;
-      output += String.fromCharCode(codePoint >>> 10 & 1023 | 55296);
-      codePoint = 56320 | codePoint & 1023;
-    }
-    output += String.fromCharCode(codePoint);
-    return output;
-  }
-);
-function replaceCodePoint3(codePoint) {
-  var _a3;
-  if (codePoint >= 55296 && codePoint <= 57343 || codePoint > 1114111) {
-    return 65533;
-  }
-  return (_a3 = decodeMap2.get(codePoint)) !== null && _a3 !== void 0 ? _a3 : codePoint;
+// ../../node_modules/.pnpm/domhandler@6.0.1/node_modules/domhandler/dist/node.js
+function isTag4(node2) {
+  return isTag3(node2);
+}
+function isCDATA2(node2) {
+  return node2.type === ElementType2.CDATA;
+}
+function isText2(node2) {
+  return node2.type === ElementType2.Text;
+}
+function isComment2(node2) {
+  return node2.type === ElementType2.Comment;
+}
+function hasChildren(node2) {
+  return Object.hasOwn(node2, "children");
 }
 
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/decode.js
-var CharCodes3;
-(function(CharCodes4) {
-  CharCodes4[CharCodes4["NUM"] = 35] = "NUM";
-  CharCodes4[CharCodes4["SEMI"] = 59] = "SEMI";
-  CharCodes4[CharCodes4["EQUALS"] = 61] = "EQUALS";
-  CharCodes4[CharCodes4["ZERO"] = 48] = "ZERO";
-  CharCodes4[CharCodes4["NINE"] = 57] = "NINE";
-  CharCodes4[CharCodes4["LOWER_A"] = 97] = "LOWER_A";
-  CharCodes4[CharCodes4["LOWER_F"] = 102] = "LOWER_F";
-  CharCodes4[CharCodes4["LOWER_X"] = 120] = "LOWER_X";
-  CharCodes4[CharCodes4["LOWER_Z"] = 122] = "LOWER_Z";
-  CharCodes4[CharCodes4["UPPER_A"] = 65] = "UPPER_A";
-  CharCodes4[CharCodes4["UPPER_F"] = 70] = "UPPER_F";
-  CharCodes4[CharCodes4["UPPER_Z"] = 90] = "UPPER_Z";
-})(CharCodes3 || (CharCodes3 = {}));
-var TO_LOWER_BIT3 = 32;
-var BinTrieFlags2;
-(function(BinTrieFlags3) {
-  BinTrieFlags3[BinTrieFlags3["VALUE_LENGTH"] = 49152] = "VALUE_LENGTH";
-  BinTrieFlags3[BinTrieFlags3["BRANCH_LENGTH"] = 16256] = "BRANCH_LENGTH";
-  BinTrieFlags3[BinTrieFlags3["JUMP_TABLE"] = 127] = "JUMP_TABLE";
-})(BinTrieFlags2 || (BinTrieFlags2 = {}));
-function isNumber3(code5) {
-  return code5 >= CharCodes3.ZERO && code5 <= CharCodes3.NINE;
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/querying.js
+function filter(isMatch, node2, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+  return find(isMatch, Array.isArray(node2) ? node2 : [node2], shouldRecurse, limit);
 }
-function isHexadecimalCharacter2(code5) {
-  return code5 >= CharCodes3.UPPER_A && code5 <= CharCodes3.UPPER_F || code5 >= CharCodes3.LOWER_A && code5 <= CharCodes3.LOWER_F;
-}
-function isAsciiAlphaNumeric3(code5) {
-  return code5 >= CharCodes3.UPPER_A && code5 <= CharCodes3.UPPER_Z || code5 >= CharCodes3.LOWER_A && code5 <= CharCodes3.LOWER_Z || isNumber3(code5);
-}
-function isEntityInAttributeInvalidEnd3(code5) {
-  return code5 === CharCodes3.EQUALS || isAsciiAlphaNumeric3(code5);
-}
-var EntityDecoderState2;
-(function(EntityDecoderState3) {
-  EntityDecoderState3[EntityDecoderState3["EntityStart"] = 0] = "EntityStart";
-  EntityDecoderState3[EntityDecoderState3["NumericStart"] = 1] = "NumericStart";
-  EntityDecoderState3[EntityDecoderState3["NumericDecimal"] = 2] = "NumericDecimal";
-  EntityDecoderState3[EntityDecoderState3["NumericHex"] = 3] = "NumericHex";
-  EntityDecoderState3[EntityDecoderState3["NamedEntity"] = 4] = "NamedEntity";
-})(EntityDecoderState2 || (EntityDecoderState2 = {}));
-var DecodingMode3;
-(function(DecodingMode4) {
-  DecodingMode4[DecodingMode4["Legacy"] = 0] = "Legacy";
-  DecodingMode4[DecodingMode4["Strict"] = 1] = "Strict";
-  DecodingMode4[DecodingMode4["Attribute"] = 2] = "Attribute";
-})(DecodingMode3 || (DecodingMode3 = {}));
-var EntityDecoder2 = class {
-  constructor(decodeTree, emitCodePoint, errors) {
-    this.decodeTree = decodeTree;
-    this.emitCodePoint = emitCodePoint;
-    this.errors = errors;
-    this.state = EntityDecoderState2.EntityStart;
-    this.consumed = 1;
-    this.result = 0;
-    this.treeIndex = 0;
-    this.excess = 1;
-    this.decodeMode = DecodingMode3.Strict;
-  }
-  /** Resets the instance to make it reusable. */
-  startEntity(decodeMode) {
-    this.decodeMode = decodeMode;
-    this.state = EntityDecoderState2.EntityStart;
-    this.result = 0;
-    this.treeIndex = 0;
-    this.excess = 1;
-    this.consumed = 1;
-  }
-  /**
-   * Write an entity to the decoder. This can be called multiple times with partial entities.
-   * If the entity is incomplete, the decoder will return -1.
-   *
-   * Mirrors the implementation of `getDecoder`, but with the ability to stop decoding if the
-   * entity is incomplete, and resume when the next string is written.
-   *
-   * @param string The string containing the entity (or a continuation of the entity).
-   * @param offset The offset at which the entity begins. Should be 0 if this is not the first call.
-   * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
-   */
-  write(str, offset2) {
-    switch (this.state) {
-      case EntityDecoderState2.EntityStart: {
-        if (str.charCodeAt(offset2) === CharCodes3.NUM) {
-          this.state = EntityDecoderState2.NumericStart;
-          this.consumed += 1;
-          return this.stateNumericStart(str, offset2 + 1);
-        }
-        this.state = EntityDecoderState2.NamedEntity;
-        return this.stateNamedEntity(str, offset2);
-      }
-      case EntityDecoderState2.NumericStart: {
-        return this.stateNumericStart(str, offset2);
-      }
-      case EntityDecoderState2.NumericDecimal: {
-        return this.stateNumericDecimal(str, offset2);
-      }
-      case EntityDecoderState2.NumericHex: {
-        return this.stateNumericHex(str, offset2);
-      }
-      case EntityDecoderState2.NamedEntity: {
-        return this.stateNamedEntity(str, offset2);
-      }
-    }
-  }
-  /**
-   * Switches between the numeric decimal and hexadecimal states.
-   *
-   * Equivalent to the `Numeric character reference state` in the HTML spec.
-   *
-   * @param str The string containing the entity (or a continuation of the entity).
-   * @param offset The current offset.
-   * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
-   */
-  stateNumericStart(str, offset2) {
-    if (offset2 >= str.length) {
-      return -1;
-    }
-    if ((str.charCodeAt(offset2) | TO_LOWER_BIT3) === CharCodes3.LOWER_X) {
-      this.state = EntityDecoderState2.NumericHex;
-      this.consumed += 1;
-      return this.stateNumericHex(str, offset2 + 1);
-    }
-    this.state = EntityDecoderState2.NumericDecimal;
-    return this.stateNumericDecimal(str, offset2);
-  }
-  addToNumericResult(str, start2, end, base) {
-    if (start2 !== end) {
-      const digitCount = end - start2;
-      this.result = this.result * Math.pow(base, digitCount) + parseInt(str.substr(start2, digitCount), base);
-      this.consumed += digitCount;
-    }
-  }
-  /**
-   * Parses a hexadecimal numeric entity.
-   *
-   * Equivalent to the `Hexademical character reference state` in the HTML spec.
-   *
-   * @param str The string containing the entity (or a continuation of the entity).
-   * @param offset The current offset.
-   * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
-   */
-  stateNumericHex(str, offset2) {
-    const startIdx = offset2;
-    while (offset2 < str.length) {
-      const char = str.charCodeAt(offset2);
-      if (isNumber3(char) || isHexadecimalCharacter2(char)) {
-        offset2 += 1;
-      } else {
-        this.addToNumericResult(str, startIdx, offset2, 16);
-        return this.emitNumericEntity(char, 3);
-      }
-    }
-    this.addToNumericResult(str, startIdx, offset2, 16);
-    return -1;
-  }
-  /**
-   * Parses a decimal numeric entity.
-   *
-   * Equivalent to the `Decimal character reference state` in the HTML spec.
-   *
-   * @param str The string containing the entity (or a continuation of the entity).
-   * @param offset The current offset.
-   * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
-   */
-  stateNumericDecimal(str, offset2) {
-    const startIdx = offset2;
-    while (offset2 < str.length) {
-      const char = str.charCodeAt(offset2);
-      if (isNumber3(char)) {
-        offset2 += 1;
-      } else {
-        this.addToNumericResult(str, startIdx, offset2, 10);
-        return this.emitNumericEntity(char, 2);
-      }
-    }
-    this.addToNumericResult(str, startIdx, offset2, 10);
-    return -1;
-  }
-  /**
-   * Validate and emit a numeric entity.
-   *
-   * Implements the logic from the `Hexademical character reference start
-   * state` and `Numeric character reference end state` in the HTML spec.
-   *
-   * @param lastCp The last code point of the entity. Used to see if the
-   *               entity was terminated with a semicolon.
-   * @param expectedLength The minimum number of characters that should be
-   *                       consumed. Used to validate that at least one digit
-   *                       was consumed.
-   * @returns The number of characters that were consumed.
-   */
-  emitNumericEntity(lastCp, expectedLength) {
-    var _a3;
-    if (this.consumed <= expectedLength) {
-      (_a3 = this.errors) === null || _a3 === void 0 ? void 0 : _a3.absenceOfDigitsInNumericCharacterReference(this.consumed);
-      return 0;
-    }
-    if (lastCp === CharCodes3.SEMI) {
-      this.consumed += 1;
-    } else if (this.decodeMode === DecodingMode3.Strict) {
-      return 0;
-    }
-    this.emitCodePoint(replaceCodePoint3(this.result), this.consumed);
-    if (this.errors) {
-      if (lastCp !== CharCodes3.SEMI) {
-        this.errors.missingSemicolonAfterCharacterReference();
-      }
-      this.errors.validateNumericCharacterReference(this.result);
-    }
-    return this.consumed;
-  }
-  /**
-   * Parses a named entity.
-   *
-   * Equivalent to the `Named character reference state` in the HTML spec.
-   *
-   * @param str The string containing the entity (or a continuation of the entity).
-   * @param offset The current offset.
-   * @returns The number of characters that were consumed, or -1 if the entity is incomplete.
-   */
-  stateNamedEntity(str, offset2) {
-    const { decodeTree } = this;
-    let current2 = decodeTree[this.treeIndex];
-    let valueLength = (current2 & BinTrieFlags2.VALUE_LENGTH) >> 14;
-    for (; offset2 < str.length; offset2++, this.excess++) {
-      const char = str.charCodeAt(offset2);
-      this.treeIndex = determineBranch2(decodeTree, current2, this.treeIndex + Math.max(1, valueLength), char);
-      if (this.treeIndex < 0) {
-        return this.result === 0 || // If we are parsing an attribute
-        this.decodeMode === DecodingMode3.Attribute && // We shouldn't have consumed any characters after the entity,
-        (valueLength === 0 || // And there should be no invalid characters.
-        isEntityInAttributeInvalidEnd3(char)) ? 0 : this.emitNotTerminatedNamedEntity();
-      }
-      current2 = decodeTree[this.treeIndex];
-      valueLength = (current2 & BinTrieFlags2.VALUE_LENGTH) >> 14;
-      if (valueLength !== 0) {
-        if (char === CharCodes3.SEMI) {
-          return this.emitNamedEntityData(this.treeIndex, valueLength, this.consumed + this.excess);
-        }
-        if (this.decodeMode !== DecodingMode3.Strict) {
-          this.result = this.treeIndex;
-          this.consumed += this.excess;
-          this.excess = 0;
-        }
-      }
-    }
-    return -1;
-  }
-  /**
-   * Emit a named entity that was not terminated with a semicolon.
-   *
-   * @returns The number of characters consumed.
-   */
-  emitNotTerminatedNamedEntity() {
-    var _a3;
-    const { result, decodeTree } = this;
-    const valueLength = (decodeTree[result] & BinTrieFlags2.VALUE_LENGTH) >> 14;
-    this.emitNamedEntityData(result, valueLength, this.consumed);
-    (_a3 = this.errors) === null || _a3 === void 0 ? void 0 : _a3.missingSemicolonAfterCharacterReference();
-    return this.consumed;
-  }
-  /**
-   * Emit a named entity.
-   *
-   * @param result The index of the entity in the decode tree.
-   * @param valueLength The number of bytes in the entity.
-   * @param consumed The number of characters consumed.
-   *
-   * @returns The number of characters consumed.
-   */
-  emitNamedEntityData(result, valueLength, consumed) {
-    const { decodeTree } = this;
-    this.emitCodePoint(valueLength === 1 ? decodeTree[result] & ~BinTrieFlags2.VALUE_LENGTH : decodeTree[result + 1], consumed);
-    if (valueLength === 3) {
-      this.emitCodePoint(decodeTree[result + 2], consumed);
-    }
-    return consumed;
-  }
-  /**
-   * Signal to the parser that the end of the input was reached.
-   *
-   * Remaining data will be emitted and relevant errors will be produced.
-   *
-   * @returns The number of characters consumed.
-   */
-  end() {
-    var _a3;
-    switch (this.state) {
-      case EntityDecoderState2.NamedEntity: {
-        return this.result !== 0 && (this.decodeMode !== DecodingMode3.Attribute || this.result === this.treeIndex) ? this.emitNotTerminatedNamedEntity() : 0;
-      }
-      // Otherwise, emit a numeric entity if we have one.
-      case EntityDecoderState2.NumericDecimal: {
-        return this.emitNumericEntity(0, 2);
-      }
-      case EntityDecoderState2.NumericHex: {
-        return this.emitNumericEntity(0, 3);
-      }
-      case EntityDecoderState2.NumericStart: {
-        (_a3 = this.errors) === null || _a3 === void 0 ? void 0 : _a3.absenceOfDigitsInNumericCharacterReference(this.consumed);
-        return 0;
-      }
-      case EntityDecoderState2.EntityStart: {
-        return 0;
-      }
-    }
-  }
-};
-function getDecoder(decodeTree) {
-  let ret = "";
-  const decoder3 = new EntityDecoder2(decodeTree, (str) => ret += fromCodePoint2(str));
-  return function decodeWithTrie(str, decodeMode) {
-    let lastIndex = 0;
-    let offset2 = 0;
-    while ((offset2 = str.indexOf("&", offset2)) >= 0) {
-      ret += str.slice(lastIndex, offset2);
-      decoder3.startEntity(decodeMode);
-      const len = decoder3.write(
-        str,
-        // Skip the "&"
-        offset2 + 1
-      );
-      if (len < 0) {
-        lastIndex = offset2 + decoder3.end();
-        break;
-      }
-      lastIndex = offset2 + len;
-      offset2 = len === 0 ? lastIndex + 1 : lastIndex;
-    }
-    const result = ret + str.slice(lastIndex);
-    ret = "";
-    return result;
-  };
-}
-function determineBranch2(decodeTree, current2, nodeIdx, char) {
-  const branchCount = (current2 & BinTrieFlags2.BRANCH_LENGTH) >> 7;
-  const jumpOffset = current2 & BinTrieFlags2.JUMP_TABLE;
-  if (branchCount === 0) {
-    return jumpOffset !== 0 && char === jumpOffset ? nodeIdx : -1;
-  }
-  if (jumpOffset) {
-    const value = char - jumpOffset;
-    return value < 0 || value >= branchCount ? -1 : decodeTree[nodeIdx + value] - 1;
-  }
-  let lo = nodeIdx;
-  let hi = lo + branchCount - 1;
-  while (lo <= hi) {
-    const mid = lo + hi >>> 1;
-    const midVal = decodeTree[mid];
-    if (midVal < char) {
-      lo = mid + 1;
-    } else if (midVal > char) {
-      hi = mid - 1;
-    } else {
-      return decodeTree[mid + branchCount];
-    }
-  }
-  return -1;
-}
-var htmlDecoder = getDecoder(decode_data_html_default);
-var xmlDecoder = getDecoder(decode_data_xml_default);
-
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/generated/encode-html.js
-function restoreDiff(arr) {
-  for (let i2 = 1; i2 < arr.length; i2++) {
-    arr[i2][0] += arr[i2 - 1][0] + 1;
-  }
-  return arr;
-}
-var encode_html_default = new Map(/* @__PURE__ */ restoreDiff([[9, "&Tab;"], [0, "&NewLine;"], [22, "&excl;"], [0, "&quot;"], [0, "&num;"], [0, "&dollar;"], [0, "&percnt;"], [0, "&amp;"], [0, "&apos;"], [0, "&lpar;"], [0, "&rpar;"], [0, "&ast;"], [0, "&plus;"], [0, "&comma;"], [1, "&period;"], [0, "&sol;"], [10, "&colon;"], [0, "&semi;"], [0, { v: "&lt;", n: 8402, o: "&nvlt;" }], [0, { v: "&equals;", n: 8421, o: "&bne;" }], [0, { v: "&gt;", n: 8402, o: "&nvgt;" }], [0, "&quest;"], [0, "&commat;"], [26, "&lbrack;"], [0, "&bsol;"], [0, "&rbrack;"], [0, "&Hat;"], [0, "&lowbar;"], [0, "&DiacriticalGrave;"], [5, { n: 106, o: "&fjlig;" }], [20, "&lbrace;"], [0, "&verbar;"], [0, "&rbrace;"], [34, "&nbsp;"], [0, "&iexcl;"], [0, "&cent;"], [0, "&pound;"], [0, "&curren;"], [0, "&yen;"], [0, "&brvbar;"], [0, "&sect;"], [0, "&die;"], [0, "&copy;"], [0, "&ordf;"], [0, "&laquo;"], [0, "&not;"], [0, "&shy;"], [0, "&circledR;"], [0, "&macr;"], [0, "&deg;"], [0, "&PlusMinus;"], [0, "&sup2;"], [0, "&sup3;"], [0, "&acute;"], [0, "&micro;"], [0, "&para;"], [0, "&centerdot;"], [0, "&cedil;"], [0, "&sup1;"], [0, "&ordm;"], [0, "&raquo;"], [0, "&frac14;"], [0, "&frac12;"], [0, "&frac34;"], [0, "&iquest;"], [0, "&Agrave;"], [0, "&Aacute;"], [0, "&Acirc;"], [0, "&Atilde;"], [0, "&Auml;"], [0, "&angst;"], [0, "&AElig;"], [0, "&Ccedil;"], [0, "&Egrave;"], [0, "&Eacute;"], [0, "&Ecirc;"], [0, "&Euml;"], [0, "&Igrave;"], [0, "&Iacute;"], [0, "&Icirc;"], [0, "&Iuml;"], [0, "&ETH;"], [0, "&Ntilde;"], [0, "&Ograve;"], [0, "&Oacute;"], [0, "&Ocirc;"], [0, "&Otilde;"], [0, "&Ouml;"], [0, "&times;"], [0, "&Oslash;"], [0, "&Ugrave;"], [0, "&Uacute;"], [0, "&Ucirc;"], [0, "&Uuml;"], [0, "&Yacute;"], [0, "&THORN;"], [0, "&szlig;"], [0, "&agrave;"], [0, "&aacute;"], [0, "&acirc;"], [0, "&atilde;"], [0, "&auml;"], [0, "&aring;"], [0, "&aelig;"], [0, "&ccedil;"], [0, "&egrave;"], [0, "&eacute;"], [0, "&ecirc;"], [0, "&euml;"], [0, "&igrave;"], [0, "&iacute;"], [0, "&icirc;"], [0, "&iuml;"], [0, "&eth;"], [0, "&ntilde;"], [0, "&ograve;"], [0, "&oacute;"], [0, "&ocirc;"], [0, "&otilde;"], [0, "&ouml;"], [0, "&div;"], [0, "&oslash;"], [0, "&ugrave;"], [0, "&uacute;"], [0, "&ucirc;"], [0, "&uuml;"], [0, "&yacute;"], [0, "&thorn;"], [0, "&yuml;"], [0, "&Amacr;"], [0, "&amacr;"], [0, "&Abreve;"], [0, "&abreve;"], [0, "&Aogon;"], [0, "&aogon;"], [0, "&Cacute;"], [0, "&cacute;"], [0, "&Ccirc;"], [0, "&ccirc;"], [0, "&Cdot;"], [0, "&cdot;"], [0, "&Ccaron;"], [0, "&ccaron;"], [0, "&Dcaron;"], [0, "&dcaron;"], [0, "&Dstrok;"], [0, "&dstrok;"], [0, "&Emacr;"], [0, "&emacr;"], [2, "&Edot;"], [0, "&edot;"], [0, "&Eogon;"], [0, "&eogon;"], [0, "&Ecaron;"], [0, "&ecaron;"], [0, "&Gcirc;"], [0, "&gcirc;"], [0, "&Gbreve;"], [0, "&gbreve;"], [0, "&Gdot;"], [0, "&gdot;"], [0, "&Gcedil;"], [1, "&Hcirc;"], [0, "&hcirc;"], [0, "&Hstrok;"], [0, "&hstrok;"], [0, "&Itilde;"], [0, "&itilde;"], [0, "&Imacr;"], [0, "&imacr;"], [2, "&Iogon;"], [0, "&iogon;"], [0, "&Idot;"], [0, "&imath;"], [0, "&IJlig;"], [0, "&ijlig;"], [0, "&Jcirc;"], [0, "&jcirc;"], [0, "&Kcedil;"], [0, "&kcedil;"], [0, "&kgreen;"], [0, "&Lacute;"], [0, "&lacute;"], [0, "&Lcedil;"], [0, "&lcedil;"], [0, "&Lcaron;"], [0, "&lcaron;"], [0, "&Lmidot;"], [0, "&lmidot;"], [0, "&Lstrok;"], [0, "&lstrok;"], [0, "&Nacute;"], [0, "&nacute;"], [0, "&Ncedil;"], [0, "&ncedil;"], [0, "&Ncaron;"], [0, "&ncaron;"], [0, "&napos;"], [0, "&ENG;"], [0, "&eng;"], [0, "&Omacr;"], [0, "&omacr;"], [2, "&Odblac;"], [0, "&odblac;"], [0, "&OElig;"], [0, "&oelig;"], [0, "&Racute;"], [0, "&racute;"], [0, "&Rcedil;"], [0, "&rcedil;"], [0, "&Rcaron;"], [0, "&rcaron;"], [0, "&Sacute;"], [0, "&sacute;"], [0, "&Scirc;"], [0, "&scirc;"], [0, "&Scedil;"], [0, "&scedil;"], [0, "&Scaron;"], [0, "&scaron;"], [0, "&Tcedil;"], [0, "&tcedil;"], [0, "&Tcaron;"], [0, "&tcaron;"], [0, "&Tstrok;"], [0, "&tstrok;"], [0, "&Utilde;"], [0, "&utilde;"], [0, "&Umacr;"], [0, "&umacr;"], [0, "&Ubreve;"], [0, "&ubreve;"], [0, "&Uring;"], [0, "&uring;"], [0, "&Udblac;"], [0, "&udblac;"], [0, "&Uogon;"], [0, "&uogon;"], [0, "&Wcirc;"], [0, "&wcirc;"], [0, "&Ycirc;"], [0, "&ycirc;"], [0, "&Yuml;"], [0, "&Zacute;"], [0, "&zacute;"], [0, "&Zdot;"], [0, "&zdot;"], [0, "&Zcaron;"], [0, "&zcaron;"], [19, "&fnof;"], [34, "&imped;"], [63, "&gacute;"], [65, "&jmath;"], [142, "&circ;"], [0, "&caron;"], [16, "&breve;"], [0, "&DiacriticalDot;"], [0, "&ring;"], [0, "&ogon;"], [0, "&DiacriticalTilde;"], [0, "&dblac;"], [51, "&DownBreve;"], [127, "&Alpha;"], [0, "&Beta;"], [0, "&Gamma;"], [0, "&Delta;"], [0, "&Epsilon;"], [0, "&Zeta;"], [0, "&Eta;"], [0, "&Theta;"], [0, "&Iota;"], [0, "&Kappa;"], [0, "&Lambda;"], [0, "&Mu;"], [0, "&Nu;"], [0, "&Xi;"], [0, "&Omicron;"], [0, "&Pi;"], [0, "&Rho;"], [1, "&Sigma;"], [0, "&Tau;"], [0, "&Upsilon;"], [0, "&Phi;"], [0, "&Chi;"], [0, "&Psi;"], [0, "&ohm;"], [7, "&alpha;"], [0, "&beta;"], [0, "&gamma;"], [0, "&delta;"], [0, "&epsi;"], [0, "&zeta;"], [0, "&eta;"], [0, "&theta;"], [0, "&iota;"], [0, "&kappa;"], [0, "&lambda;"], [0, "&mu;"], [0, "&nu;"], [0, "&xi;"], [0, "&omicron;"], [0, "&pi;"], [0, "&rho;"], [0, "&sigmaf;"], [0, "&sigma;"], [0, "&tau;"], [0, "&upsi;"], [0, "&phi;"], [0, "&chi;"], [0, "&psi;"], [0, "&omega;"], [7, "&thetasym;"], [0, "&Upsi;"], [2, "&phiv;"], [0, "&piv;"], [5, "&Gammad;"], [0, "&digamma;"], [18, "&kappav;"], [0, "&rhov;"], [3, "&epsiv;"], [0, "&backepsilon;"], [10, "&IOcy;"], [0, "&DJcy;"], [0, "&GJcy;"], [0, "&Jukcy;"], [0, "&DScy;"], [0, "&Iukcy;"], [0, "&YIcy;"], [0, "&Jsercy;"], [0, "&LJcy;"], [0, "&NJcy;"], [0, "&TSHcy;"], [0, "&KJcy;"], [1, "&Ubrcy;"], [0, "&DZcy;"], [0, "&Acy;"], [0, "&Bcy;"], [0, "&Vcy;"], [0, "&Gcy;"], [0, "&Dcy;"], [0, "&IEcy;"], [0, "&ZHcy;"], [0, "&Zcy;"], [0, "&Icy;"], [0, "&Jcy;"], [0, "&Kcy;"], [0, "&Lcy;"], [0, "&Mcy;"], [0, "&Ncy;"], [0, "&Ocy;"], [0, "&Pcy;"], [0, "&Rcy;"], [0, "&Scy;"], [0, "&Tcy;"], [0, "&Ucy;"], [0, "&Fcy;"], [0, "&KHcy;"], [0, "&TScy;"], [0, "&CHcy;"], [0, "&SHcy;"], [0, "&SHCHcy;"], [0, "&HARDcy;"], [0, "&Ycy;"], [0, "&SOFTcy;"], [0, "&Ecy;"], [0, "&YUcy;"], [0, "&YAcy;"], [0, "&acy;"], [0, "&bcy;"], [0, "&vcy;"], [0, "&gcy;"], [0, "&dcy;"], [0, "&iecy;"], [0, "&zhcy;"], [0, "&zcy;"], [0, "&icy;"], [0, "&jcy;"], [0, "&kcy;"], [0, "&lcy;"], [0, "&mcy;"], [0, "&ncy;"], [0, "&ocy;"], [0, "&pcy;"], [0, "&rcy;"], [0, "&scy;"], [0, "&tcy;"], [0, "&ucy;"], [0, "&fcy;"], [0, "&khcy;"], [0, "&tscy;"], [0, "&chcy;"], [0, "&shcy;"], [0, "&shchcy;"], [0, "&hardcy;"], [0, "&ycy;"], [0, "&softcy;"], [0, "&ecy;"], [0, "&yucy;"], [0, "&yacy;"], [1, "&iocy;"], [0, "&djcy;"], [0, "&gjcy;"], [0, "&jukcy;"], [0, "&dscy;"], [0, "&iukcy;"], [0, "&yicy;"], [0, "&jsercy;"], [0, "&ljcy;"], [0, "&njcy;"], [0, "&tshcy;"], [0, "&kjcy;"], [1, "&ubrcy;"], [0, "&dzcy;"], [7074, "&ensp;"], [0, "&emsp;"], [0, "&emsp13;"], [0, "&emsp14;"], [1, "&numsp;"], [0, "&puncsp;"], [0, "&ThinSpace;"], [0, "&hairsp;"], [0, "&NegativeMediumSpace;"], [0, "&zwnj;"], [0, "&zwj;"], [0, "&lrm;"], [0, "&rlm;"], [0, "&dash;"], [2, "&ndash;"], [0, "&mdash;"], [0, "&horbar;"], [0, "&Verbar;"], [1, "&lsquo;"], [0, "&CloseCurlyQuote;"], [0, "&lsquor;"], [1, "&ldquo;"], [0, "&CloseCurlyDoubleQuote;"], [0, "&bdquo;"], [1, "&dagger;"], [0, "&Dagger;"], [0, "&bull;"], [2, "&nldr;"], [0, "&hellip;"], [9, "&permil;"], [0, "&pertenk;"], [0, "&prime;"], [0, "&Prime;"], [0, "&tprime;"], [0, "&backprime;"], [3, "&lsaquo;"], [0, "&rsaquo;"], [3, "&oline;"], [2, "&caret;"], [1, "&hybull;"], [0, "&frasl;"], [10, "&bsemi;"], [7, "&qprime;"], [7, { v: "&MediumSpace;", n: 8202, o: "&ThickSpace;" }], [0, "&NoBreak;"], [0, "&af;"], [0, "&InvisibleTimes;"], [0, "&ic;"], [72, "&euro;"], [46, "&tdot;"], [0, "&DotDot;"], [37, "&complexes;"], [2, "&incare;"], [4, "&gscr;"], [0, "&hamilt;"], [0, "&Hfr;"], [0, "&Hopf;"], [0, "&planckh;"], [0, "&hbar;"], [0, "&imagline;"], [0, "&Ifr;"], [0, "&lagran;"], [0, "&ell;"], [1, "&naturals;"], [0, "&numero;"], [0, "&copysr;"], [0, "&weierp;"], [0, "&Popf;"], [0, "&Qopf;"], [0, "&realine;"], [0, "&real;"], [0, "&reals;"], [0, "&rx;"], [3, "&trade;"], [1, "&integers;"], [2, "&mho;"], [0, "&zeetrf;"], [0, "&iiota;"], [2, "&bernou;"], [0, "&Cayleys;"], [1, "&escr;"], [0, "&Escr;"], [0, "&Fouriertrf;"], [1, "&Mellintrf;"], [0, "&order;"], [0, "&alefsym;"], [0, "&beth;"], [0, "&gimel;"], [0, "&daleth;"], [12, "&CapitalDifferentialD;"], [0, "&dd;"], [0, "&ee;"], [0, "&ii;"], [10, "&frac13;"], [0, "&frac23;"], [0, "&frac15;"], [0, "&frac25;"], [0, "&frac35;"], [0, "&frac45;"], [0, "&frac16;"], [0, "&frac56;"], [0, "&frac18;"], [0, "&frac38;"], [0, "&frac58;"], [0, "&frac78;"], [49, "&larr;"], [0, "&ShortUpArrow;"], [0, "&rarr;"], [0, "&darr;"], [0, "&harr;"], [0, "&updownarrow;"], [0, "&nwarr;"], [0, "&nearr;"], [0, "&LowerRightArrow;"], [0, "&LowerLeftArrow;"], [0, "&nlarr;"], [0, "&nrarr;"], [1, { v: "&rarrw;", n: 824, o: "&nrarrw;" }], [0, "&Larr;"], [0, "&Uarr;"], [0, "&Rarr;"], [0, "&Darr;"], [0, "&larrtl;"], [0, "&rarrtl;"], [0, "&LeftTeeArrow;"], [0, "&mapstoup;"], [0, "&map;"], [0, "&DownTeeArrow;"], [1, "&hookleftarrow;"], [0, "&hookrightarrow;"], [0, "&larrlp;"], [0, "&looparrowright;"], [0, "&harrw;"], [0, "&nharr;"], [1, "&lsh;"], [0, "&rsh;"], [0, "&ldsh;"], [0, "&rdsh;"], [1, "&crarr;"], [0, "&cularr;"], [0, "&curarr;"], [2, "&circlearrowleft;"], [0, "&circlearrowright;"], [0, "&leftharpoonup;"], [0, "&DownLeftVector;"], [0, "&RightUpVector;"], [0, "&LeftUpVector;"], [0, "&rharu;"], [0, "&DownRightVector;"], [0, "&dharr;"], [0, "&dharl;"], [0, "&RightArrowLeftArrow;"], [0, "&udarr;"], [0, "&LeftArrowRightArrow;"], [0, "&leftleftarrows;"], [0, "&upuparrows;"], [0, "&rightrightarrows;"], [0, "&ddarr;"], [0, "&leftrightharpoons;"], [0, "&Equilibrium;"], [0, "&nlArr;"], [0, "&nhArr;"], [0, "&nrArr;"], [0, "&DoubleLeftArrow;"], [0, "&DoubleUpArrow;"], [0, "&DoubleRightArrow;"], [0, "&dArr;"], [0, "&DoubleLeftRightArrow;"], [0, "&DoubleUpDownArrow;"], [0, "&nwArr;"], [0, "&neArr;"], [0, "&seArr;"], [0, "&swArr;"], [0, "&lAarr;"], [0, "&rAarr;"], [1, "&zigrarr;"], [6, "&larrb;"], [0, "&rarrb;"], [15, "&DownArrowUpArrow;"], [7, "&loarr;"], [0, "&roarr;"], [0, "&hoarr;"], [0, "&forall;"], [0, "&comp;"], [0, { v: "&part;", n: 824, o: "&npart;" }], [0, "&exist;"], [0, "&nexist;"], [0, "&empty;"], [1, "&Del;"], [0, "&Element;"], [0, "&NotElement;"], [1, "&ni;"], [0, "&notni;"], [2, "&prod;"], [0, "&coprod;"], [0, "&sum;"], [0, "&minus;"], [0, "&MinusPlus;"], [0, "&dotplus;"], [1, "&Backslash;"], [0, "&lowast;"], [0, "&compfn;"], [1, "&radic;"], [2, "&prop;"], [0, "&infin;"], [0, "&angrt;"], [0, { v: "&ang;", n: 8402, o: "&nang;" }], [0, "&angmsd;"], [0, "&angsph;"], [0, "&mid;"], [0, "&nmid;"], [0, "&DoubleVerticalBar;"], [0, "&NotDoubleVerticalBar;"], [0, "&and;"], [0, "&or;"], [0, { v: "&cap;", n: 65024, o: "&caps;" }], [0, { v: "&cup;", n: 65024, o: "&cups;" }], [0, "&int;"], [0, "&Int;"], [0, "&iiint;"], [0, "&conint;"], [0, "&Conint;"], [0, "&Cconint;"], [0, "&cwint;"], [0, "&ClockwiseContourIntegral;"], [0, "&awconint;"], [0, "&there4;"], [0, "&becaus;"], [0, "&ratio;"], [0, "&Colon;"], [0, "&dotminus;"], [1, "&mDDot;"], [0, "&homtht;"], [0, { v: "&sim;", n: 8402, o: "&nvsim;" }], [0, { v: "&backsim;", n: 817, o: "&race;" }], [0, { v: "&ac;", n: 819, o: "&acE;" }], [0, "&acd;"], [0, "&VerticalTilde;"], [0, "&NotTilde;"], [0, { v: "&eqsim;", n: 824, o: "&nesim;" }], [0, "&sime;"], [0, "&NotTildeEqual;"], [0, "&cong;"], [0, "&simne;"], [0, "&ncong;"], [0, "&ap;"], [0, "&nap;"], [0, "&ape;"], [0, { v: "&apid;", n: 824, o: "&napid;" }], [0, "&backcong;"], [0, { v: "&asympeq;", n: 8402, o: "&nvap;" }], [0, { v: "&bump;", n: 824, o: "&nbump;" }], [0, { v: "&bumpe;", n: 824, o: "&nbumpe;" }], [0, { v: "&doteq;", n: 824, o: "&nedot;" }], [0, "&doteqdot;"], [0, "&efDot;"], [0, "&erDot;"], [0, "&Assign;"], [0, "&ecolon;"], [0, "&ecir;"], [0, "&circeq;"], [1, "&wedgeq;"], [0, "&veeeq;"], [1, "&triangleq;"], [2, "&equest;"], [0, "&ne;"], [0, { v: "&Congruent;", n: 8421, o: "&bnequiv;" }], [0, "&nequiv;"], [1, { v: "&le;", n: 8402, o: "&nvle;" }], [0, { v: "&ge;", n: 8402, o: "&nvge;" }], [0, { v: "&lE;", n: 824, o: "&nlE;" }], [0, { v: "&gE;", n: 824, o: "&ngE;" }], [0, { v: "&lnE;", n: 65024, o: "&lvertneqq;" }], [0, { v: "&gnE;", n: 65024, o: "&gvertneqq;" }], [0, { v: "&ll;", n: new Map(/* @__PURE__ */ restoreDiff([[824, "&nLtv;"], [7577, "&nLt;"]])) }], [0, { v: "&gg;", n: new Map(/* @__PURE__ */ restoreDiff([[824, "&nGtv;"], [7577, "&nGt;"]])) }], [0, "&between;"], [0, "&NotCupCap;"], [0, "&nless;"], [0, "&ngt;"], [0, "&nle;"], [0, "&nge;"], [0, "&lesssim;"], [0, "&GreaterTilde;"], [0, "&nlsim;"], [0, "&ngsim;"], [0, "&LessGreater;"], [0, "&gl;"], [0, "&NotLessGreater;"], [0, "&NotGreaterLess;"], [0, "&pr;"], [0, "&sc;"], [0, "&prcue;"], [0, "&sccue;"], [0, "&PrecedesTilde;"], [0, { v: "&scsim;", n: 824, o: "&NotSucceedsTilde;" }], [0, "&NotPrecedes;"], [0, "&NotSucceeds;"], [0, { v: "&sub;", n: 8402, o: "&NotSubset;" }], [0, { v: "&sup;", n: 8402, o: "&NotSuperset;" }], [0, "&nsub;"], [0, "&nsup;"], [0, "&sube;"], [0, "&supe;"], [0, "&NotSubsetEqual;"], [0, "&NotSupersetEqual;"], [0, { v: "&subne;", n: 65024, o: "&varsubsetneq;" }], [0, { v: "&supne;", n: 65024, o: "&varsupsetneq;" }], [1, "&cupdot;"], [0, "&UnionPlus;"], [0, { v: "&sqsub;", n: 824, o: "&NotSquareSubset;" }], [0, { v: "&sqsup;", n: 824, o: "&NotSquareSuperset;" }], [0, "&sqsube;"], [0, "&sqsupe;"], [0, { v: "&sqcap;", n: 65024, o: "&sqcaps;" }], [0, { v: "&sqcup;", n: 65024, o: "&sqcups;" }], [0, "&CirclePlus;"], [0, "&CircleMinus;"], [0, "&CircleTimes;"], [0, "&osol;"], [0, "&CircleDot;"], [0, "&circledcirc;"], [0, "&circledast;"], [1, "&circleddash;"], [0, "&boxplus;"], [0, "&boxminus;"], [0, "&boxtimes;"], [0, "&dotsquare;"], [0, "&RightTee;"], [0, "&dashv;"], [0, "&DownTee;"], [0, "&bot;"], [1, "&models;"], [0, "&DoubleRightTee;"], [0, "&Vdash;"], [0, "&Vvdash;"], [0, "&VDash;"], [0, "&nvdash;"], [0, "&nvDash;"], [0, "&nVdash;"], [0, "&nVDash;"], [0, "&prurel;"], [1, "&LeftTriangle;"], [0, "&RightTriangle;"], [0, { v: "&LeftTriangleEqual;", n: 8402, o: "&nvltrie;" }], [0, { v: "&RightTriangleEqual;", n: 8402, o: "&nvrtrie;" }], [0, "&origof;"], [0, "&imof;"], [0, "&multimap;"], [0, "&hercon;"], [0, "&intcal;"], [0, "&veebar;"], [1, "&barvee;"], [0, "&angrtvb;"], [0, "&lrtri;"], [0, "&bigwedge;"], [0, "&bigvee;"], [0, "&bigcap;"], [0, "&bigcup;"], [0, "&diam;"], [0, "&sdot;"], [0, "&sstarf;"], [0, "&divideontimes;"], [0, "&bowtie;"], [0, "&ltimes;"], [0, "&rtimes;"], [0, "&leftthreetimes;"], [0, "&rightthreetimes;"], [0, "&backsimeq;"], [0, "&curlyvee;"], [0, "&curlywedge;"], [0, "&Sub;"], [0, "&Sup;"], [0, "&Cap;"], [0, "&Cup;"], [0, "&fork;"], [0, "&epar;"], [0, "&lessdot;"], [0, "&gtdot;"], [0, { v: "&Ll;", n: 824, o: "&nLl;" }], [0, { v: "&Gg;", n: 824, o: "&nGg;" }], [0, { v: "&leg;", n: 65024, o: "&lesg;" }], [0, { v: "&gel;", n: 65024, o: "&gesl;" }], [2, "&cuepr;"], [0, "&cuesc;"], [0, "&NotPrecedesSlantEqual;"], [0, "&NotSucceedsSlantEqual;"], [0, "&NotSquareSubsetEqual;"], [0, "&NotSquareSupersetEqual;"], [2, "&lnsim;"], [0, "&gnsim;"], [0, "&precnsim;"], [0, "&scnsim;"], [0, "&nltri;"], [0, "&NotRightTriangle;"], [0, "&nltrie;"], [0, "&NotRightTriangleEqual;"], [0, "&vellip;"], [0, "&ctdot;"], [0, "&utdot;"], [0, "&dtdot;"], [0, "&disin;"], [0, "&isinsv;"], [0, "&isins;"], [0, { v: "&isindot;", n: 824, o: "&notindot;" }], [0, "&notinvc;"], [0, "&notinvb;"], [1, { v: "&isinE;", n: 824, o: "&notinE;" }], [0, "&nisd;"], [0, "&xnis;"], [0, "&nis;"], [0, "&notnivc;"], [0, "&notnivb;"], [6, "&barwed;"], [0, "&Barwed;"], [1, "&lceil;"], [0, "&rceil;"], [0, "&LeftFloor;"], [0, "&rfloor;"], [0, "&drcrop;"], [0, "&dlcrop;"], [0, "&urcrop;"], [0, "&ulcrop;"], [0, "&bnot;"], [1, "&profline;"], [0, "&profsurf;"], [1, "&telrec;"], [0, "&target;"], [5, "&ulcorn;"], [0, "&urcorn;"], [0, "&dlcorn;"], [0, "&drcorn;"], [2, "&frown;"], [0, "&smile;"], [9, "&cylcty;"], [0, "&profalar;"], [7, "&topbot;"], [6, "&ovbar;"], [1, "&solbar;"], [60, "&angzarr;"], [51, "&lmoustache;"], [0, "&rmoustache;"], [2, "&OverBracket;"], [0, "&bbrk;"], [0, "&bbrktbrk;"], [37, "&OverParenthesis;"], [0, "&UnderParenthesis;"], [0, "&OverBrace;"], [0, "&UnderBrace;"], [2, "&trpezium;"], [4, "&elinters;"], [59, "&blank;"], [164, "&circledS;"], [55, "&boxh;"], [1, "&boxv;"], [9, "&boxdr;"], [3, "&boxdl;"], [3, "&boxur;"], [3, "&boxul;"], [3, "&boxvr;"], [7, "&boxvl;"], [7, "&boxhd;"], [7, "&boxhu;"], [7, "&boxvh;"], [19, "&boxH;"], [0, "&boxV;"], [0, "&boxdR;"], [0, "&boxDr;"], [0, "&boxDR;"], [0, "&boxdL;"], [0, "&boxDl;"], [0, "&boxDL;"], [0, "&boxuR;"], [0, "&boxUr;"], [0, "&boxUR;"], [0, "&boxuL;"], [0, "&boxUl;"], [0, "&boxUL;"], [0, "&boxvR;"], [0, "&boxVr;"], [0, "&boxVR;"], [0, "&boxvL;"], [0, "&boxVl;"], [0, "&boxVL;"], [0, "&boxHd;"], [0, "&boxhD;"], [0, "&boxHD;"], [0, "&boxHu;"], [0, "&boxhU;"], [0, "&boxHU;"], [0, "&boxvH;"], [0, "&boxVh;"], [0, "&boxVH;"], [19, "&uhblk;"], [3, "&lhblk;"], [3, "&block;"], [8, "&blk14;"], [0, "&blk12;"], [0, "&blk34;"], [13, "&square;"], [8, "&blacksquare;"], [0, "&EmptyVerySmallSquare;"], [1, "&rect;"], [0, "&marker;"], [2, "&fltns;"], [1, "&bigtriangleup;"], [0, "&blacktriangle;"], [0, "&triangle;"], [2, "&blacktriangleright;"], [0, "&rtri;"], [3, "&bigtriangledown;"], [0, "&blacktriangledown;"], [0, "&dtri;"], [2, "&blacktriangleleft;"], [0, "&ltri;"], [6, "&loz;"], [0, "&cir;"], [32, "&tridot;"], [2, "&bigcirc;"], [8, "&ultri;"], [0, "&urtri;"], [0, "&lltri;"], [0, "&EmptySmallSquare;"], [0, "&FilledSmallSquare;"], [8, "&bigstar;"], [0, "&star;"], [7, "&phone;"], [49, "&female;"], [1, "&male;"], [29, "&spades;"], [2, "&clubs;"], [1, "&hearts;"], [0, "&diamondsuit;"], [3, "&sung;"], [2, "&flat;"], [0, "&natural;"], [0, "&sharp;"], [163, "&check;"], [3, "&cross;"], [8, "&malt;"], [21, "&sext;"], [33, "&VerticalSeparator;"], [25, "&lbbrk;"], [0, "&rbbrk;"], [84, "&bsolhsub;"], [0, "&suphsol;"], [28, "&LeftDoubleBracket;"], [0, "&RightDoubleBracket;"], [0, "&lang;"], [0, "&rang;"], [0, "&Lang;"], [0, "&Rang;"], [0, "&loang;"], [0, "&roang;"], [7, "&longleftarrow;"], [0, "&longrightarrow;"], [0, "&longleftrightarrow;"], [0, "&DoubleLongLeftArrow;"], [0, "&DoubleLongRightArrow;"], [0, "&DoubleLongLeftRightArrow;"], [1, "&longmapsto;"], [2, "&dzigrarr;"], [258, "&nvlArr;"], [0, "&nvrArr;"], [0, "&nvHarr;"], [0, "&Map;"], [6, "&lbarr;"], [0, "&bkarow;"], [0, "&lBarr;"], [0, "&dbkarow;"], [0, "&drbkarow;"], [0, "&DDotrahd;"], [0, "&UpArrowBar;"], [0, "&DownArrowBar;"], [2, "&Rarrtl;"], [2, "&latail;"], [0, "&ratail;"], [0, "&lAtail;"], [0, "&rAtail;"], [0, "&larrfs;"], [0, "&rarrfs;"], [0, "&larrbfs;"], [0, "&rarrbfs;"], [2, "&nwarhk;"], [0, "&nearhk;"], [0, "&hksearow;"], [0, "&hkswarow;"], [0, "&nwnear;"], [0, "&nesear;"], [0, "&seswar;"], [0, "&swnwar;"], [8, { v: "&rarrc;", n: 824, o: "&nrarrc;" }], [1, "&cudarrr;"], [0, "&ldca;"], [0, "&rdca;"], [0, "&cudarrl;"], [0, "&larrpl;"], [2, "&curarrm;"], [0, "&cularrp;"], [7, "&rarrpl;"], [2, "&harrcir;"], [0, "&Uarrocir;"], [0, "&lurdshar;"], [0, "&ldrushar;"], [2, "&LeftRightVector;"], [0, "&RightUpDownVector;"], [0, "&DownLeftRightVector;"], [0, "&LeftUpDownVector;"], [0, "&LeftVectorBar;"], [0, "&RightVectorBar;"], [0, "&RightUpVectorBar;"], [0, "&RightDownVectorBar;"], [0, "&DownLeftVectorBar;"], [0, "&DownRightVectorBar;"], [0, "&LeftUpVectorBar;"], [0, "&LeftDownVectorBar;"], [0, "&LeftTeeVector;"], [0, "&RightTeeVector;"], [0, "&RightUpTeeVector;"], [0, "&RightDownTeeVector;"], [0, "&DownLeftTeeVector;"], [0, "&DownRightTeeVector;"], [0, "&LeftUpTeeVector;"], [0, "&LeftDownTeeVector;"], [0, "&lHar;"], [0, "&uHar;"], [0, "&rHar;"], [0, "&dHar;"], [0, "&luruhar;"], [0, "&ldrdhar;"], [0, "&ruluhar;"], [0, "&rdldhar;"], [0, "&lharul;"], [0, "&llhard;"], [0, "&rharul;"], [0, "&lrhard;"], [0, "&udhar;"], [0, "&duhar;"], [0, "&RoundImplies;"], [0, "&erarr;"], [0, "&simrarr;"], [0, "&larrsim;"], [0, "&rarrsim;"], [0, "&rarrap;"], [0, "&ltlarr;"], [1, "&gtrarr;"], [0, "&subrarr;"], [1, "&suplarr;"], [0, "&lfisht;"], [0, "&rfisht;"], [0, "&ufisht;"], [0, "&dfisht;"], [5, "&lopar;"], [0, "&ropar;"], [4, "&lbrke;"], [0, "&rbrke;"], [0, "&lbrkslu;"], [0, "&rbrksld;"], [0, "&lbrksld;"], [0, "&rbrkslu;"], [0, "&langd;"], [0, "&rangd;"], [0, "&lparlt;"], [0, "&rpargt;"], [0, "&gtlPar;"], [0, "&ltrPar;"], [3, "&vzigzag;"], [1, "&vangrt;"], [0, "&angrtvbd;"], [6, "&ange;"], [0, "&range;"], [0, "&dwangle;"], [0, "&uwangle;"], [0, "&angmsdaa;"], [0, "&angmsdab;"], [0, "&angmsdac;"], [0, "&angmsdad;"], [0, "&angmsdae;"], [0, "&angmsdaf;"], [0, "&angmsdag;"], [0, "&angmsdah;"], [0, "&bemptyv;"], [0, "&demptyv;"], [0, "&cemptyv;"], [0, "&raemptyv;"], [0, "&laemptyv;"], [0, "&ohbar;"], [0, "&omid;"], [0, "&opar;"], [1, "&operp;"], [1, "&olcross;"], [0, "&odsold;"], [1, "&olcir;"], [0, "&ofcir;"], [0, "&olt;"], [0, "&ogt;"], [0, "&cirscir;"], [0, "&cirE;"], [0, "&solb;"], [0, "&bsolb;"], [3, "&boxbox;"], [3, "&trisb;"], [0, "&rtriltri;"], [0, { v: "&LeftTriangleBar;", n: 824, o: "&NotLeftTriangleBar;" }], [0, { v: "&RightTriangleBar;", n: 824, o: "&NotRightTriangleBar;" }], [11, "&iinfin;"], [0, "&infintie;"], [0, "&nvinfin;"], [4, "&eparsl;"], [0, "&smeparsl;"], [0, "&eqvparsl;"], [5, "&blacklozenge;"], [8, "&RuleDelayed;"], [1, "&dsol;"], [9, "&bigodot;"], [0, "&bigoplus;"], [0, "&bigotimes;"], [1, "&biguplus;"], [1, "&bigsqcup;"], [5, "&iiiint;"], [0, "&fpartint;"], [2, "&cirfnint;"], [0, "&awint;"], [0, "&rppolint;"], [0, "&scpolint;"], [0, "&npolint;"], [0, "&pointint;"], [0, "&quatint;"], [0, "&intlarhk;"], [10, "&pluscir;"], [0, "&plusacir;"], [0, "&simplus;"], [0, "&plusdu;"], [0, "&plussim;"], [0, "&plustwo;"], [1, "&mcomma;"], [0, "&minusdu;"], [2, "&loplus;"], [0, "&roplus;"], [0, "&Cross;"], [0, "&timesd;"], [0, "&timesbar;"], [1, "&smashp;"], [0, "&lotimes;"], [0, "&rotimes;"], [0, "&otimesas;"], [0, "&Otimes;"], [0, "&odiv;"], [0, "&triplus;"], [0, "&triminus;"], [0, "&tritime;"], [0, "&intprod;"], [2, "&amalg;"], [0, "&capdot;"], [1, "&ncup;"], [0, "&ncap;"], [0, "&capand;"], [0, "&cupor;"], [0, "&cupcap;"], [0, "&capcup;"], [0, "&cupbrcap;"], [0, "&capbrcup;"], [0, "&cupcup;"], [0, "&capcap;"], [0, "&ccups;"], [0, "&ccaps;"], [2, "&ccupssm;"], [2, "&And;"], [0, "&Or;"], [0, "&andand;"], [0, "&oror;"], [0, "&orslope;"], [0, "&andslope;"], [1, "&andv;"], [0, "&orv;"], [0, "&andd;"], [0, "&ord;"], [1, "&wedbar;"], [6, "&sdote;"], [3, "&simdot;"], [2, { v: "&congdot;", n: 824, o: "&ncongdot;" }], [0, "&easter;"], [0, "&apacir;"], [0, { v: "&apE;", n: 824, o: "&napE;" }], [0, "&eplus;"], [0, "&pluse;"], [0, "&Esim;"], [0, "&Colone;"], [0, "&Equal;"], [1, "&ddotseq;"], [0, "&equivDD;"], [0, "&ltcir;"], [0, "&gtcir;"], [0, "&ltquest;"], [0, "&gtquest;"], [0, { v: "&leqslant;", n: 824, o: "&nleqslant;" }], [0, { v: "&geqslant;", n: 824, o: "&ngeqslant;" }], [0, "&lesdot;"], [0, "&gesdot;"], [0, "&lesdoto;"], [0, "&gesdoto;"], [0, "&lesdotor;"], [0, "&gesdotol;"], [0, "&lap;"], [0, "&gap;"], [0, "&lne;"], [0, "&gne;"], [0, "&lnap;"], [0, "&gnap;"], [0, "&lEg;"], [0, "&gEl;"], [0, "&lsime;"], [0, "&gsime;"], [0, "&lsimg;"], [0, "&gsiml;"], [0, "&lgE;"], [0, "&glE;"], [0, "&lesges;"], [0, "&gesles;"], [0, "&els;"], [0, "&egs;"], [0, "&elsdot;"], [0, "&egsdot;"], [0, "&el;"], [0, "&eg;"], [2, "&siml;"], [0, "&simg;"], [0, "&simlE;"], [0, "&simgE;"], [0, { v: "&LessLess;", n: 824, o: "&NotNestedLessLess;" }], [0, { v: "&GreaterGreater;", n: 824, o: "&NotNestedGreaterGreater;" }], [1, "&glj;"], [0, "&gla;"], [0, "&ltcc;"], [0, "&gtcc;"], [0, "&lescc;"], [0, "&gescc;"], [0, "&smt;"], [0, "&lat;"], [0, { v: "&smte;", n: 65024, o: "&smtes;" }], [0, { v: "&late;", n: 65024, o: "&lates;" }], [0, "&bumpE;"], [0, { v: "&PrecedesEqual;", n: 824, o: "&NotPrecedesEqual;" }], [0, { v: "&sce;", n: 824, o: "&NotSucceedsEqual;" }], [2, "&prE;"], [0, "&scE;"], [0, "&precneqq;"], [0, "&scnE;"], [0, "&prap;"], [0, "&scap;"], [0, "&precnapprox;"], [0, "&scnap;"], [0, "&Pr;"], [0, "&Sc;"], [0, "&subdot;"], [0, "&supdot;"], [0, "&subplus;"], [0, "&supplus;"], [0, "&submult;"], [0, "&supmult;"], [0, "&subedot;"], [0, "&supedot;"], [0, { v: "&subE;", n: 824, o: "&nsubE;" }], [0, { v: "&supE;", n: 824, o: "&nsupE;" }], [0, "&subsim;"], [0, "&supsim;"], [2, { v: "&subnE;", n: 65024, o: "&varsubsetneqq;" }], [0, { v: "&supnE;", n: 65024, o: "&varsupsetneqq;" }], [2, "&csub;"], [0, "&csup;"], [0, "&csube;"], [0, "&csupe;"], [0, "&subsup;"], [0, "&supsub;"], [0, "&subsub;"], [0, "&supsup;"], [0, "&suphsub;"], [0, "&supdsub;"], [0, "&forkv;"], [0, "&topfork;"], [0, "&mlcp;"], [8, "&Dashv;"], [1, "&Vdashl;"], [0, "&Barv;"], [0, "&vBar;"], [0, "&vBarv;"], [1, "&Vbar;"], [0, "&Not;"], [0, "&bNot;"], [0, "&rnmid;"], [0, "&cirmid;"], [0, "&midcir;"], [0, "&topcir;"], [0, "&nhpar;"], [0, "&parsim;"], [9, { v: "&parsl;", n: 8421, o: "&nparsl;" }], [44343, { n: new Map(/* @__PURE__ */ restoreDiff([[56476, "&Ascr;"], [1, "&Cscr;"], [0, "&Dscr;"], [2, "&Gscr;"], [2, "&Jscr;"], [0, "&Kscr;"], [2, "&Nscr;"], [0, "&Oscr;"], [0, "&Pscr;"], [0, "&Qscr;"], [1, "&Sscr;"], [0, "&Tscr;"], [0, "&Uscr;"], [0, "&Vscr;"], [0, "&Wscr;"], [0, "&Xscr;"], [0, "&Yscr;"], [0, "&Zscr;"], [0, "&ascr;"], [0, "&bscr;"], [0, "&cscr;"], [0, "&dscr;"], [1, "&fscr;"], [1, "&hscr;"], [0, "&iscr;"], [0, "&jscr;"], [0, "&kscr;"], [0, "&lscr;"], [0, "&mscr;"], [0, "&nscr;"], [1, "&pscr;"], [0, "&qscr;"], [0, "&rscr;"], [0, "&sscr;"], [0, "&tscr;"], [0, "&uscr;"], [0, "&vscr;"], [0, "&wscr;"], [0, "&xscr;"], [0, "&yscr;"], [0, "&zscr;"], [52, "&Afr;"], [0, "&Bfr;"], [1, "&Dfr;"], [0, "&Efr;"], [0, "&Ffr;"], [0, "&Gfr;"], [2, "&Jfr;"], [0, "&Kfr;"], [0, "&Lfr;"], [0, "&Mfr;"], [0, "&Nfr;"], [0, "&Ofr;"], [0, "&Pfr;"], [0, "&Qfr;"], [1, "&Sfr;"], [0, "&Tfr;"], [0, "&Ufr;"], [0, "&Vfr;"], [0, "&Wfr;"], [0, "&Xfr;"], [0, "&Yfr;"], [1, "&afr;"], [0, "&bfr;"], [0, "&cfr;"], [0, "&dfr;"], [0, "&efr;"], [0, "&ffr;"], [0, "&gfr;"], [0, "&hfr;"], [0, "&ifr;"], [0, "&jfr;"], [0, "&kfr;"], [0, "&lfr;"], [0, "&mfr;"], [0, "&nfr;"], [0, "&ofr;"], [0, "&pfr;"], [0, "&qfr;"], [0, "&rfr;"], [0, "&sfr;"], [0, "&tfr;"], [0, "&ufr;"], [0, "&vfr;"], [0, "&wfr;"], [0, "&xfr;"], [0, "&yfr;"], [0, "&zfr;"], [0, "&Aopf;"], [0, "&Bopf;"], [1, "&Dopf;"], [0, "&Eopf;"], [0, "&Fopf;"], [0, "&Gopf;"], [1, "&Iopf;"], [0, "&Jopf;"], [0, "&Kopf;"], [0, "&Lopf;"], [0, "&Mopf;"], [1, "&Oopf;"], [3, "&Sopf;"], [0, "&Topf;"], [0, "&Uopf;"], [0, "&Vopf;"], [0, "&Wopf;"], [0, "&Xopf;"], [0, "&Yopf;"], [1, "&aopf;"], [0, "&bopf;"], [0, "&copf;"], [0, "&dopf;"], [0, "&eopf;"], [0, "&fopf;"], [0, "&gopf;"], [0, "&hopf;"], [0, "&iopf;"], [0, "&jopf;"], [0, "&kopf;"], [0, "&lopf;"], [0, "&mopf;"], [0, "&nopf;"], [0, "&oopf;"], [0, "&popf;"], [0, "&qopf;"], [0, "&ropf;"], [0, "&sopf;"], [0, "&topf;"], [0, "&uopf;"], [0, "&vopf;"], [0, "&wopf;"], [0, "&xopf;"], [0, "&yopf;"], [0, "&zopf;"]])) }], [8906, "&fflig;"], [0, "&filig;"], [0, "&fllig;"], [0, "&ffilig;"], [0, "&ffllig;"]]));
-
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/escape.js
-var xmlReplacer = /["&'<>$\x80-\uFFFF]/g;
-var xmlCodeMap = /* @__PURE__ */ new Map([
-  [34, "&quot;"],
-  [38, "&amp;"],
-  [39, "&apos;"],
-  [60, "&lt;"],
-  [62, "&gt;"]
-]);
-var getCodePoint = (
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  String.prototype.codePointAt != null ? (str, index2) => str.codePointAt(index2) : (
-    // http://mathiasbynens.be/notes/javascript-encoding#surrogate-formulae
-    (c, index2) => (c.charCodeAt(index2) & 64512) === 55296 ? (c.charCodeAt(index2) - 55296) * 1024 + c.charCodeAt(index2 + 1) - 56320 + 65536 : c.charCodeAt(index2)
-  )
-);
-function encodeXML(str) {
-  let ret = "";
-  let lastIdx = 0;
-  let match;
-  while ((match = xmlReplacer.exec(str)) !== null) {
-    const i2 = match.index;
-    const char = str.charCodeAt(i2);
-    const next = xmlCodeMap.get(char);
-    if (next !== void 0) {
-      ret += str.substring(lastIdx, i2) + next;
-      lastIdx = i2 + 1;
-    } else {
-      ret += `${str.substring(lastIdx, i2)}&#x${getCodePoint(str, i2).toString(16)};`;
-      lastIdx = xmlReplacer.lastIndex += Number((char & 64512) === 55296);
-    }
-  }
-  return ret + str.substr(lastIdx);
-}
-function getEscaper(regex, map3) {
-  return function escape4(data2) {
-    let match;
-    let lastIdx = 0;
-    let result = "";
-    while (match = regex.exec(data2)) {
-      if (lastIdx !== match.index) {
-        result += data2.substring(lastIdx, match.index);
-      }
-      result += map3.get(match[0].charCodeAt(0));
-      lastIdx = match.index + 1;
-    }
-    return result + data2.substring(lastIdx);
-  };
-}
-var escapeUTF8 = getEscaper(/[&<>'"]/g, xmlCodeMap);
-var escapeAttribute = getEscaper(/["&\u00A0]/g, /* @__PURE__ */ new Map([
-  [34, "&quot;"],
-  [38, "&amp;"],
-  [160, "&nbsp;"]
-]));
-var escapeText = getEscaper(/[&<>\u00A0]/g, /* @__PURE__ */ new Map([
-  [38, "&amp;"],
-  [60, "&lt;"],
-  [62, "&gt;"],
-  [160, "&nbsp;"]
-]));
-
-// ../../node_modules/.pnpm/entities@4.5.0/node_modules/entities/lib/esm/index.js
-var EntityLevel;
-(function(EntityLevel3) {
-  EntityLevel3[EntityLevel3["XML"] = 0] = "XML";
-  EntityLevel3[EntityLevel3["HTML"] = 1] = "HTML";
-})(EntityLevel || (EntityLevel = {}));
-var EncodingMode;
-(function(EncodingMode3) {
-  EncodingMode3[EncodingMode3["UTF8"] = 0] = "UTF8";
-  EncodingMode3[EncodingMode3["ASCII"] = 1] = "ASCII";
-  EncodingMode3[EncodingMode3["Extensive"] = 2] = "Extensive";
-  EncodingMode3[EncodingMode3["Attribute"] = 3] = "Attribute";
-  EncodingMode3[EncodingMode3["Text"] = 4] = "Text";
-})(EncodingMode || (EncodingMode = {}));
-
-// ../../node_modules/.pnpm/dom-serializer@2.0.0/node_modules/dom-serializer/lib/esm/foreignNames.js
-var elementNames = new Map([
-  "altGlyph",
-  "altGlyphDef",
-  "altGlyphItem",
-  "animateColor",
-  "animateMotion",
-  "animateTransform",
-  "clipPath",
-  "feBlend",
-  "feColorMatrix",
-  "feComponentTransfer",
-  "feComposite",
-  "feConvolveMatrix",
-  "feDiffuseLighting",
-  "feDisplacementMap",
-  "feDistantLight",
-  "feDropShadow",
-  "feFlood",
-  "feFuncA",
-  "feFuncB",
-  "feFuncG",
-  "feFuncR",
-  "feGaussianBlur",
-  "feImage",
-  "feMerge",
-  "feMergeNode",
-  "feMorphology",
-  "feOffset",
-  "fePointLight",
-  "feSpecularLighting",
-  "feSpotLight",
-  "feTile",
-  "feTurbulence",
-  "foreignObject",
-  "glyphRef",
-  "linearGradient",
-  "radialGradient",
-  "textPath"
-].map((val) => [val.toLowerCase(), val]));
-var attributeNames = new Map([
-  "definitionURL",
-  "attributeName",
-  "attributeType",
-  "baseFrequency",
-  "baseProfile",
-  "calcMode",
-  "clipPathUnits",
-  "diffuseConstant",
-  "edgeMode",
-  "filterUnits",
-  "glyphRef",
-  "gradientTransform",
-  "gradientUnits",
-  "kernelMatrix",
-  "kernelUnitLength",
-  "keyPoints",
-  "keySplines",
-  "keyTimes",
-  "lengthAdjust",
-  "limitingConeAngle",
-  "markerHeight",
-  "markerUnits",
-  "markerWidth",
-  "maskContentUnits",
-  "maskUnits",
-  "numOctaves",
-  "pathLength",
-  "patternContentUnits",
-  "patternTransform",
-  "patternUnits",
-  "pointsAtX",
-  "pointsAtY",
-  "pointsAtZ",
-  "preserveAlpha",
-  "preserveAspectRatio",
-  "primitiveUnits",
-  "refX",
-  "refY",
-  "repeatCount",
-  "repeatDur",
-  "requiredExtensions",
-  "requiredFeatures",
-  "specularConstant",
-  "specularExponent",
-  "spreadMethod",
-  "startOffset",
-  "stdDeviation",
-  "stitchTiles",
-  "surfaceScale",
-  "systemLanguage",
-  "tableValues",
-  "targetX",
-  "targetY",
-  "textLength",
-  "viewBox",
-  "viewTarget",
-  "xChannelSelector",
-  "yChannelSelector",
-  "zoomAndPan"
-].map((val) => [val.toLowerCase(), val]));
-
-// ../../node_modules/.pnpm/dom-serializer@2.0.0/node_modules/dom-serializer/lib/esm/index.js
-var unencodedElements = /* @__PURE__ */ new Set([
-  "style",
-  "script",
-  "xmp",
-  "iframe",
-  "noembed",
-  "noframes",
-  "plaintext",
-  "noscript"
-]);
-function replaceQuotes(value) {
-  return value.replace(/"/g, "&quot;");
-}
-function formatAttributes(attributes, opts) {
-  var _a3;
-  if (!attributes)
-    return;
-  const encode2 = ((_a3 = opts.encodeEntities) !== null && _a3 !== void 0 ? _a3 : opts.decodeEntities) === false ? replaceQuotes : opts.xmlMode || opts.encodeEntities !== "utf8" ? encodeXML : escapeAttribute;
-  return Object.keys(attributes).map((key2) => {
-    var _a4, _b;
-    const value = (_a4 = attributes[key2]) !== null && _a4 !== void 0 ? _a4 : "";
-    if (opts.xmlMode === "foreign") {
-      key2 = (_b = attributeNames.get(key2)) !== null && _b !== void 0 ? _b : key2;
-    }
-    if (!opts.emptyAttrs && !opts.xmlMode && value === "") {
-      return key2;
-    }
-    return `${key2}="${encode2(value)}"`;
-  }).join(" ");
-}
-var singleTag = /* @__PURE__ */ new Set([
-  "area",
-  "base",
-  "basefont",
-  "br",
-  "col",
-  "command",
-  "embed",
-  "frame",
-  "hr",
-  "img",
-  "input",
-  "isindex",
-  "keygen",
-  "link",
-  "meta",
-  "param",
-  "source",
-  "track",
-  "wbr"
-]);
-function render2(node2, options = {}) {
-  const nodes = "length" in node2 ? node2 : [node2];
-  let output = "";
-  for (let i2 = 0; i2 < nodes.length; i2++) {
-    output += renderNode(nodes[i2], options);
-  }
-  return output;
-}
-var esm_default = render2;
-function renderNode(node2, options) {
-  switch (node2.type) {
-    case Root:
-      return render2(node2.children, options);
-    // @ts-expect-error We don't use `Doctype` yet
-    case Doctype:
-    case Directive:
-      return renderDirective(node2);
-    case Comment:
-      return renderComment(node2);
-    case CDATA:
-      return renderCdata(node2);
-    case Script:
-    case Style:
-    case Tag:
-      return renderTag(node2, options);
-    case Text:
-      return renderText(node2, options);
-  }
-}
-var foreignModeIntegrationPoints = /* @__PURE__ */ new Set([
-  "mi",
-  "mo",
-  "mn",
-  "ms",
-  "mtext",
-  "annotation-xml",
-  "foreignObject",
-  "desc",
-  "title"
-]);
-var foreignElements = /* @__PURE__ */ new Set(["svg", "math"]);
-function renderTag(elem, opts) {
-  var _a3;
-  if (opts.xmlMode === "foreign") {
-    elem.name = (_a3 = elementNames.get(elem.name)) !== null && _a3 !== void 0 ? _a3 : elem.name;
-    if (elem.parent && foreignModeIntegrationPoints.has(elem.parent.name)) {
-      opts = { ...opts, xmlMode: false };
-    }
-  }
-  if (!opts.xmlMode && foreignElements.has(elem.name)) {
-    opts = { ...opts, xmlMode: "foreign" };
-  }
-  let tag = `<${elem.name}`;
-  const attribs = formatAttributes(elem.attribs, opts);
-  if (attribs) {
-    tag += ` ${attribs}`;
-  }
-  if (elem.children.length === 0 && (opts.xmlMode ? (
-    // In XML mode or foreign mode, and user hasn't explicitly turned off self-closing tags
-    opts.selfClosingTags !== false
-  ) : (
-    // User explicitly asked for self-closing tags, even in HTML mode
-    opts.selfClosingTags && singleTag.has(elem.name)
-  ))) {
-    if (!opts.xmlMode)
-      tag += " ";
-    tag += "/>";
-  } else {
-    tag += ">";
-    if (elem.children.length > 0) {
-      tag += render2(elem.children, opts);
-    }
-    if (opts.xmlMode || !singleTag.has(elem.name)) {
-      tag += `</${elem.name}>`;
-    }
-  }
-  return tag;
-}
-function renderDirective(elem) {
-  return `<${elem.data}>`;
-}
-function renderText(elem, opts) {
-  var _a3;
-  let data2 = elem.data || "";
-  if (((_a3 = opts.encodeEntities) !== null && _a3 !== void 0 ? _a3 : opts.decodeEntities) !== false && !(!opts.xmlMode && elem.parent && unencodedElements.has(elem.parent.name))) {
-    data2 = opts.xmlMode || opts.encodeEntities !== "utf8" ? encodeXML(data2) : escapeText(data2);
-  }
-  return data2;
-}
-function renderCdata(elem) {
-  return `<![CDATA[${elem.children[0].data}]]>`;
-}
-function renderComment(elem) {
-  return `<!--${elem.data}-->`;
-}
-
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/stringify.js
-function getOuterHTML(node2, options) {
-  return esm_default(node2, options);
-}
-function getInnerHTML(node2, options) {
-  return hasChildren(node2) ? node2.children.map((node3) => getOuterHTML(node3, options)).join("") : "";
-}
-function getText(node2) {
-  if (Array.isArray(node2))
-    return node2.map(getText).join("");
-  if (isTag2(node2))
-    return node2.name === "br" ? "\n" : getText(node2.children);
-  if (isCDATA(node2))
-    return getText(node2.children);
-  if (isText(node2))
-    return node2.data;
-  return "";
-}
-function textContent2(node2) {
-  if (Array.isArray(node2))
-    return node2.map(textContent2).join("");
-  if (hasChildren(node2) && !isComment(node2)) {
-    return textContent2(node2.children);
-  }
-  if (isText(node2))
-    return node2.data;
-  return "";
-}
-function innerText(node2) {
-  if (Array.isArray(node2))
-    return node2.map(innerText).join("");
-  if (hasChildren(node2) && (node2.type === ElementType.Tag || isCDATA(node2))) {
-    return innerText(node2.children);
-  }
-  if (isText(node2))
-    return node2.data;
-  return "";
-}
-
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/traversal.js
-function getChildren(elem) {
-  return hasChildren(elem) ? elem.children : [];
-}
-function getParent(elem) {
-  return elem.parent || null;
-}
-function getSiblings(elem) {
-  const parent = getParent(elem);
-  if (parent != null)
-    return getChildren(parent);
-  const siblings = [elem];
-  let { prev, next } = elem;
-  while (prev != null) {
-    siblings.unshift(prev);
-    ({ prev } = prev);
-  }
-  while (next != null) {
-    siblings.push(next);
-    ({ next } = next);
-  }
-  return siblings;
-}
-function getAttributeValue(elem, name2) {
-  var _a3;
-  return (_a3 = elem.attribs) === null || _a3 === void 0 ? void 0 : _a3[name2];
-}
-function hasAttrib(elem, name2) {
-  return elem.attribs != null && Object.prototype.hasOwnProperty.call(elem.attribs, name2) && elem.attribs[name2] != null;
-}
-function getName(elem) {
-  return elem.name;
-}
-function nextElementSibling(elem) {
-  let { next } = elem;
-  while (next !== null && !isTag2(next))
-    ({ next } = next);
-  return next;
-}
-function prevElementSibling(elem) {
-  let { prev } = elem;
-  while (prev !== null && !isTag2(prev))
-    ({ prev } = prev);
-  return prev;
-}
-
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/manipulation.js
-function removeElement(elem) {
-  if (elem.prev)
-    elem.prev.next = elem.next;
-  if (elem.next)
-    elem.next.prev = elem.prev;
-  if (elem.parent) {
-    const childs = elem.parent.children;
-    const childsIndex = childs.lastIndexOf(elem);
-    if (childsIndex >= 0) {
-      childs.splice(childsIndex, 1);
-    }
-  }
-  elem.next = null;
-  elem.prev = null;
-  elem.parent = null;
-}
-function replaceElement(elem, replacement) {
-  const prev = replacement.prev = elem.prev;
-  if (prev) {
-    prev.next = replacement;
-  }
-  const next = replacement.next = elem.next;
-  if (next) {
-    next.prev = replacement;
-  }
-  const parent = replacement.parent = elem.parent;
-  if (parent) {
-    const childs = parent.children;
-    childs[childs.lastIndexOf(elem)] = replacement;
-    elem.parent = null;
-  }
-}
-function appendChild(parent, child) {
-  removeElement(child);
-  child.next = null;
-  child.parent = parent;
-  if (parent.children.push(child) > 1) {
-    const sibling2 = parent.children[parent.children.length - 2];
-    sibling2.next = child;
-    child.prev = sibling2;
-  } else {
-    child.prev = null;
-  }
-}
-function append(elem, next) {
-  removeElement(next);
-  const { parent } = elem;
-  const currNext = elem.next;
-  next.next = currNext;
-  next.prev = elem;
-  elem.next = next;
-  next.parent = parent;
-  if (currNext) {
-    currNext.prev = next;
-    if (parent) {
-      const childs = parent.children;
-      childs.splice(childs.lastIndexOf(currNext), 0, next);
-    }
-  } else if (parent) {
-    parent.children.push(next);
-  }
-}
-function prependChild(parent, child) {
-  removeElement(child);
-  child.parent = parent;
-  child.prev = null;
-  if (parent.children.unshift(child) !== 1) {
-    const sibling2 = parent.children[1];
-    sibling2.prev = child;
-    child.next = sibling2;
-  } else {
-    child.next = null;
-  }
-}
-function prepend(elem, prev) {
-  removeElement(prev);
-  const { parent } = elem;
-  if (parent) {
-    const childs = parent.children;
-    childs.splice(childs.indexOf(elem), 0, prev);
-  }
-  if (elem.prev) {
-    elem.prev.next = prev;
-  }
-  prev.parent = parent;
-  prev.prev = elem.prev;
-  prev.next = elem;
-  elem.prev = prev;
-}
-
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/querying.js
-function filter(test, node2, recurse = true, limit = Infinity) {
-  return find(test, Array.isArray(node2) ? node2 : [node2], recurse, limit);
-}
-function find(test, nodes, recurse, limit) {
+function find(isMatch, nodes, shouldRecurse, limit) {
   const result = [];
+  if (limit <= 0)
+    return result;
+  if (!shouldRecurse) {
+    const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
+    for (let index2 = 0; index2 < searchedNodes.length; index2++) {
+      const node2 = searchedNodes[index2];
+      if (!isMatch(node2))
+        continue;
+      result.push(node2);
+      if (--limit <= 0)
+        break;
+    }
+    return result;
+  }
   const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
   const indexStack = [0];
-  for (; ; ) {
-    if (indexStack[0] >= nodeStack[0].length) {
+  while (true) {
+    const top = nodeStack.length - 1;
+    if (indexStack[top] >= nodeStack[top].length) {
       if (indexStack.length === 1) {
         return result;
       }
-      nodeStack.shift();
-      indexStack.shift();
+      nodeStack.pop();
+      indexStack.pop();
       continue;
     }
-    const elem = nodeStack[0][indexStack[0]++];
-    if (test(elem)) {
-      result.push(elem);
+    const element = nodeStack[top][indexStack[top]++];
+    if (isMatch(element)) {
+      result.push(element);
       if (--limit <= 0)
         return result;
     }
-    if (recurse && hasChildren(elem) && elem.children.length > 0) {
-      indexStack.unshift(0);
-      nodeStack.unshift(elem.children);
+    if (hasChildren(element) && element.children.length > 0) {
+      indexStack.push(0);
+      nodeStack.push(element.children);
     }
   }
 }
-function findOneChild(test, nodes) {
-  return nodes.find(test);
-}
-function findOne(test, nodes, recurse = true) {
+function findOne(isMatch, nodes, shouldRecurse = true) {
   const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
-  for (let i2 = 0; i2 < searchedNodes.length; i2++) {
-    const node2 = searchedNodes[i2];
-    if (isTag2(node2) && test(node2)) {
+  for (const node2 of searchedNodes) {
+    if (isTag4(node2) && isMatch(node2))
       return node2;
-    }
-    if (recurse && hasChildren(node2) && node2.children.length > 0) {
-      const found = findOne(test, node2.children, true);
+    if (!(shouldRecurse && hasChildren(node2)))
+      continue;
+    const { children } = node2;
+    if (children.length > 0) {
+      const found = findOneNested(isMatch, children, 1);
       if (found)
         return found;
     }
   }
   return null;
 }
-function existsOne(test, nodes) {
-  return (Array.isArray(nodes) ? nodes : [nodes]).some((node2) => isTag2(node2) && test(node2) || hasChildren(node2) && existsOne(test, node2.children));
+function findOneNested(isMatch, nodes, depth) {
+  if (depth > 256) {
+    const root2 = nodes[Symbol.iterator]();
+    const stack = [{ iterator: root2, next: root2.next }];
+    let found = null;
+    let failure;
+    try {
+      while (stack.length > 0) {
+        const list4 = stack.pop();
+        const next = Reflect.apply(list4.next, list4.iterator, []);
+        if (next.done)
+          continue;
+        const node2 = next.value;
+        stack.push(list4);
+        if (isTag4(node2) && isMatch(node2)) {
+          found = node2;
+          break;
+        }
+        if (!hasChildren(node2))
+          continue;
+        const { children } = node2;
+        if (children.length > 0) {
+          const iterator2 = children[Symbol.iterator]();
+          stack.push({ iterator: iterator2, next: iterator2.next });
+        }
+      }
+    } catch (error) {
+      failure = { error };
+    }
+    while (stack.length > 0) {
+      try {
+        stack.pop()?.iterator.return?.();
+      } catch (error) {
+        failure ??= { error };
+      }
+    }
+    if (failure)
+      throw failure.error;
+    return found;
+  }
+  for (const node2 of nodes) {
+    if (isTag4(node2) && isMatch(node2)) {
+      return node2;
+    }
+    if (!hasChildren(node2))
+      continue;
+    const { children } = node2;
+    if (children.length > 0) {
+      const found = findOneNested(isMatch, children, depth + 1);
+      if (found)
+        return found;
+    }
+  }
+  return null;
 }
-function findAll(test, nodes) {
+function existsOne(isMatch, nodes) {
+  return findOne(isMatch, nodes) !== null;
+}
+function findAll(isMatch, nodes) {
   const result = [];
   const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
   const indexStack = [0];
-  for (; ; ) {
-    if (indexStack[0] >= nodeStack[0].length) {
+  while (true) {
+    const top = nodeStack.length - 1;
+    if (indexStack[top] >= nodeStack[top].length) {
       if (nodeStack.length === 1) {
         return result;
       }
-      nodeStack.shift();
-      indexStack.shift();
+      nodeStack.pop();
+      indexStack.pop();
       continue;
     }
-    const elem = nodeStack[0][indexStack[0]++];
-    if (isTag2(elem) && test(elem))
-      result.push(elem);
-    if (hasChildren(elem) && elem.children.length > 0) {
-      indexStack.unshift(0);
-      nodeStack.unshift(elem.children);
+    const element = nodeStack[top][indexStack[top]++];
+    if (isTag4(element) && isMatch(element))
+      result.push(element);
+    if (hasChildren(element) && element.children.length > 0) {
+      indexStack.push(0);
+      nodeStack.push(element.children);
     }
   }
 }
 
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/legacy.js
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/traversal.js
+function getChildren(element) {
+  return hasChildren(element) ? element.children : [];
+}
+function getParent(element) {
+  return element.parent || null;
+}
+function getSiblings(element) {
+  const parent = getParent(element);
+  if (parent != null)
+    return getChildren(parent);
+  const siblings = [element];
+  let { prev, next } = element;
+  while (prev != null) {
+    siblings.push(prev);
+    ({ prev } = prev);
+  }
+  if (siblings.length > 1)
+    siblings.reverse();
+  while (next != null) {
+    siblings.push(next);
+    ({ next } = next);
+  }
+  return siblings;
+}
+function getAttributeValue(element, name2) {
+  const { attribs } = element;
+  return attribs != null && Object.hasOwn(attribs, name2) ? attribs[name2] : void 0;
+}
+function hasAttrib(element, name2) {
+  const { attribs } = element;
+  return attribs != null && Object.hasOwn(attribs, name2) && attribs[name2] != null;
+}
+function getName(element) {
+  return element.name;
+}
+function nextElementSibling(element) {
+  let { next } = element;
+  while (next !== null && !isTag4(next))
+    ({ next } = next);
+  return next;
+}
+function prevElementSibling(element) {
+  let { prev } = element;
+  while (prev !== null && !isTag4(prev))
+    ({ prev } = prev);
+  return prev;
+}
+
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/legacy.js
 var Checks = {
   tag_name(name2) {
     if (typeof name2 === "function") {
-      return (elem) => isTag2(elem) && name2(elem.name);
-    } else if (name2 === "*") {
-      return isTag2;
+      return (element) => isTag4(element) && name2(element.name);
     }
-    return (elem) => isTag2(elem) && elem.name === name2;
+    if (name2 === "*") {
+      return isTag4;
+    }
+    return (element) => isTag4(element) && element.name === name2;
   },
   tag_type(type) {
     if (typeof type === "function") {
-      return (elem) => type(elem.type);
+      return (element) => type(element.type);
     }
-    return (elem) => elem.type === type;
+    return (element) => element.type === type;
   },
   tag_contains(data2) {
     if (typeof data2 === "function") {
-      return (elem) => isText(elem) && data2(elem.data);
+      return (element) => isText2(element) && data2(element.data);
     }
-    return (elem) => isText(elem) && elem.data === data2;
+    return (element) => isText2(element) && element.data === data2;
   }
 };
 function getAttribCheck(attrib, value) {
   if (typeof value === "function") {
-    return (elem) => isTag2(elem) && value(elem.attribs[attrib]);
+    return (element) => isTag4(element) && /*
+     * Absent attributes are passed as `undefined`, although the declared parameter type is `string`.
+     * TODO(next major): Type the parameter of attribute predicates in `TestElementOpts` as `string | undefined`.
+     */
+    value(getAttributeValue(element, attrib));
   }
-  return (elem) => isTag2(elem) && elem.attribs[attrib] === value;
+  return (element) => isTag4(element) && getAttributeValue(element, attrib) === value;
 }
-function combineFuncs(a, b) {
-  return (elem) => a(elem) || b(elem);
+function combineFuncs(isFirstMatch, isSecondMatch) {
+  return (element) => isFirstMatch(element) || isSecondMatch(element);
 }
 function compileTest(options) {
-  const funcs = Object.keys(options).map((key2) => {
-    const value = options[key2];
-    return Object.prototype.hasOwnProperty.call(Checks, key2) ? Checks[key2](value) : getAttribCheck(key2, value);
-  });
+  const funcs = Object.entries(options).map(([key2, value]) => Object.hasOwn(Checks, key2) ? Checks[key2](value) : getAttribCheck(key2, value));
   return funcs.length === 0 ? null : funcs.reduce(combineFuncs);
 }
 function testElement(options, node2) {
   const test = compileTest(options);
   return test ? test(node2) : true;
 }
-function getElements(options, nodes, recurse, limit = Infinity) {
+function getElements(options, nodes, shouldRecurse, limit = Number.POSITIVE_INFINITY) {
   const test = compileTest(options);
-  return test ? filter(test, nodes, recurse, limit) : [];
+  return test ? filter(test, nodes, shouldRecurse, limit) : [];
 }
-function getElementById(id, nodes, recurse = true) {
+function getElementById(id, nodes, shouldRecurse = true) {
   if (!Array.isArray(nodes))
     nodes = [nodes];
-  return findOne(getAttribCheck("id", id), nodes, recurse);
+  return findOne(getAttribCheck("id", id), nodes, shouldRecurse);
 }
-function getElementsByTagName(tagName19, nodes, recurse = true, limit = Infinity) {
-  return filter(Checks["tag_name"](tagName19), nodes, recurse, limit);
+function getElementsByTagName(tagName19, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+  return filter(Checks["tag_name"](tagName19), nodes, shouldRecurse, limit);
 }
-function getElementsByClassName(className, nodes, recurse = true, limit = Infinity) {
-  return filter(getAttribCheck("class", className), nodes, recurse, limit);
+function getElementsByClassName(className, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+  return filter(getAttribCheck("class", className), nodes, shouldRecurse, limit);
 }
-function getElementsByTagType(type, nodes, recurse = true, limit = Infinity) {
-  return filter(Checks["tag_type"](type), nodes, recurse, limit);
+function getElementsByTagType(type, nodes, shouldRecurse = true, limit = Number.POSITIVE_INFINITY) {
+  return filter(Checks["tag_type"](type), nodes, shouldRecurse, limit);
 }
 
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/helpers.js
-function removeSubsets(nodes) {
-  let idx = nodes.length;
-  while (--idx >= 0) {
-    const node2 = nodes[idx];
-    if (idx > 0 && nodes.lastIndexOf(node2, idx - 1) >= 0) {
-      nodes.splice(idx, 1);
-      continue;
-    }
-    for (let ancestor = node2.parent; ancestor; ancestor = ancestor.parent) {
-      if (nodes.includes(ancestor)) {
-        nodes.splice(idx, 1);
-        break;
+// ../../node_modules/.pnpm/entities@9.0.0/node_modules/entities/dist/index.js
+var EntityLevel;
+(function(EntityLevel2) {
+  EntityLevel2[EntityLevel2["XML"] = 0] = "XML";
+  EntityLevel2[EntityLevel2["HTML"] = 1] = "HTML";
+})(EntityLevel || (EntityLevel = {}));
+var EncodingMode;
+(function(EncodingMode2) {
+  EncodingMode2[EncodingMode2["UTF8"] = 0] = "UTF8";
+  EncodingMode2[EncodingMode2["ASCII"] = 1] = "ASCII";
+  EncodingMode2[EncodingMode2["Extensive"] = 2] = "Extensive";
+  EncodingMode2[EncodingMode2["Attribute"] = 3] = "Attribute";
+  EncodingMode2[EncodingMode2["Text"] = 4] = "Text";
+})(EncodingMode || (EncodingMode = {}));
+
+// ../../node_modules/.pnpm/dom-serializer@3.2.0/node_modules/dom-serializer/dist/foreign-names.js
+var elementNames = new Map("altGlyph altGlyphDef altGlyphItem animateColor animateMotion animateTransform clipPath feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence foreignObject glyphRef linearGradient radialGradient textPath".split(" ").map((name2) => [name2.toLowerCase(), name2]));
+var attributeNames = new Map("definitionURL attributeName attributeType baseFrequency baseProfile calcMode clipPathUnits diffuseConstant edgeMode filterUnits glyphRef gradientTransform gradientUnits kernelMatrix kernelUnitLength keyPoints keySplines keyTimes lengthAdjust limitingConeAngle markerHeight markerUnits markerWidth maskContentUnits maskUnits numOctaves pathLength patternContentUnits patternTransform patternUnits pointsAtX pointsAtY pointsAtZ preserveAlpha preserveAspectRatio primitiveUnits refX refY repeatCount repeatDur requiredExtensions requiredFeatures specularConstant specularExponent spreadMethod startOffset stdDeviation stitchTiles surfaceScale systemLanguage tableValues targetX targetY textLength viewBox viewTarget xChannelSelector yChannelSelector zoomAndPan".split(" ").map((name2) => [name2.toLowerCase(), name2]));
+
+// ../../node_modules/.pnpm/dom-serializer@3.2.0/node_modules/dom-serializer/dist/index.js
+var unencodedElements = new Set("style script xmp iframe noembed noframes plaintext".split(" "));
+var voidElements2 = new Set("area base basefont br col command embed frame hr img input isindex keygen link meta param source track wbr".split(" "));
+var foreignElements = /* @__PURE__ */ new Set(["svg", "math"]);
+var foreignModeIntegrationPoints = new Set("mi mo mn ms mtext annotation-xml foreignObject desc title".split(" "));
+var mathIntegrationPoints = /* @__PURE__ */ new Set(["mi", "mo", "mn", "ms", "mtext"]);
+var reHtmlEncoding = /^(?:text\/html|application\/xhtml\+xml)$/i;
+function render2(node2, options = {}) {
+  let nodes = "length" in node2 ? node2 : [node2];
+  const first = nodes.length === 1 ? nodes[0] : void 0;
+  if (first?.type === Root2) {
+    nodes = first.children;
+  }
+  if (nodes.length === 0)
+    return "";
+  const xmlMode = options.xmlMode ?? false;
+  return renderChildren(nodes, options, xmlMode);
+}
+var dist_default = render2;
+function renderChildren(nodes, options, mode) {
+  let output = "";
+  let index2 = 0;
+  let close = "";
+  let stack;
+  let htmlAnnotations;
+  while (true) {
+    siblings: while (index2 < nodes.length) {
+      const node2 = nodes[index2++];
+      switch (node2.type) {
+        case Tag2:
+        case Script2:
+        case Style2: {
+          const element = node2;
+          let xmlMode = mode;
+          if (typeof xmlMode === "string") {
+            if (xmlMode === "foreign") {
+              element.name = elementNames.get(element.name) ?? element.name;
+            }
+            const parent = element.parent;
+            if (parent) {
+              if (options.xmlMode === "foreign") {
+                if (foreignModeIntegrationPoints.has(parent.name)) {
+                  xmlMode = false;
+                }
+              } else if (xmlMode === "foreign") {
+                switch (parent.name) {
+                  case "foreignObject":
+                  case "desc":
+                  case "title": {
+                    xmlMode = false;
+                  }
+                }
+              } else if (mathIntegrationPoints.has(parent.name) && // `mglyph` and `malignmark` stay MathML there
+              element.name !== "mglyph" && element.name !== "malignmark") {
+                xmlMode = false;
+              } else if (parent.name === "annotation-xml") {
+                if (element.name === "svg") {
+                  xmlMode = "foreign";
+                } else {
+                  let isHtml3 = htmlAnnotations?.get(parent);
+                  if (isHtml3 === void 0) {
+                    isHtml3 = hasHtmlEncoding(parent.attribs, options);
+                    if (parent.children.length > 1) {
+                      htmlAnnotations ??= /* @__PURE__ */ new Map();
+                      htmlAnnotations.set(parent, isHtml3);
+                    }
+                  }
+                  if (isHtml3)
+                    xmlMode = false;
+                }
+              }
+            }
+          }
+          if (!xmlMode && foreignElements.has(element.name)) {
+            xmlMode = element.name === "math" && options.xmlMode !== "foreign" ? "math" : "foreign";
+          }
+          const { name: name2, children } = element;
+          const isVoid2 = !xmlMode && voidElements2.has(name2);
+          let tag = `<${name2}${formatAttributes(element.attribs, options, xmlMode)}`;
+          if (children.length === 0 && (xmlMode ? options.selfClosingTags !== false || // `</br>` would be parsed as another `<br>`, also in foreign content
+          xmlMode !== true && name2 === "br" : options.selfClosingTags && isVoid2)) {
+            tag += xmlMode ? "/>" : " />";
+          } else {
+            tag += ">";
+            if (children.length === 1 && children[0].type === Text3) {
+              tag += renderText(children[0], options, xmlMode);
+              if (!isVoid2)
+                tag += `</${name2}>`;
+            } else if (children.length > 0) {
+              const end = isVoid2 ? "" : `</${name2}>`;
+              if (index2 < nodes.length) {
+                stack = { nodes, index: index2, mode, close, parent: stack };
+                close = end;
+              } else {
+                close = end + close;
+              }
+              nodes = children;
+              index2 = 0;
+              mode = xmlMode;
+            } else if (!isVoid2) {
+              tag += `</${name2}>`;
+            }
+          }
+          output += tag;
+          continue siblings;
+        }
+        case Root2: {
+          if (index2 < nodes.length) {
+            stack = { nodes, index: index2, mode, close, parent: stack };
+            close = "";
+          }
+          nodes = node2.children;
+          index2 = 0;
+          continue siblings;
+        }
+        default: {
+          output += renderNode(node2, options, mode);
+        }
       }
     }
+    output += close;
+    if (!stack)
+      return output;
+    ({ nodes, index: index2, mode, close, parent: stack } = stack);
   }
-  return nodes;
 }
-var DocumentPosition;
-(function(DocumentPosition3) {
-  DocumentPosition3[DocumentPosition3["DISCONNECTED"] = 1] = "DISCONNECTED";
-  DocumentPosition3[DocumentPosition3["PRECEDING"] = 2] = "PRECEDING";
-  DocumentPosition3[DocumentPosition3["FOLLOWING"] = 4] = "FOLLOWING";
-  DocumentPosition3[DocumentPosition3["CONTAINS"] = 8] = "CONTAINS";
-  DocumentPosition3[DocumentPosition3["CONTAINED_BY"] = 16] = "CONTAINED_BY";
-})(DocumentPosition || (DocumentPosition = {}));
-function compareDocumentPosition(nodeA, nodeB) {
-  const aParents = [];
-  const bParents = [];
-  if (nodeA === nodeB) {
-    return 0;
-  }
-  let current2 = hasChildren(nodeA) ? nodeA : nodeA.parent;
-  while (current2) {
-    aParents.unshift(current2);
-    current2 = current2.parent;
-  }
-  current2 = hasChildren(nodeB) ? nodeB : nodeB.parent;
-  while (current2) {
-    bParents.unshift(current2);
-    current2 = current2.parent;
-  }
-  const maxIdx = Math.min(aParents.length, bParents.length);
-  let idx = 0;
-  while (idx < maxIdx && aParents[idx] === bParents[idx]) {
-    idx++;
-  }
-  if (idx === 0) {
-    return DocumentPosition.DISCONNECTED;
-  }
-  const sharedParent = aParents[idx - 1];
-  const siblings = sharedParent.children;
-  const aSibling = aParents[idx];
-  const bSibling = bParents[idx];
-  if (siblings.indexOf(aSibling) > siblings.indexOf(bSibling)) {
-    if (sharedParent === nodeB) {
-      return DocumentPosition.FOLLOWING | DocumentPosition.CONTAINED_BY;
+function renderNode(node2, options, xmlMode) {
+  switch (node2.type) {
+    case Directive2: {
+      return `<${node2.data}>`;
     }
-    return DocumentPosition.FOLLOWING;
+    case Comment3: {
+      return `<!--${node2.data}-->`;
+    }
+    case CDATA3: {
+      return `<![CDATA[${node2.children[0].data}]]>`;
+    }
+    case Text3: {
+      return renderText(node2, options, xmlMode);
+    }
   }
-  if (sharedParent === nodeA) {
-    return DocumentPosition.PRECEDING | DocumentPosition.CONTAINS;
-  }
-  return DocumentPosition.PRECEDING;
 }
-function uniqueSort(nodes) {
-  nodes = nodes.filter((node2, i2, arr) => !arr.includes(node2, i2 + 1));
-  nodes.sort((a, b) => {
-    const relative = compareDocumentPosition(a, b);
-    if (relative & DocumentPosition.PRECEDING) {
-      return -1;
-    } else if (relative & DocumentPosition.FOLLOWING) {
-      return 1;
+function renderText(element, options, xmlMode) {
+  const data2 = element.data || "";
+  if ((options.encodeEntities ?? options.decodeEntities) !== false && !(!xmlMode && element.parent && unencodedElements.has(element.parent.name))) {
+    return (xmlMode || options.encodeEntities !== "utf8" ? encodeXML : escapeText)(data2);
+  }
+  return data2;
+}
+function replaceQuotes(value) {
+  return value.replaceAll('"', "&quot;");
+}
+function hasHtmlEncoding(attributes, options) {
+  for (const key2 in attributes) {
+    if (!Object.hasOwn(attributes, key2) || key2.toLowerCase() !== "encoding") {
+      continue;
     }
-    return 0;
-  });
-  return nodes;
+    let value = String(attributes[key2]);
+    if ((options.encodeEntities ?? options.decodeEntities) === false) {
+      value = decodeHTMLAttribute(value);
+    }
+    return value === "text/html" || value === "application/xhtml+xml" || reHtmlEncoding.test(value);
+  }
+  return false;
+}
+function formatAttributes(attributes, options, xmlMode) {
+  if (!attributes)
+    return "";
+  const encode2 = (options.encodeEntities ?? options.decodeEntities) === false ? replaceQuotes : xmlMode || options.encodeEntities !== "utf8" ? encodeXML : escapeAttribute;
+  const isForeign = typeof xmlMode === "string";
+  const isShowEmpty = !!(options.emptyAttrs ?? xmlMode);
+  let result = "";
+  for (const key2 in attributes) {
+    if (!Object.hasOwn(attributes, key2))
+      continue;
+    const value = attributes[key2];
+    const k = isForeign ? attributeNames.get(key2) ?? key2 : key2;
+    result += !isShowEmpty && (value == null || value === "") ? ` ${k}` : ` ${k}="${encode2(value == null ? "" : String(value))}"`;
+  }
+  return result;
 }
 
-// ../../node_modules/.pnpm/domutils@3.2.2/node_modules/domutils/lib/esm/feeds.js
-function getFeed(doc) {
-  const feedRoot = getOneElement(isValidFeed, doc);
-  return !feedRoot ? null : feedRoot.name === "feed" ? getAtomFeed(feedRoot) : getRssFeed(feedRoot);
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/stringify.js
+function getOuterHTML(node2, options) {
+  return dist_default(node2, options);
 }
-function getAtomFeed(feedRoot) {
-  var _a3;
+function getInnerHTML(node2, options) {
+  return hasChildren(node2) ? node2.children.map((node3) => getOuterHTML(node3, options)).join("") : "";
+}
+function getText(node2) {
+  return collectText(node2, "getText");
+}
+function textContent2(node2) {
+  return collectText(node2, "textContent");
+}
+function innerText(node2) {
+  if (Array.isArray(node2))
+    return node2.map(innerText).join("");
+  return collectText(node2.type === ElementType2.Root ? node2.children : node2, "innerText");
+}
+function collectText(node2, rule) {
+  let nodes = Array.isArray(node2) ? node2 : readNode(node2, rule);
+  if (typeof nodes === "string")
+    return nodes;
+  let end = nodes.length;
+  if (end === 0)
+    return "";
+  let text5 = "";
+  let parts = end > 1024 ? [] : void 0;
+  const parents = [];
+  const indices = [];
+  const ends = [];
+  let depth = 0;
+  let index2 = 0;
+  while (true) {
+    if (index2 >= end) {
+      if (depth === 0)
+        return parts ? parts.join("") : text5;
+      nodes = parents[--depth];
+      index2 = indices[depth];
+      end = ends[depth];
+      continue;
+    }
+    const current2 = nodes[index2++];
+    if (current2 === void 0)
+      continue;
+    const result = readNode(current2, rule);
+    if (typeof result === "string") {
+      if (parts) {
+        if (result.length > 0)
+          parts.push(result);
+      } else
+        text5 += result;
+    } else if (result.length > 0) {
+      if (index2 < end) {
+        parents[depth] = nodes;
+        indices[depth] = index2;
+        ends[depth++] = end;
+      }
+      nodes = result;
+      end = nodes.length;
+      index2 = 0;
+      if (!parts && end > 1024)
+        parts = [text5];
+    }
+  }
+}
+function readNode(node2, rule) {
+  if (isText2(node2))
+    return node2.data;
+  if (rule === "getText") {
+    if (isTag4(node2))
+      return node2.name === "br" ? "\n" : node2.children;
+    return isCDATA2(node2) ? node2.children : "";
+  }
+  if (rule === "textContent") {
+    return !isComment2(node2) && hasChildren(node2) ? node2.children : "";
+  }
+  return (node2.type === ElementType2.Tag || isCDATA2(node2)) && hasChildren(node2) ? node2.children : "";
+}
+
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/feeds.js
+function getFeed(document3) {
+  const feedRoot = getOneElement(isValidFeed, document3);
+  if (!feedRoot)
+    return null;
+  const isAtom = feedRoot.name === "feed";
+  const itemName = isAtom ? "entry" : "item";
+  const items = [];
+  const lists = [feedRoot.children];
+  const indices = [0];
+  while (lists.length > 0) {
+    const top = lists.length - 1;
+    if (indices[top] >= lists[top].length) {
+      lists.pop();
+      indices.pop();
+      continue;
+    }
+    const node2 = lists[top][indices[top]++];
+    if (isTag4(node2) && node2.name === itemName) {
+      items.push(node2);
+    } else if (hasChildren(node2)) {
+      lists.push(node2.children);
+      indices.push(0);
+    }
+  }
+  if (isAtom)
+    return getAtomFeed(feedRoot, items);
+  return getRssFeed(feedRoot, items);
+}
+function getAtomFeed(feedRoot, items) {
   const childs = feedRoot.children;
   const feed = {
     type: "atom",
-    items: getElementsByTagName("entry", childs).map((item) => {
-      var _a4;
+    items: items.map((item) => {
       const { children } = item;
       const entry2 = { media: getMediaElements(children) };
       addConditionally(entry2, "id", "id", children);
       addConditionally(entry2, "title", "title", children);
-      const href2 = (_a4 = getOneElement("link", children)) === null || _a4 === void 0 ? void 0 : _a4.attribs["href"];
+      const href2 = getAtomLink(children);
       if (href2) {
         entry2.link = href2;
       }
@@ -78967,7 +78661,7 @@ function getAtomFeed(feedRoot) {
       if (description) {
         entry2.description = description;
       }
-      const pubDate = fetch("updated", children);
+      const pubDate = fetch("published", children) || fetch("updated", children);
       if (pubDate) {
         entry2.pubDate = new Date(pubDate);
       }
@@ -78976,7 +78670,7 @@ function getAtomFeed(feedRoot) {
   };
   addConditionally(feed, "id", "id", childs);
   addConditionally(feed, "title", "title", childs);
-  const href = (_a3 = getOneElement("link", childs)) === null || _a3 === void 0 ? void 0 : _a3.attribs["href"];
+  const href = getAtomLink(childs);
   if (href) {
     feed.link = href;
   }
@@ -78985,16 +78679,85 @@ function getAtomFeed(feedRoot) {
   if (updated) {
     feed.updated = new Date(updated);
   }
-  addConditionally(feed, "author", "email", childs, true);
+  const author = getAtomFeedAuthorEmail(childs);
+  if (author) {
+    feed.author = author;
+  }
   return feed;
 }
-function getRssFeed(feedRoot) {
-  var _a3, _b;
-  const childs = (_b = (_a3 = getOneElement("channel", feedRoot.children)) === null || _a3 === void 0 ? void 0 : _a3.children) !== null && _b !== void 0 ? _b : [];
+function getAtomFeedAuthorEmail(nodes) {
+  for (const node2 of nodes) {
+    if (!isTag4(node2) || node2.name !== "author")
+      continue;
+    const email = getAuthorEmail(node2);
+    if (email)
+      return email;
+  }
+  const stack = [];
+  let children = nodes;
+  let index2 = 0;
+  while (true) {
+    if (index2 === children.length) {
+      const frame = stack.pop();
+      if (!frame)
+        return void 0;
+      ({ children, index: index2 } = frame);
+      continue;
+    }
+    const node2 = children[index2++];
+    if (isTag4(node2)) {
+      const { name: name2 } = node2;
+      if (name2 === "entry" || name2 === "feed")
+        continue;
+      if (name2 === "author") {
+        if (children !== nodes) {
+          const email = getAuthorEmail(node2);
+          if (email)
+            return email;
+        }
+        continue;
+      }
+    } else if (!hasChildren(node2)) {
+      continue;
+    }
+    const descendants = node2.children;
+    if (descendants.length === 0)
+      continue;
+    if (index2 < children.length)
+      stack.push({ children, index: index2 });
+    children = descendants;
+    index2 = 0;
+  }
+}
+function getAuthorEmail(author) {
+  const stack = [author];
+  let isInEmail = false;
+  let text5 = "";
+  for (let node2 = stack.pop(); node2; node2 = stack.pop()) {
+    if (isInEmail) {
+      if (isText2(node2))
+        text5 += node2.data;
+    } else if (isTag4(node2) && node2.name === "email") {
+      isInEmail = true;
+      stack.length = 0;
+    }
+    if (!hasChildren(node2))
+      continue;
+    const { children } = node2;
+    for (let index2 = children.length - 1; index2 >= 0; index2--) {
+      const child = children[index2];
+      if (!isTag4(child) || child.name !== "author")
+        stack.push(child);
+    }
+  }
+  return trimCopy(text5);
+}
+function getRssFeed(feedRoot, items) {
+  const childs = getOneElement("channel", feedRoot.children)?.children ?? [];
   const feed = {
     type: feedRoot.name.substr(0, 3),
     id: "",
-    items: getElementsByTagName("item", feedRoot.children).map((item) => {
+    items: items.map((item) => {
       const { children } = item;
       const entry2 = { media: getMediaElements(children) };
       addConditionally(entry2, "id", "guid", children);
@@ -79018,32 +78781,32 @@ function getRssFeed(feedRoot) {
   return feed;
 }
 var MEDIA_KEYS_STRING = ["url", "type", "lang"];
-var MEDIA_KEYS_INT = [
-  "fileSize",
-  "bitrate",
-  "framerate",
-  "samplingrate",
-  "channels",
-  "duration",
-  "height",
-  "width"
+var MEDIA_NUMBERS = [
+  ["fileSize", Number.parseInt],
+  ["bitrate", Number.parseFloat],
+  ["framerate", Number.parseFloat],
+  ["samplingrate", Number.parseFloat],
+  ["channels", Number.parseInt],
+  ["duration", Number.parseFloat],
+  ["height", Number.parseInt],
+  ["width", Number.parseInt]
 ];
 function getMediaElements(where) {
-  return getElementsByTagName("media:content", where).map((elem) => {
-    const { attribs } = elem;
+  return getElementsByTagName("media:content", where).map((element) => {
+    const { attribs } = element;
     const media = {
       medium: attribs["medium"],
       isDefault: !!attribs["isDefault"]
     };
     for (const attrib of MEDIA_KEYS_STRING) {
-      if (attribs[attrib]) {
-        media[attrib] = attribs[attrib];
-      }
+      const value = attribs[attrib];
+      if (value)
+        media[attrib] = value;
     }
-    for (const attrib of MEDIA_KEYS_INT) {
-      if (attribs[attrib]) {
-        media[attrib] = parseInt(attribs[attrib], 10);
-      }
+    for (const [attrib, parse12] of MEDIA_NUMBERS) {
+      const value = attribs[attrib];
+      if (value)
+        media[attrib] = parse12(value, 10);
     }
     if (attribs["expression"]) {
       media.expression = attribs["expression"];
@@ -79054,16 +78817,354 @@ function getMediaElements(where) {
 function getOneElement(tagName19, node2) {
   return getElementsByTagName(tagName19, node2, true, 1)[0];
 }
-function fetch(tagName19, where, recurse = false) {
-  return textContent2(getElementsByTagName(tagName19, where, recurse, 1)).trim();
+var ATOM_ALTERNATE = "http://www.iana.org/assignments/relation/alternate";
+function getAtomLink(nodes) {
+  let first;
+  for (const node2 of nodes) {
+    if (!isTag4(node2) || node2.name !== "link")
+      continue;
+    const { rel: relation } = node2.attribs;
+    if (!relation || relation === "alternate" || relation === ATOM_ALTERNATE) {
+      return node2.attribs["href"];
+    }
+    first ??= node2;
+  }
+  return first?.attribs["href"];
 }
-function addConditionally(obj, prop2, tagName19, where, recurse = false) {
-  const val = fetch(tagName19, where, recurse);
-  if (val)
-    obj[prop2] = val;
+function fetch(tagName19, where, shouldRecurse = false) {
+  return trimCopy(textContent2(getElementsByTagName(tagName19, where, shouldRecurse, 1)));
+}
+function trimCopy(text5) {
+  const trimmed = text5.trim();
+  return trimmed.length === text5.length ? trimmed : ` ${trimmed}`.slice(1);
+}
+function addConditionally(object, property, tagName19, where, shouldRecurse = false) {
+  const value = fetch(tagName19, where, shouldRecurse);
+  if (value)
+    object[property] = value;
 }
 function isValidFeed(value) {
-  return value === "rss" || value === "feed" || value === "rdf:RDF";
+  return ["rss", "feed", "rdf:RDF"].includes(value);
+}
+
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/helpers.js
+function removeSubsets(nodes) {
+  if (nodes.length < 2)
+    return nodes;
+  const members = new Set(nodes);
+  const known = /* @__PURE__ */ new Map();
+  let kept = 0;
+  for (const node2 of members) {
+    let ancestor = node2.parent;
+    while (ancestor && !members.has(ancestor) && !known.has(ancestor)) {
+      ancestor = ancestor.parent;
+    }
+    const isContained = ancestor !== null && (members.has(ancestor) || known.get(ancestor) === true);
+    for (let walked = node2.parent; walked && walked !== ancestor; walked = walked.parent) {
+      known.set(walked, isContained);
+    }
+    if (!isContained) {
+      if (nodes[kept] !== node2)
+        nodes[kept] = node2;
+      kept++;
+    }
+  }
+  if (kept !== nodes.length)
+    nodes.length = kept;
+  return nodes;
+}
+var DocumentPosition;
+(function(DocumentPosition2) {
+  DocumentPosition2[DocumentPosition2["DISCONNECTED"] = 1] = "DISCONNECTED";
+  DocumentPosition2[DocumentPosition2["PRECEDING"] = 2] = "PRECEDING";
+  DocumentPosition2[DocumentPosition2["FOLLOWING"] = 4] = "FOLLOWING";
+  DocumentPosition2[DocumentPosition2["CONTAINS"] = 8] = "CONTAINS";
+  DocumentPosition2[DocumentPosition2["CONTAINED_BY"] = 16] = "CONTAINED_BY";
+})(DocumentPosition || (DocumentPosition = {}));
+function compareDocumentPosition(nodeA, nodeB) {
+  if (nodeA === nodeB) {
+    return 0;
+  }
+  const aParents = [];
+  const bParents = [];
+  let current2 = hasChildren(nodeA) ? nodeA : nodeA.parent;
+  while (current2) {
+    aParents.push(current2);
+    current2 = current2.parent;
+  }
+  current2 = hasChildren(nodeB) ? nodeB : nodeB.parent;
+  while (current2) {
+    bParents.push(current2);
+    current2 = current2.parent;
+  }
+  let a = aParents.length - 1;
+  let b = bParents.length - 1;
+  while (a >= 0 && b >= 0 && aParents[a] === bParents[b]) {
+    a--;
+    b--;
+  }
+  if (a === aParents.length - 1) {
+    return DocumentPosition.DISCONNECTED;
+  }
+  const sharedParent = aParents[a + 1];
+  const siblings = sharedParent.children;
+  const aSibling = a >= 0 ? aParents[a] : nodeA;
+  const bSibling = b >= 0 ? bParents[b] : nodeB;
+  if (siblings.indexOf(aSibling) > siblings.indexOf(bSibling)) {
+    if (sharedParent === nodeB) {
+      return DocumentPosition.FOLLOWING | DocumentPosition.CONTAINED_BY;
+    }
+    return DocumentPosition.FOLLOWING;
+  }
+  if (sharedParent === nodeA) {
+    return DocumentPosition.PRECEDING | DocumentPosition.CONTAINS;
+  }
+  return DocumentPosition.PRECEDING;
+}
+function uniqueSort(nodes) {
+  const lastIndex = /* @__PURE__ */ new Map();
+  for (let index2 = 0; index2 < nodes.length; index2++) {
+    if (index2 in nodes)
+      lastIndex.set(nodes[index2], index2);
+  }
+  nodes = nodes.filter((node2, index2) => lastIndex.get(node2) === index2);
+  if (nodes.length >= 32) {
+    const roots = [];
+    climb: for (const node2 of nodes) {
+      let child = node2;
+      while (true) {
+        const { parent } = child;
+        if (parent === null) {
+          roots.push(child);
+          continue climb;
+        }
+        const known = lastIndex.get(parent);
+        if (known !== void 0) {
+          if (typeof known === "number") {
+            lastIndex.set(parent, known < 0 ? known - 1 : parent);
+          } else if (known !== parent)
+            lastIndex.set(parent, -2);
+          continue climb;
+        }
+        lastIndex.set(parent, child);
+        child = parent;
+      }
+    }
+    const sorted = [];
+    const rootOf = /* @__PURE__ */ new Map();
+    const stack = [];
+    const links = [];
+    walk: for (const root2 of roots) {
+      let node2 = root2;
+      let next = lastIndex.get(root2);
+      while (true) {
+        while (typeof next === "object" && next !== null && next !== node2) {
+          node2 = next;
+          next = lastIndex.get(node2);
+        }
+        if (next === void 0 || next === null)
+          break walk;
+        let count2 = Number.POSITIVE_INFINITY;
+        if (typeof next === "number" && next < 0) {
+          count2 = -next;
+        } else {
+          if (roots.length > 1) {
+            rootOf.set(node2, root2);
+            lastIndex.set(node2, sorted.length);
+          }
+          sorted.push(node2);
+          if (next !== node2)
+            count2 = 0;
+        }
+        if (count2 > 0 && hasChildren(node2)) {
+          const { children } = node2;
+          const start2 = stack.length;
+          for (let index2 = 0; count2 > 0 && index2 < children.length; index2++) {
+            const child = children[index2];
+            const link2 = lastIndex.get(child);
+            if (link2 !== void 0) {
+              if (link2 === null || child.parent !== node2) {
+                break walk;
+              }
+              lastIndex.set(child, null);
+              stack.push(child);
+              links.push(link2);
+              count2--;
+            }
+          }
+          for (let a = start2, b = stack.length - 1; a < b; a++, b--) {
+            const child = stack[a];
+            stack[a] = stack[b];
+            stack[b] = child;
+            const link2 = links[a];
+            links[a] = links[b];
+            links[b] = link2;
+          }
+        }
+        const found = stack.pop();
+        if (found === void 0)
+          continue walk;
+        node2 = found;
+        next = links.pop();
+      }
+    }
+    if (sorted.length === nodes.length) {
+      if (roots.length === 1)
+        return sorted;
+      nodes.sort((a, b) => rootOf.get(a) === rootOf.get(b) ? lastIndex.get(a) - lastIndex.get(b) : 0);
+      return nodes;
+    }
+  }
+  nodes.sort((a, b) => {
+    const relative = compareDocumentPosition(a, b);
+    if (relative & DocumentPosition.PRECEDING) {
+      return -1;
+    }
+    if (relative & DocumentPosition.FOLLOWING) {
+      return 1;
+    }
+    return 0;
+  });
+  return nodes;
+}
+
+// ../../node_modules/.pnpm/domutils@4.1.2/node_modules/domutils/dist/manipulation.js
+function removeElement(element) {
+  if (element.prev)
+    element.prev.next = element.next;
+  if (element.next)
+    element.next.prev = element.prev;
+  if (element.parent) {
+    const childs = element.parent.children;
+    const childsIndex = childs.lastIndexOf(element);
+    if (childsIndex !== -1) {
+      childs.splice(childsIndex, 1);
+    }
+  }
+  element.next = null;
+  element.prev = null;
+  element.parent = null;
+}
+function isInclusiveAncestor(node2, target) {
+  if (!("children" in node2))
+    return node2 === target;
+  let list4 = node2.children;
+  let index2 = 0;
+  let pending;
+  for (let current2 = target; current2 !== null && current2 !== node2.parent; current2 = current2.parent) {
+    if (current2 === node2)
+      return true;
+    if (index2 === list4.length) {
+      const next = pending?.pop();
+      if (next === void 0)
+        return false;
+      list4 = next;
+      index2 = 0;
+    }
+    const descendant = list4[index2++];
+    if ("children" in descendant && descendant.children.length > 0) {
+      if (index2 === list4.length) {
+        list4 = descendant.children;
+        index2 = 0;
+      } else {
+        pending ??= [];
+        pending.push(descendant.children);
+      }
+    }
+  }
+  return false;
+}
+function replaceElement(element, replacement) {
+  if (isInclusiveAncestor(replacement, element))
+    return;
+  removeElement(replacement);
+  replacement.prev = element.prev;
+  if (replacement.prev) {
+    replacement.prev.next = replacement;
+  }
+  replacement.next = element.next;
+  if (replacement.next) {
+    replacement.next.prev = replacement;
+  }
+  replacement.parent = element.parent;
+  if (replacement.parent) {
+    const { children } = replacement.parent;
+    const elementIndex = children.lastIndexOf(element);
+    if (elementIndex === -1) {
+      return;
+    }
+    children[elementIndex] = replacement;
+    element.parent = null;
+  }
+  element.prev = null;
+  element.next = null;
+}
+function appendChild(parent, child) {
+  if (isInclusiveAncestor(child, parent))
+    return;
+  removeElement(child);
+  child.next = null;
+  child.parent = parent;
+  parent.children.push(child);
+  if (parent.children.length > 1) {
+    const sibling2 = parent.children[parent.children.length - 2];
+    sibling2.next = child;
+    child.prev = sibling2;
+  } else {
+    child.prev = null;
+  }
+}
+function append(element, next) {
+  if (isInclusiveAncestor(next, element))
+    return;
+  removeElement(next);
+  const { parent } = element;
+  const currentNext = element.next;
+  next.next = currentNext;
+  next.prev = element;
+  element.next = next;
+  next.parent = parent;
+  if (currentNext) {
+    currentNext.prev = next;
+    if (parent) {
+      const childs = parent.children;
+      childs.splice(childs.lastIndexOf(currentNext), 0, next);
+    }
+  } else if (parent) {
+    parent.children.push(next);
+  }
+}
+function prependChild(parent, child) {
+  if (isInclusiveAncestor(child, parent))
+    return;
+  removeElement(child);
+  child.parent = parent;
+  child.prev = null;
+  parent.children.unshift(child);
+  if (parent.children.length === 1) {
+    child.next = null;
+  } else {
+    const [, sibling2] = parent.children;
+    sibling2.prev = child;
+    child.next = sibling2;
+  }
+}
+function prepend(element, previous3) {
+  if (isInclusiveAncestor(previous3, element))
+    return;
+  removeElement(previous3);
+  const { parent } = element;
+  if (parent) {
+    const childs = parent.children;
+    childs.splice(childs.indexOf(element), 0, previous3);
+  }
+  if (element.prev) {
+    element.prev.next = previous3;
+  }
+  previous3.parent = parent;
+  previous3.prev = element.prev;
+  previous3.next = element;
+  element.prev = previous3;
 }
 
 // ../../node_modules/.pnpm/htmlparser2@10.1.0/node_modules/htmlparser2/dist/esm/index.js
@@ -79323,7 +79424,7 @@ var CustomElementRegistry = class {
 };
 
 // ../../node_modules/.pnpm/linkedom@0.18.15/node_modules/linkedom/esm/shared/parse-from-string.js
-var { Parser: Parser5 } = esm_exports3;
+var { Parser: Parser5 } = esm_exports2;
 var notParsing = true;
 var append2 = (self2, node2, active) => {
   const end = self2[END];
@@ -80287,7 +80388,7 @@ var CDATASection = class _CDATASection extends CharacterData {
 };
 
 // ../../node_modules/.pnpm/linkedom@0.18.15/node_modules/linkedom/esm/interface/comment.js
-var Comment3 = class _Comment extends CharacterData {
+var Comment4 = class _Comment extends CharacterData {
   constructor(ownerDocument, data2 = "") {
     super(ownerDocument, "#comment", COMMENT_NODE, data2);
   }
@@ -80446,7 +80547,7 @@ function parse5(selector) {
 }
 function parseSelector(subselects2, selector, selectorIndex) {
   let tokens2 = [];
-  function getName4(offset2) {
+  function getName3(offset2) {
     const match = selector.slice(selectorIndex + offset2).match(reName);
     if (!match) {
       throw new Error(`Expected name, found ${selector.slice(selectorIndex)}`);
@@ -80503,7 +80604,7 @@ function parseSelector(subselects2, selector, selectorIndex) {
       type: SelectorType.Attribute,
       name: name2,
       action,
-      value: getName4(1),
+      value: getName3(1),
       namespace: null,
       ignoreCase: "quirks"
     });
@@ -80573,19 +80674,19 @@ function parseSelector(subselects2, selector, selectorIndex) {
         let name2;
         let namespace = null;
         if (selector.charCodeAt(selectorIndex) === CharCode.Pipe) {
-          name2 = getName4(1);
+          name2 = getName3(1);
         } else if (selector.startsWith("*|", selectorIndex)) {
           namespace = "*";
-          name2 = getName4(2);
+          name2 = getName3(2);
         } else {
-          name2 = getName4(0);
+          name2 = getName3(0);
           if (selector.charCodeAt(selectorIndex) === CharCode.Pipe && selector.charCodeAt(selectorIndex + 1) !== CharCode.Equal) {
             namespace = name2;
-            name2 = getName4(1);
+            name2 = getName3(1);
           }
         }
         while (selector.charCodeAt(selectorIndex) === CharCode.Colon) {
-          name2 += `:${getName4(1)}`;
+          name2 += `:${getName3(1)}`;
         }
         stripWhitespace(0);
         let action = AttributeAction.Exists;
@@ -80658,12 +80759,12 @@ function parseSelector(subselects2, selector, selectorIndex) {
         if (selector.charCodeAt(selectorIndex + 1) === CharCode.Colon) {
           tokens2.push({
             type: SelectorType.PseudoElement,
-            name: getName4(2).toLowerCase(),
+            name: getName3(2).toLowerCase(),
             data: selector.charCodeAt(selectorIndex) === CharCode.LeftParenthesis ? readValueWithParenthesis() : null
           });
           break;
         }
-        const name2 = getName4(1).toLowerCase();
+        const name2 = getName3(1).toLowerCase();
         if (pseudosToPseudoElements.has(name2)) {
           tokens2.push({
             type: SelectorType.PseudoElement,
@@ -80733,7 +80834,7 @@ function parseSelector(subselects2, selector, selectorIndex) {
             break;
           }
         } else if (reName.test(selector.slice(selectorIndex))) {
-          name2 = getName4(0);
+          name2 = getName3(0);
         } else if (stack.length > 0 && firstChar === CharCode.RightParenthesis) {
           finalizeSubselector();
           ({ subselects: subselects2, tokens: tokens2 } = stack[stack.length - 1]);
@@ -80749,7 +80850,7 @@ function parseSelector(subselects2, selector, selectorIndex) {
             name2 = "*";
             selectorIndex += 2;
           } else {
-            name2 = getName4(1);
+            name2 = getName3(1);
           }
         }
         tokens2.push(name2 === "*" ? { type: SelectorType.Universal, namespace } : { type: SelectorType.Tag, name: name2, namespace });
@@ -80761,798 +80862,6 @@ function parseSelector(subselects2, selector, selectorIndex) {
     throw new Error(`Missing closing parenthesis in :${stack[stack.length - 1].name} (${selector})`);
   }
   return selectorIndex;
-}
-
-// ../../node_modules/.pnpm/domelementtype@3.0.0/node_modules/domelementtype/dist/index.js
-var ElementType2;
-(function(ElementType3) {
-  ElementType3["Root"] = "root";
-  ElementType3["Text"] = "text";
-  ElementType3["Directive"] = "directive";
-  ElementType3["Comment"] = "comment";
-  ElementType3["Script"] = "script";
-  ElementType3["Style"] = "style";
-  ElementType3["Tag"] = "tag";
-  ElementType3["CDATA"] = "cdata";
-  ElementType3["Doctype"] = "doctype";
-})(ElementType2 || (ElementType2 = {}));
-function isTag3(element) {
-  return element.type === ElementType2.Tag || element.type === ElementType2.Script || element.type === ElementType2.Style;
-}
-var Root2 = ElementType2.Root;
-var Text3 = ElementType2.Text;
-var Directive2 = ElementType2.Directive;
-var Comment4 = ElementType2.Comment;
-var Script2 = ElementType2.Script;
-var Style2 = ElementType2.Style;
-var Tag2 = ElementType2.Tag;
-var CDATA3 = ElementType2.CDATA;
-var Doctype2 = ElementType2.Doctype;
-
-// ../../node_modules/.pnpm/domhandler@6.0.1/node_modules/domhandler/dist/node.js
-function isTag4(node2) {
-  return isTag3(node2);
-}
-function isCDATA2(node2) {
-  return node2.type === ElementType2.CDATA;
-}
-function isText2(node2) {
-  return node2.type === ElementType2.Text;
-}
-function isComment2(node2) {
-  return node2.type === ElementType2.Comment;
-}
-function hasChildren2(node2) {
-  return Object.hasOwn(node2, "children");
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/index.js
-var dist_exports2 = {};
-__export(dist_exports2, {
-  DocumentPosition: () => DocumentPosition2,
-  append: () => append3,
-  appendChild: () => appendChild2,
-  compareDocumentPosition: () => compareDocumentPosition2,
-  existsOne: () => existsOne2,
-  filter: () => filter2,
-  find: () => find2,
-  findAll: () => findAll2,
-  findOne: () => findOne2,
-  getAttributeValue: () => getAttributeValue2,
-  getChildren: () => getChildren2,
-  getElementById: () => getElementById2,
-  getElements: () => getElements2,
-  getElementsByClassName: () => getElementsByClassName2,
-  getElementsByTagName: () => getElementsByTagName2,
-  getElementsByTagType: () => getElementsByTagType2,
-  getFeed: () => getFeed2,
-  getInnerHTML: () => getInnerHTML2,
-  getName: () => getName2,
-  getOuterHTML: () => getOuterHTML2,
-  getParent: () => getParent2,
-  getSiblings: () => getSiblings2,
-  getText: () => getText2,
-  hasAttrib: () => hasAttrib2,
-  innerText: () => innerText2,
-  nextElementSibling: () => nextElementSibling3,
-  prepend: () => prepend2,
-  prependChild: () => prependChild2,
-  prevElementSibling: () => prevElementSibling2,
-  removeElement: () => removeElement2,
-  removeSubsets: () => removeSubsets2,
-  replaceElement: () => replaceElement2,
-  testElement: () => testElement2,
-  textContent: () => textContent3,
-  uniqueSort: () => uniqueSort2
-});
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/querying.js
-function filter2(test, node2, recurse = true, limit = Number.POSITIVE_INFINITY) {
-  return find2(test, Array.isArray(node2) ? node2 : [node2], recurse, limit);
-}
-function find2(test, nodes, recurse, limit) {
-  const result = [];
-  const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
-  const indexStack = [0];
-  for (; ; ) {
-    if (indexStack[0] >= nodeStack[0].length) {
-      if (indexStack.length === 1) {
-        return result;
-      }
-      nodeStack.shift();
-      indexStack.shift();
-      continue;
-    }
-    const element = nodeStack[0][indexStack[0]++];
-    if (test(element)) {
-      result.push(element);
-      if (--limit <= 0)
-        return result;
-    }
-    if (recurse && hasChildren2(element) && element.children.length > 0) {
-      indexStack.unshift(0);
-      nodeStack.unshift(element.children);
-    }
-  }
-}
-function findOne2(test, nodes, recurse = true) {
-  const searchedNodes = Array.isArray(nodes) ? nodes : [nodes];
-  for (const node2 of searchedNodes) {
-    if (isTag4(node2) && test(node2)) {
-      return node2;
-    }
-    if (recurse && hasChildren2(node2) && node2.children.length > 0) {
-      const found = findOne2(test, node2.children, true);
-      if (found)
-        return found;
-    }
-  }
-  return null;
-}
-function existsOne2(test, nodes) {
-  return (Array.isArray(nodes) ? nodes : [nodes]).some((node2) => isTag4(node2) && test(node2) || hasChildren2(node2) && existsOne2(test, node2.children));
-}
-function findAll2(test, nodes) {
-  const result = [];
-  const nodeStack = [Array.isArray(nodes) ? nodes : [nodes]];
-  const indexStack = [0];
-  for (; ; ) {
-    if (indexStack[0] >= nodeStack[0].length) {
-      if (nodeStack.length === 1) {
-        return result;
-      }
-      nodeStack.shift();
-      indexStack.shift();
-      continue;
-    }
-    const element = nodeStack[0][indexStack[0]++];
-    if (isTag4(element) && test(element))
-      result.push(element);
-    if (hasChildren2(element) && element.children.length > 0) {
-      indexStack.unshift(0);
-      nodeStack.unshift(element.children);
-    }
-  }
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/legacy.js
-var Checks2 = {
-  tag_name(name2) {
-    if (typeof name2 === "function") {
-      return (element) => isTag4(element) && name2(element.name);
-    }
-    if (name2 === "*") {
-      return isTag4;
-    }
-    return (element) => isTag4(element) && element.name === name2;
-  },
-  tag_type(type) {
-    if (typeof type === "function") {
-      return (element) => type(element.type);
-    }
-    return (element) => element.type === type;
-  },
-  tag_contains(data2) {
-    if (typeof data2 === "function") {
-      return (element) => isText2(element) && data2(element.data);
-    }
-    return (element) => isText2(element) && element.data === data2;
-  }
-};
-function getAttribCheck2(attrib, value) {
-  if (typeof value === "function") {
-    return (element) => isTag4(element) && value(element.attribs[attrib]);
-  }
-  return (element) => isTag4(element) && element.attribs[attrib] === value;
-}
-function combineFuncs2(a, b) {
-  return (element) => a(element) || b(element);
-}
-function compileTest2(options) {
-  const funcs = Object.keys(options).map((key2) => {
-    const value = options[key2];
-    return Object.hasOwn(Checks2, key2) ? Checks2[key2](value) : getAttribCheck2(key2, value);
-  });
-  return funcs.length === 0 ? null : funcs.reduce(combineFuncs2);
-}
-function testElement2(options, node2) {
-  const test = compileTest2(options);
-  return test ? test(node2) : true;
-}
-function getElements2(options, nodes, recurse, limit = Number.POSITIVE_INFINITY) {
-  const test = compileTest2(options);
-  return test ? filter2(test, nodes, recurse, limit) : [];
-}
-function getElementById2(id, nodes, recurse = true) {
-  if (!Array.isArray(nodes))
-    nodes = [nodes];
-  return findOne2(getAttribCheck2("id", id), nodes, recurse);
-}
-function getElementsByTagName2(tagName19, nodes, recurse = true, limit = Number.POSITIVE_INFINITY) {
-  return filter2(Checks2["tag_name"](tagName19), nodes, recurse, limit);
-}
-function getElementsByClassName2(className, nodes, recurse = true, limit = Number.POSITIVE_INFINITY) {
-  return filter2(getAttribCheck2("class", className), nodes, recurse, limit);
-}
-function getElementsByTagType2(type, nodes, recurse = true, limit = Number.POSITIVE_INFINITY) {
-  return filter2(Checks2["tag_type"](type), nodes, recurse, limit);
-}
-
-// ../../node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/escape.js
-function getEscape(char) {
-  return char === 34 ? "&quot;" : char === 38 ? "&amp;" : char === 39 ? "&apos;" : char === 60 ? "&lt;" : char === 62 ? "&gt;" : "&nbsp;";
-}
-var XML_BITSET_VALUE = 1342177476;
-var xmlEncodeRegex = /["&'<>\u0080-\uFFFF]/g;
-function isXmlEscapable(code5) {
-  return code5 >= 128 || code5 >= 32 && code5 < 64 && (XML_BITSET_VALUE >>> code5 & 1) === 1;
-}
-function encodeXML2(input2) {
-  const { length } = input2;
-  let out;
-  let last = 0;
-  let index2 = 0;
-  while (index2 < length) {
-    const char = input2.charCodeAt(index2);
-    if (!isXmlEscapable(char)) {
-      const bound = Math.min(index2 + 32, length);
-      let next = index2 + 1;
-      while (next < bound && !isXmlEscapable(input2.charCodeAt(next))) {
-        next++;
-      }
-      if (next < bound) {
-        index2 = next;
-        continue;
-      }
-      if (next >= length)
-        break;
-      xmlEncodeRegex.lastIndex = next;
-      if (!xmlEncodeRegex.test(input2))
-        break;
-      index2 = xmlEncodeRegex.lastIndex - 1;
-      continue;
-    }
-    if (out === void 0)
-      out = input2.substring(0, index2);
-    else if (last !== index2)
-      out += input2.substring(last, index2);
-    if (char < 64) {
-      out += getEscape(char);
-      last = index2 += 1;
-      continue;
-    }
-    const cp = input2.codePointAt(index2);
-    out += `&#x${cp.toString(16)};`;
-    if (cp !== char)
-      index2++;
-    last = index2 += 1;
-  }
-  if (out === void 0)
-    return input2;
-  if (last < length)
-    out += input2.substr(last);
-  return out;
-}
-function escapeWithRegex(re, data2) {
-  re.lastIndex = 0;
-  if (!re.test(data2))
-    return data2;
-  let out = "";
-  let last = 0;
-  do {
-    const index2 = re.lastIndex - 1;
-    if (last !== index2)
-      out += data2.substring(last, index2);
-    const char = data2.charCodeAt(index2);
-    out += getEscape(char);
-    last = index2 + 1;
-  } while (re.test(data2));
-  return out + data2.substring(last);
-}
-var attributeEscapeRegex = /["&\u{A0}]/gu;
-function escapeAttribute2(data2) {
-  return escapeWithRegex(attributeEscapeRegex, data2);
-}
-var textEscapeRegex = /[&<>\u{A0}]/gu;
-function escapeText2(data2) {
-  return escapeWithRegex(textEscapeRegex, data2);
-}
-
-// ../../node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/index.js
-var EntityLevel2;
-(function(EntityLevel3) {
-  EntityLevel3[EntityLevel3["XML"] = 0] = "XML";
-  EntityLevel3[EntityLevel3["HTML"] = 1] = "HTML";
-})(EntityLevel2 || (EntityLevel2 = {}));
-var EncodingMode2;
-(function(EncodingMode3) {
-  EncodingMode3[EncodingMode3["UTF8"] = 0] = "UTF8";
-  EncodingMode3[EncodingMode3["ASCII"] = 1] = "ASCII";
-  EncodingMode3[EncodingMode3["Extensive"] = 2] = "Extensive";
-  EncodingMode3[EncodingMode3["Attribute"] = 3] = "Attribute";
-  EncodingMode3[EncodingMode3["Text"] = 4] = "Text";
-})(EncodingMode2 || (EncodingMode2 = {}));
-
-// ../../node_modules/.pnpm/dom-serializer@3.1.1/node_modules/dom-serializer/dist/foreign-names.js
-var elementNames2 = new Map("altGlyph altGlyphDef altGlyphItem animateColor animateMotion animateTransform clipPath feBlend feColorMatrix feComponentTransfer feComposite feConvolveMatrix feDiffuseLighting feDisplacementMap feDistantLight feDropShadow feFlood feFuncA feFuncB feFuncG feFuncR feGaussianBlur feImage feMerge feMergeNode feMorphology feOffset fePointLight feSpecularLighting feSpotLight feTile feTurbulence foreignObject glyphRef linearGradient radialGradient textPath".split(" ").map((name2) => [name2.toLowerCase(), name2]));
-var attributeNames2 = new Map("definitionURL attributeName attributeType baseFrequency baseProfile calcMode clipPathUnits diffuseConstant edgeMode filterUnits glyphRef gradientTransform gradientUnits kernelMatrix kernelUnitLength keyPoints keySplines keyTimes lengthAdjust limitingConeAngle markerHeight markerUnits markerWidth maskContentUnits maskUnits numOctaves pathLength patternContentUnits patternTransform patternUnits pointsAtX pointsAtY pointsAtZ preserveAlpha preserveAspectRatio primitiveUnits refX refY repeatCount repeatDur requiredExtensions requiredFeatures specularConstant specularExponent spreadMethod startOffset stdDeviation stitchTiles surfaceScale systemLanguage tableValues targetX targetY textLength viewBox viewTarget xChannelSelector yChannelSelector zoomAndPan".split(" ").map((name2) => [name2.toLowerCase(), name2]));
-
-// ../../node_modules/.pnpm/dom-serializer@3.1.1/node_modules/dom-serializer/dist/index.js
-var unencodedElements2 = new Set("style script xmp iframe noembed noframes plaintext noscript".split(" "));
-var voidElements2 = new Set("area base basefont br col command embed frame hr img input isindex keygen link meta param source track wbr".split(" "));
-var foreignElements2 = /* @__PURE__ */ new Set(["svg", "math"]);
-var foreignModeIntegrationPoints2 = new Set("mi mo mn ms mtext annotation-xml foreignObject desc title".split(" "));
-function render3(node2, options = {}) {
-  const nodes = "length" in node2 ? node2 : [node2];
-  const xmlMode = options.xmlMode ?? false;
-  let output = "";
-  for (let index2 = 0; index2 < nodes.length; index2++) {
-    output += renderNode2(nodes[index2], options, xmlMode);
-  }
-  return output;
-}
-var dist_default = render3;
-function renderChildren(children, options, xmlMode) {
-  let output = "";
-  for (let index2 = 0; index2 < children.length; index2++) {
-    output += renderNode2(children[index2], options, xmlMode);
-  }
-  return output;
-}
-function renderNode2(node2, options, xmlMode) {
-  switch (node2.type) {
-    case Root2: {
-      return renderChildren(node2.children, options, xmlMode);
-    }
-    case Directive2: {
-      return `<${node2.data}>`;
-    }
-    case Comment4: {
-      return `<!--${node2.data}-->`;
-    }
-    case CDATA3: {
-      return `<![CDATA[${node2.children[0].data}]]>`;
-    }
-    case Script2:
-    case Style2:
-    case Tag2: {
-      return renderTag2(node2, options, xmlMode);
-    }
-    case Text3: {
-      const element = node2;
-      const data2 = element.data || "";
-      if ((options.encodeEntities ?? options.decodeEntities) !== false && !(!xmlMode && element.parent && unencodedElements2.has(element.parent.name))) {
-        return xmlMode || options.encodeEntities !== "utf8" ? encodeXML2(data2) : escapeText2(data2);
-      }
-      return data2;
-    }
-  }
-}
-function renderTag2(element, options, xmlMode) {
-  if (xmlMode === "foreign") {
-    element.name = elementNames2.get(element.name) ?? element.name;
-    if (element.parent && foreignModeIntegrationPoints2.has(element.parent.name)) {
-      xmlMode = false;
-    }
-  }
-  if (!xmlMode && foreignElements2.has(element.name)) {
-    xmlMode = "foreign";
-  }
-  const { name: name2, children } = element;
-  const isVoid2 = !xmlMode && voidElements2.has(name2);
-  let tag = `<${name2}${formatAttributes2(element.attribs, options, xmlMode)}`;
-  if (children.length === 0 && (xmlMode ? options.selfClosingTags !== false : options.selfClosingTags && isVoid2)) {
-    tag += xmlMode ? "/>" : " />";
-  } else {
-    tag += ">";
-    if (children.length > 0) {
-      tag += renderChildren(children, options, xmlMode);
-    }
-    if (!isVoid2) {
-      tag += `</${name2}>`;
-    }
-  }
-  return tag;
-}
-function replaceQuotes2(value) {
-  return value.replaceAll('"', "&quot;");
-}
-function formatAttributes2(attributes, options, xmlMode) {
-  if (!attributes)
-    return "";
-  const encode2 = (options.encodeEntities ?? options.decodeEntities) === false ? replaceQuotes2 : xmlMode || options.encodeEntities !== "utf8" ? encodeXML2 : escapeAttribute2;
-  const isForeign = xmlMode === "foreign";
-  const showEmpty = !!(options.emptyAttrs ?? xmlMode);
-  let result = "";
-  for (const key2 in attributes) {
-    if (!Object.hasOwn(attributes, key2))
-      continue;
-    const value = attributes[key2];
-    const k = isForeign ? attributeNames2.get(key2) ?? key2 : key2;
-    result += !showEmpty && (value == null || value === "") ? ` ${k}` : ` ${k}="${encode2(value == null ? "" : String(value))}"`;
-  }
-  return result;
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/stringify.js
-function getOuterHTML2(node2, options) {
-  return dist_default(node2, options);
-}
-function getInnerHTML2(node2, options) {
-  return hasChildren2(node2) ? node2.children.map((node3) => getOuterHTML2(node3, options)).join("") : "";
-}
-function getText2(node2) {
-  if (Array.isArray(node2))
-    return node2.map(getText2).join("");
-  if (isTag4(node2))
-    return node2.name === "br" ? "\n" : getText2(node2.children);
-  if (isCDATA2(node2))
-    return getText2(node2.children);
-  if (isText2(node2))
-    return node2.data;
-  return "";
-}
-function textContent3(node2) {
-  if (Array.isArray(node2))
-    return node2.map(textContent3).join("");
-  if (hasChildren2(node2) && !isComment2(node2)) {
-    return textContent3(node2.children);
-  }
-  if (isText2(node2))
-    return node2.data;
-  return "";
-}
-function innerText2(node2) {
-  if (Array.isArray(node2))
-    return node2.map(innerText2).join("");
-  if (hasChildren2(node2) && (node2.type === ElementType2.Tag || isCDATA2(node2))) {
-    return innerText2(node2.children);
-  }
-  if (isText2(node2))
-    return node2.data;
-  return "";
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/feeds.js
-function getFeed2(document3) {
-  const feedRoot = getOneElement2(isValidFeed2, document3);
-  return feedRoot ? feedRoot.name === "feed" ? getAtomFeed2(feedRoot) : getRssFeed2(feedRoot) : null;
-}
-function getAtomFeed2(feedRoot) {
-  const childs = feedRoot.children;
-  const feed = {
-    type: "atom",
-    items: getElementsByTagName2("entry", childs).map((item) => {
-      const { children } = item;
-      const entry2 = { media: getMediaElements2(children) };
-      addConditionally2(entry2, "id", "id", children);
-      addConditionally2(entry2, "title", "title", children);
-      const href2 = getOneElement2("link", children)?.attribs["href"];
-      if (href2) {
-        entry2.link = href2;
-      }
-      const description = fetch2("summary", children) || fetch2("content", children);
-      if (description) {
-        entry2.description = description;
-      }
-      const pubDate = fetch2("updated", children);
-      if (pubDate) {
-        entry2.pubDate = new Date(pubDate);
-      }
-      return entry2;
-    })
-  };
-  addConditionally2(feed, "id", "id", childs);
-  addConditionally2(feed, "title", "title", childs);
-  const href = getOneElement2("link", childs)?.attribs["href"];
-  if (href) {
-    feed.link = href;
-  }
-  addConditionally2(feed, "description", "subtitle", childs);
-  const updated = fetch2("updated", childs);
-  if (updated) {
-    feed.updated = new Date(updated);
-  }
-  addConditionally2(feed, "author", "email", childs, true);
-  return feed;
-}
-function getRssFeed2(feedRoot) {
-  const childs = getOneElement2("channel", feedRoot.children)?.children ?? [];
-  const feed = {
-    type: feedRoot.name.substr(0, 3),
-    id: "",
-    items: getElementsByTagName2("item", feedRoot.children).map((item) => {
-      const { children } = item;
-      const entry2 = { media: getMediaElements2(children) };
-      addConditionally2(entry2, "id", "guid", children);
-      addConditionally2(entry2, "title", "title", children);
-      addConditionally2(entry2, "link", "link", children);
-      addConditionally2(entry2, "description", "description", children);
-      const pubDate = fetch2("pubDate", children) || fetch2("dc:date", children);
-      if (pubDate)
-        entry2.pubDate = new Date(pubDate);
-      return entry2;
-    })
-  };
-  addConditionally2(feed, "title", "title", childs);
-  addConditionally2(feed, "link", "link", childs);
-  addConditionally2(feed, "description", "description", childs);
-  const updated = fetch2("lastBuildDate", childs);
-  if (updated) {
-    feed.updated = new Date(updated);
-  }
-  addConditionally2(feed, "author", "managingEditor", childs, true);
-  return feed;
-}
-var MEDIA_KEYS_STRING2 = ["url", "type", "lang"];
-var MEDIA_KEYS_INT2 = [
-  "fileSize",
-  "bitrate",
-  "framerate",
-  "samplingrate",
-  "channels",
-  "duration",
-  "height",
-  "width"
-];
-function getMediaElements2(where) {
-  return getElementsByTagName2("media:content", where).map((element) => {
-    const { attribs } = element;
-    const media = {
-      medium: attribs["medium"],
-      isDefault: !!attribs["isDefault"]
-    };
-    for (const attrib of MEDIA_KEYS_STRING2) {
-      if (attribs[attrib]) {
-        media[attrib] = attribs[attrib];
-      }
-    }
-    for (const attrib of MEDIA_KEYS_INT2) {
-      if (attribs[attrib]) {
-        media[attrib] = Number.parseInt(attribs[attrib], 10);
-      }
-    }
-    if (attribs["expression"]) {
-      media.expression = attribs["expression"];
-    }
-    return media;
-  });
-}
-function getOneElement2(tagName19, node2) {
-  return getElementsByTagName2(tagName19, node2, true, 1)[0];
-}
-function fetch2(tagName19, where, recurse = false) {
-  return textContent3(getElementsByTagName2(tagName19, where, recurse, 1)).trim();
-}
-function addConditionally2(object, property, tagName19, where, recurse = false) {
-  const value = fetch2(tagName19, where, recurse);
-  if (value)
-    object[property] = value;
-}
-function isValidFeed2(value) {
-  return value === "rss" || value === "feed" || value === "rdf:RDF";
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/helpers.js
-function removeSubsets2(nodes) {
-  let index2 = nodes.length;
-  while (--index2 >= 0) {
-    const node2 = nodes[index2];
-    if (index2 > 0 && nodes.lastIndexOf(node2, index2 - 1) >= 0) {
-      nodes.splice(index2, 1);
-      continue;
-    }
-    for (let ancestor = node2.parent; ancestor; ancestor = ancestor.parent) {
-      if (nodes.includes(ancestor)) {
-        nodes.splice(index2, 1);
-        break;
-      }
-    }
-  }
-  return nodes;
-}
-var DocumentPosition2;
-(function(DocumentPosition3) {
-  DocumentPosition3[DocumentPosition3["DISCONNECTED"] = 1] = "DISCONNECTED";
-  DocumentPosition3[DocumentPosition3["PRECEDING"] = 2] = "PRECEDING";
-  DocumentPosition3[DocumentPosition3["FOLLOWING"] = 4] = "FOLLOWING";
-  DocumentPosition3[DocumentPosition3["CONTAINS"] = 8] = "CONTAINS";
-  DocumentPosition3[DocumentPosition3["CONTAINED_BY"] = 16] = "CONTAINED_BY";
-})(DocumentPosition2 || (DocumentPosition2 = {}));
-function compareDocumentPosition2(nodeA, nodeB) {
-  const aParents = [];
-  const bParents = [];
-  if (nodeA === nodeB) {
-    return 0;
-  }
-  let current2 = hasChildren2(nodeA) ? nodeA : nodeA.parent;
-  while (current2) {
-    aParents.unshift(current2);
-    current2 = current2.parent;
-  }
-  current2 = hasChildren2(nodeB) ? nodeB : nodeB.parent;
-  while (current2) {
-    bParents.unshift(current2);
-    current2 = current2.parent;
-  }
-  const maxIndex = Math.min(aParents.length, bParents.length);
-  let index2 = 0;
-  while (index2 < maxIndex && aParents[index2] === bParents[index2]) {
-    index2++;
-  }
-  if (index2 === 0) {
-    return DocumentPosition2.DISCONNECTED;
-  }
-  const sharedParent = aParents[index2 - 1];
-  const siblings = sharedParent.children;
-  const aSibling = aParents[index2];
-  const bSibling = bParents[index2];
-  if (siblings.indexOf(aSibling) > siblings.indexOf(bSibling)) {
-    if (sharedParent === nodeB) {
-      return DocumentPosition2.FOLLOWING | DocumentPosition2.CONTAINED_BY;
-    }
-    return DocumentPosition2.FOLLOWING;
-  }
-  if (sharedParent === nodeA) {
-    return DocumentPosition2.PRECEDING | DocumentPosition2.CONTAINS;
-  }
-  return DocumentPosition2.PRECEDING;
-}
-function uniqueSort2(nodes) {
-  nodes = nodes.filter((node2, index2, array) => !array.includes(node2, index2 + 1));
-  nodes.sort((a, b) => {
-    const relative = compareDocumentPosition2(a, b);
-    if (relative & DocumentPosition2.PRECEDING) {
-      return -1;
-    }
-    if (relative & DocumentPosition2.FOLLOWING) {
-      return 1;
-    }
-    return 0;
-  });
-  return nodes;
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/manipulation.js
-function removeElement2(element) {
-  if (element.prev)
-    element.prev.next = element.next;
-  if (element.next)
-    element.next.prev = element.prev;
-  if (element.parent) {
-    const childs = element.parent.children;
-    const childsIndex = childs.lastIndexOf(element);
-    if (childsIndex !== -1) {
-      childs.splice(childsIndex, 1);
-    }
-  }
-  element.next = null;
-  element.prev = null;
-  element.parent = null;
-}
-function replaceElement2(element, replacement) {
-  replacement.prev = element.prev;
-  if (replacement.prev) {
-    replacement.prev.next = replacement;
-  }
-  replacement.next = element.next;
-  if (replacement.next) {
-    replacement.next.prev = replacement;
-  }
-  replacement.parent = element.parent;
-  if (replacement.parent) {
-    const { children } = replacement.parent;
-    const elementIndex = children.lastIndexOf(element);
-    if (elementIndex === -1) {
-      return;
-    }
-    children[elementIndex] = replacement;
-    element.parent = null;
-  }
-}
-function appendChild2(parent, child) {
-  removeElement2(child);
-  child.next = null;
-  child.parent = parent;
-  if (parent.children.push(child) > 1) {
-    const sibling2 = parent.children[parent.children.length - 2];
-    sibling2.next = child;
-    child.prev = sibling2;
-  } else {
-    child.prev = null;
-  }
-}
-function append3(element, next) {
-  removeElement2(next);
-  const { parent } = element;
-  const currentNext = element.next;
-  next.next = currentNext;
-  next.prev = element;
-  element.next = next;
-  next.parent = parent;
-  if (currentNext) {
-    currentNext.prev = next;
-    if (parent) {
-      const childs = parent.children;
-      childs.splice(childs.lastIndexOf(currentNext), 0, next);
-    }
-  } else if (parent) {
-    parent.children.push(next);
-  }
-}
-function prependChild2(parent, child) {
-  removeElement2(child);
-  child.parent = parent;
-  child.prev = null;
-  if (parent.children.unshift(child) === 1) {
-    child.next = null;
-  } else {
-    const sibling2 = parent.children[1];
-    sibling2.prev = child;
-    child.next = sibling2;
-  }
-}
-function prepend2(element, previous3) {
-  removeElement2(previous3);
-  const { parent } = element;
-  if (parent) {
-    const childs = parent.children;
-    childs.splice(childs.indexOf(element), 0, previous3);
-  }
-  if (element.prev) {
-    element.prev.next = previous3;
-  }
-  previous3.parent = parent;
-  previous3.prev = element.prev;
-  previous3.next = element;
-  element.prev = previous3;
-}
-
-// ../../node_modules/.pnpm/domutils@4.0.2/node_modules/domutils/dist/traversal.js
-function getChildren2(element) {
-  return hasChildren2(element) ? element.children : [];
-}
-function getParent2(element) {
-  return element.parent || null;
-}
-function getSiblings2(element) {
-  const parent = getParent2(element);
-  if (parent != null)
-    return getChildren2(parent);
-  const siblings = [element];
-  let { prev, next } = element;
-  while (prev != null) {
-    siblings.unshift(prev);
-    ({ prev } = prev);
-  }
-  while (next != null) {
-    siblings.push(next);
-    ({ next } = next);
-  }
-  return siblings;
-}
-function getAttributeValue2(element, name2) {
-  const { attribs } = element;
-  return attribs?.[name2];
-}
-function hasAttrib2(element, name2) {
-  const { attribs } = element;
-  return attribs != null && Object.hasOwn(attribs, name2) && attribs[name2] != null;
-}
-function getName2(element) {
-  return element.name;
-}
-function nextElementSibling3(element) {
-  let { next } = element;
-  while (next !== null && !isTag4(next))
-    ({ next } = next);
-  return next;
-}
-function prevElementSibling2(element) {
-  let { prev } = element;
-  while (prev !== null && !isTag4(prev))
-    ({ prev } = prev);
-  return prev;
 }
 
 // ../../node_modules/.pnpm/css-select@7.0.0/node_modules/css-select/dist/attributes.js
@@ -81723,7 +81032,7 @@ var attributeRules = {
 };
 
 // ../../node_modules/.pnpm/css-select@7.0.0/node_modules/css-select/dist/helpers/querying.js
-function findAll3(query3, nodes, options) {
+function findAll2(query3, nodes, options) {
   const { adapter: adapter2, xmlMode = false } = options;
   const result = [];
   const nodeStack = [nodes];
@@ -81753,7 +81062,7 @@ function findAll3(query3, nodes, options) {
     }
   }
 }
-function findOne3(query3, nodes, options) {
+function findOne2(query3, nodes, options) {
   const { adapter: adapter2, xmlMode = false } = options;
   const nodeStack = [nodes];
   const indexStack = [0];
@@ -82027,13 +81336,13 @@ function compileNth(reverse, ofType) {
 }
 var filters = {
   contains(next, text5, options) {
-    const { getText: getText4 } = options.adapter;
-    return cacheParentResults(next, options, (element) => getText4(element).includes(text5));
+    const { getText: getText3 } = options.adapter;
+    return cacheParentResults(next, options, (element) => getText3(element).includes(text5));
   },
   icontains(next, text5, options) {
     const itext = text5.toLowerCase();
-    const { getText: getText4 } = options.adapter;
-    return cacheParentResults(next, options, (element) => getText4(element).toLowerCase().includes(itext));
+    const { getText: getText3 } = options.adapter;
+    return cacheParentResults(next, options, (element) => getText3(element).toLowerCase().includes(itext));
   },
   // Location specific methods
   "nth-child": compileNth(false, false),
@@ -82289,16 +81598,16 @@ var subselects = {
         }
         context[0] = element;
         const childs = adapter2.getChildren(element);
-        return findOne3(compiled, compiled.shouldTestNextSiblings ? [
+        return findOne2(compiled, compiled.shouldTestNextSiblings ? [
           ...childs,
           ...getNextSiblings(element, adapter2)
         ] : childs, options) !== null;
       } : cacheParentResults(next, options, (element) => {
         context[0] = element;
-        return findOne3(compiled, adapter2.getChildren(element), options) !== null;
+        return findOne2(compiled, adapter2.getChildren(element), options) !== null;
       });
     }
-    const hasOne = (element) => findOne3(compiled, adapter2.getChildren(element), options) !== null;
+    const hasOne = (element) => findOne2(compiled, adapter2.getChildren(element), options) !== null;
     return skipCache ? (element) => next(element) && hasOne(element) : cacheParentResults(next, options, hasOne);
   }
 };
@@ -82589,8 +81898,8 @@ function appendNextSiblings(element, adapter2) {
   }
   return elements;
 }
-var selectAll2 = getSelectorFunction((query3, elements, options) => query3 === falseFunc || !elements || elements.length === 0 ? [] : findAll3(query3, elements, options));
-var selectOne = getSelectorFunction((query3, elements, options) => query3 === falseFunc || !elements || elements.length === 0 ? null : findOne3(query3, elements, options));
+var selectAll2 = getSelectorFunction((query3, elements, options) => query3 === falseFunc || !elements || elements.length === 0 ? [] : findAll2(query3, elements, options));
+var selectOne = getSelectorFunction((query3, elements, options) => query3 === falseFunc || !elements || elements.length === 0 ? null : findOne2(query3, elements, options));
 function is3(element, query3, options) {
   return (typeof query3 === "function" ? query3 : compile3(query3, options))(element);
 }
@@ -82598,31 +81907,31 @@ function is3(element, query3, options) {
 // ../../node_modules/.pnpm/linkedom@0.18.15/node_modules/linkedom/esm/shared/matches.js
 var { isArray: isArray2 } = Array;
 var isTag5 = ({ nodeType }) => nodeType === ELEMENT_NODE;
-var existsOne3 = (test, elements) => elements.some(
-  (element) => isTag5(element) && (test(element) || existsOne3(test, getChildren3(element)))
+var existsOne2 = (test, elements) => elements.some(
+  (element) => isTag5(element) && (test(element) || existsOne2(test, getChildren2(element)))
 );
-var getAttributeValue3 = (element, name2) => name2 === "class" ? element.getAttributeNode("class")?.value ?? null : element.getAttribute(name2);
-var getChildren3 = ({ childNodes }) => childNodes;
-var getName3 = (element) => {
+var getAttributeValue2 = (element, name2) => name2 === "class" ? element.getAttributeNode("class")?.value ?? null : element.getAttribute(name2);
+var getChildren2 = ({ childNodes }) => childNodes;
+var getName2 = (element) => {
   const { localName } = element;
   return ignoreCase(element) ? localName.toLowerCase() : localName;
 };
-var getParent3 = ({ parentNode }) => parentNode;
-var getSiblings3 = (element) => {
+var getParent2 = ({ parentNode }) => parentNode;
+var getSiblings2 = (element) => {
   const { parentNode } = element;
-  return parentNode ? getChildren3(parentNode) : element;
+  return parentNode ? getChildren2(parentNode) : element;
 };
-var getText3 = (node2) => {
+var getText2 = (node2) => {
   if (isArray2(node2))
-    return node2.map(getText3).join("");
+    return node2.map(getText2).join("");
   if (isTag5(node2))
-    return getText3(getChildren3(node2));
+    return getText2(getChildren2(node2));
   if (node2.nodeType === TEXT_NODE)
     return node2.data;
   return "";
 };
-var hasAttrib3 = (element, name2) => element.hasAttribute(name2);
-var removeSubsets3 = (nodes) => {
+var hasAttrib2 = (element, name2) => element.hasAttribute(name2);
+var removeSubsets2 = (nodes) => {
   let { length } = nodes;
   while (length--) {
     const node2 = nodes[length];
@@ -82639,36 +81948,36 @@ var removeSubsets3 = (nodes) => {
   }
   return nodes;
 };
-var findAll4 = (test, nodes) => {
+var findAll3 = (test, nodes) => {
   const matches2 = [];
   for (const node2 of nodes) {
     if (isTag5(node2)) {
       if (test(node2))
         matches2.push(node2);
-      matches2.push(...findAll4(test, getChildren3(node2)));
+      matches2.push(...findAll3(test, getChildren2(node2)));
     }
   }
   return matches2;
 };
-var findOne4 = (test, nodes) => {
+var findOne3 = (test, nodes) => {
   for (let node2 of nodes)
-    if (test(node2) || (node2 = findOne4(test, getChildren3(node2))))
+    if (test(node2) || (node2 = findOne3(test, getChildren2(node2))))
       return node2;
   return null;
 };
 var adapter = {
   isTag: isTag5,
-  existsOne: existsOne3,
-  getAttributeValue: getAttributeValue3,
-  getChildren: getChildren3,
-  getName: getName3,
-  getParent: getParent3,
-  getSiblings: getSiblings3,
-  getText: getText3,
-  hasAttrib: hasAttrib3,
-  removeSubsets: removeSubsets3,
-  findAll: findAll4,
-  findOne: findOne4
+  existsOne: existsOne2,
+  getAttributeValue: getAttributeValue2,
+  getChildren: getChildren2,
+  getName: getName2,
+  getParent: getParent2,
+  getSiblings: getSiblings2,
+  getText: getText2,
+  hasAttrib: hasAttrib2,
+  removeSubsets: removeSubsets2,
+  findAll: findAll3,
+  findOne: findOne3
 };
 var prepareMatch = (element, selectors) => compile3(
   selectors,
@@ -83041,11 +82350,11 @@ function setOwnerDocument(node2) {
 }
 
 // ../../node_modules/.pnpm/uhyphen@0.2.0/node_modules/uhyphen/esm/index.js
-var esm_default2 = (camel) => camel.replace(/(([A-Z0-9])([A-Z0-9][a-z]))|(([a-z0-9]+)([A-Z]))/g, "$2$5-$3$6").toLowerCase();
+var esm_default = (camel) => camel.replace(/(([A-Z0-9])([A-Z0-9][a-z]))|(([a-z0-9]+)([A-Z]))/g, "$2$5-$3$6").toLowerCase();
 
 // ../../node_modules/.pnpm/linkedom@0.18.15/node_modules/linkedom/esm/dom/string-map.js
 var refs = /* @__PURE__ */ new WeakMap();
-var key = (name2) => `data-${esm_default2(name2)}`;
+var key = (name2) => `data-${esm_default(name2)}`;
 var prop = (name2) => name2.slice(5).replace(/-([a-z])/g, (_, $1) => $1.toUpperCase());
 var handler = {
   get(dataset, name2) {
@@ -83200,7 +82509,7 @@ var handler2 = {
       return getKeys(style).length;
     if (/^\d+$/.test(name2))
       return getKeys(style)[name2];
-    return style.get(esm_default2(name2)) ?? "";
+    return style.get(esm_default(name2)) ?? "";
   },
   set(style, name2, value) {
     if (name2 === "cssText")
@@ -83208,9 +82517,9 @@ var handler2 = {
     else {
       let attr = updateKeys(style);
       if (value == null)
-        style.delete(esm_default2(name2));
+        style.delete(esm_default(name2));
       else
-        style.set(esm_default2(name2), value);
+        style.set(esm_default(name2), value);
       if (!attr) {
         const element = refs2.get(style);
         attr = element.ownerDocument.createAttribute("style");
@@ -83917,8 +83226,8 @@ CharacterData2.prototype = CharacterData.prototype;
 function Comment5() {
   illegalConstructor();
 }
-setPrototypeOf(Comment5, Comment3);
-Comment5.prototype = Comment3.prototype;
+setPrototypeOf(Comment5, Comment4);
+Comment5.prototype = Comment4.prototype;
 function DocumentFragment2() {
   illegalConstructor();
 }
@@ -95067,8 +94376,8 @@ var Document2 = class extends NonElementParentNode {
   createCDATASection(data2) {
     return new CDATASection(this, data2);
   }
-  createComment(textContent4) {
-    return new Comment3(this, textContent4);
+  createComment(textContent3) {
+    return new Comment4(this, textContent3);
   }
   createDocumentFragment() {
     return new DocumentFragment(this);
@@ -95084,8 +94393,8 @@ var Document2 = class extends NonElementParentNode {
     range.commonAncestorContainer = this;
     return range;
   }
-  createTextNode(textContent4) {
-    return new Text4(this, textContent4);
+  createTextNode(textContent3) {
+    return new Text4(this, textContent3);
   }
   createTreeWalker(root2, whatToShow = -1) {
     return new TreeWalker(root2, whatToShow);
@@ -95232,12 +94541,12 @@ var HTMLDocument = class extends Document2 {
    */
   get body() {
     const { head } = this;
-    let { nextElementSibling: nextElementSibling4 } = head;
-    if (!nextElementSibling4 || nextElementSibling4.tagName !== "BODY") {
-      nextElementSibling4 = this.createElement("body");
-      head.after(nextElementSibling4);
+    let { nextElementSibling: nextElementSibling3 } = head;
+    if (!nextElementSibling3 || nextElementSibling3.tagName !== "BODY") {
+      nextElementSibling3 = this.createElement("body");
+      head.after(nextElementSibling3);
     }
-    return nextElementSibling4;
+    return nextElementSibling3;
   }
   /**
    * @type HTMLTitleElement
@@ -95246,16 +94555,16 @@ var HTMLDocument = class extends Document2 {
     const { head } = this;
     return head.getElementsByTagName("title").at(0)?.textContent || "";
   }
-  set title(textContent4) {
+  set title(textContent3) {
     const { head } = this;
     let title = head.getElementsByTagName("title").at(0);
     if (title)
-      title.textContent = textContent4;
+      title.textContent = textContent3;
     else {
       head.insertBefore(
         this.createElement("title"),
         head.firstChild
-      ).textContent = textContent4;
+      ).textContent = textContent3;
     }
   }
   createElement(localName, options) {
@@ -95493,7 +94802,7 @@ function isAsciiAlpha(c) {
 function isSpace3(c) {
   return c === 32 || c === 9 || c === 10 || c === 12 || c === 13;
 }
-function escapeText3(s) {
+function escapeText2(s) {
   return s.includes("<") ? s.split("<").join("&lt;") : s;
 }
 function scanOpenTag(html2, start2) {
@@ -95597,7 +94906,7 @@ function normalizeHtml(html2, options = {}) {
   let textStart = 0;
   let i2 = 0;
   const flushText = (end) => {
-    if (end > textStart) out.push(escapeText3(html2.slice(textStart, end)));
+    if (end > textStart) out.push(escapeText2(html2.slice(textStart, end)));
   };
   while (i2 < n) {
     const lt = html2.indexOf("<", i2);
@@ -96252,7 +95561,7 @@ function timeoutSignal(options) {
 }
 
 // ../core/src/check/http-check.ts
-var CORE_VERSION = "1.0.1";
+var CORE_VERSION = "1.0.4";
 var DEFAULT_USER_AGENT = `LinkNecromancer/${CORE_VERSION}`;
 var DEFAULT_TIMEOUT_MS2 = 1e4;
 var MAX_BODY_BYTES = 2 * 1024 * 1024;
@@ -97518,7 +96827,11 @@ async function scan(files, config, ports, runtime = {}, lineFilter) {
     try {
       const content3 = await read(abs);
       return await extractUrlsWithSkipped(content3, rel, ports.blame, resolved);
-    } catch {
+    } catch (err) {
+      try {
+        runtime.onUnreadFile?.(rel, err);
+      } catch {
+      }
       return void 0;
     }
   });
@@ -100436,8 +99749,8 @@ var convertMarkedBigIntsReviver = function(key2, value, context, userReviver) {
 };
 var JSONParseV2 = (text5, reviver) => {
   return JSON.parse(text5, function(key2, value, context) {
-    const isNumber4 = typeof value === "number";
-    const isBigNumber = isNumber4 && (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER);
+    const isNumber3 = typeof value === "number";
+    const isBigNumber = isNumber3 && (value > Number.MAX_SAFE_INTEGER || value < Number.MIN_SAFE_INTEGER);
     const hasSource = context !== void 0 && typeof context.source === "string";
     const isIntSource = hasSource && intRegex.test(context.source);
     const isBigInt = isBigNumber && isIntSource;
@@ -100574,8 +99887,8 @@ function isPlainObject4(value) {
 }
 var noop = () => "";
 async function fetchWrapper(requestOptions) {
-  const fetch3 = requestOptions.request?.fetch || globalThis.fetch;
-  if (!fetch3) {
+  const fetch2 = requestOptions.request?.fetch || globalThis.fetch;
+  if (!fetch2) {
     throw new Error(
       "fetch is not set. Please pass a fetch implementation as new Octokit({ request: { fetch }}). Learn more at https://github.com/octokit/octokit.js/#fetch-missing"
     );
@@ -100591,7 +99904,7 @@ async function fetchWrapper(requestOptions) {
   );
   let fetchResponse;
   try {
-    fetchResponse = await fetch3(requestOptions.url, {
+    fetchResponse = await fetch2(requestOptions.url, {
       method: requestOptions.method,
       body,
       redirect: requestOptions.request?.redirect,
@@ -104122,41 +103435,31 @@ async function changedLines(git, baseSha, head, opts = {}) {
   const paths = opts.paths ?? [];
   for (const p of paths) checkPathInput(p);
   const runOpts = opts.signal ? { signal: opts.signal } : {};
-  const diff = await git.run(
-    [
-      "diff",
-      "--no-color",
-      "--no-ext-diff",
-      "--no-textconv",
-      "-U0",
-      "-M",
-      "--relative",
-      "--src-prefix=a/",
-      "--dst-prefix=b/",
-      "--end-of-options",
-      baseSha,
-      ...head === "worktree" ? [] : [head],
-      "--",
-      ...paths
-    ],
-    runOpts
-  );
+  const common = ["diff", "--no-color", "--no-ext-diff", "--no-textconv", "--relative"];
+  const range = ["--end-of-options", baseSha, ...head === "worktree" ? [] : [head], "--", ...paths];
+  const diff = await git.run([...common, "-U0", "-M", "--src-prefix=a/", "--dst-prefix=b/", ...range], runOpts);
   if (diff.code !== 0) throw gitFailed("git diff", diff.stderr);
   const keys2 = toLineFilter(parseUnifiedDiff(diff.stdout));
+  const addEveryLine = async (rel) => {
+    let abs;
+    try {
+      abs = await resolveInside(git.cwd, rel);
+      if (!(await fs3.promises.lstat(abs)).isFile()) return;
+    } catch {
+      return;
+    }
+    const n = await countLines(abs);
+    for (let i2 = 1; i2 <= n; i2++) keys2.add(`${rel}:${i2}`);
+  };
+  const stat = await git.run([...common, "--numstat", "-z", "--no-renames", ...range], runOpts);
+  if (stat.code !== 0) throw gitFailed("git diff --numstat", stat.stderr);
+  for (const entry2 of splitZ(stat.stdout)) {
+    if (entry2.startsWith("-	-	")) await addEveryLine(entry2.slice(4));
+  }
   if (head === "worktree") {
     const ls = await git.run(["ls-files", "-z", "--others", "--exclude-standard", "--", ...paths], runOpts);
     if (ls.code !== 0) throw gitFailed("git ls-files", ls.stderr);
-    for (const rel of splitZ(ls.stdout)) {
-      let abs;
-      try {
-        abs = await resolveInside(git.cwd, rel);
-        if (!(await fs3.promises.lstat(abs)).isFile()) continue;
-      } catch {
-        continue;
-      }
-      const n = await countLines(abs);
-      for (let i2 = 1; i2 <= n; i2++) keys2.add(`${rel}:${i2}`);
-    }
+    for (const rel of splitZ(ls.stdout)) await addEveryLine(rel);
   }
   return keys2;
 }
@@ -104291,7 +103594,7 @@ function applyBaseline(findings, fps) {
 // ../core/src/node/config-file.ts
 var MAX_CONFIG_BYTES = 64 * 1024;
 var DEFAULT_INCLUDE = Object.freeze([
-  "**/*.{md,mdx,html,htm}",
+  "**/*.{md,markdown,mdx,html,htm}",
   "**/package.json",
   // Workflow files hold `uses:` lines, which run code (unbreakable-links R7.1).
   ".github/workflows/*.{yml,yaml}"
@@ -105045,6 +104348,9 @@ function buildPorts(ctx, git, config, opts = {}) {
   const ports = create3({ githubToken: ctx.token, githubBaseUrl: ctx.apiUrl, git, scheduler });
   return { ports, scheduler };
 }
+function warnUnread(runner) {
+  return (file, error) => runner.warning(`Skipped ${file}: ${error instanceof Error ? error.message : String(error)}`);
+}
 async function runScan(ctx, files, config, ports, opts) {
   const root2 = path6.resolve(ctx.workspace);
   return scan(
@@ -105056,9 +104362,10 @@ async function runScan(ctx, files, config, ports, opts) {
       cache: opts.cache ?? new InMemoryCache(),
       ...opts.scheduler ? { scheduler: opts.scheduler } : {},
       ...opts.lockReference ? { lockReference: opts.lockReference } : {},
+      ...opts.onUnreadFile ? { onUnreadFile: opts.onUnreadFile } : {},
       async readFile(abs) {
         const r = await readContained(root2, path6.relative(root2, abs), { maxBytes: MAX_FILE_BYTES });
-        if (r.status !== "ok") throw new RepoError(`skipped (${r.reason})`, "INVALID_PATH");
+        if (r.status !== "ok") throw new RepoError(r.reason, "INVALID_PATH");
         return r.content;
       }
     },
@@ -105075,9 +104382,9 @@ async function writeWorkspaceFile(workspace, file, data2) {
   if (existing?.isSymbolicLink()) throw new RepoError(`${file} is a symbolic link`, "SYMLINK");
   await writeFile(target, data2);
 }
-function filesInFilter(filter3) {
+function filesInFilter(filter2) {
   const out = /* @__PURE__ */ new Set();
-  for (const key2 of filter3) {
+  for (const key2 of filter2) {
     const at2 = key2.lastIndexOf(":");
     if (at2 > 0) out.add(key2.slice(0, at2));
   }
@@ -105241,7 +104548,8 @@ async function runPatrolMode(ctx, deps) {
   const built = deps.ports ? { ports: deps.ports, scheduler: schedulerFor2(config) } : buildPorts(ctx, git, config);
   const result = await runScan(ctx, files, config, built.ports, {
     ...lock ? { lockReference: createLockReference(lock.lock) } : {},
-    scheduler: built.scheduler
+    scheduler: built.scheduler,
+    onUnreadFile: warnUnread(runner)
   });
   const { visible } = applyBaseline(result.findings, baseline);
   const cache2 = createResurrectCache();
@@ -105452,8 +104760,8 @@ async function runPrMode(ctx, deps) {
   const baseline = await loadBaseline(git, base, ctx.workspace);
   const baseLock = await readBaseLock(git, base, deps.now());
   const headLock = baseLock !== null || ctx.lockCheck === true ? await readHeadLock(ctx.workspace, deps.now()) : null;
-  const filter3 = await changedLines(git, base, head);
-  const changed = filesInFilter(filter3);
+  const filter2 = await changedLines(git, base, head);
+  const changed = filesInFilter(filter2);
   const candidates2 = await selectFiles(ctx.workspace, [], { include: config.include, exclude: config.exclude }, git, {
     onSkip: (file, reason) => {
       if (changed.has(file)) runner.warning(`Skipped ${file}: ${reason}`);
@@ -105462,9 +104770,10 @@ async function runPrMode(ctx, deps) {
   const files = candidates2.filter((f) => changed.has(f));
   const built = deps.ports ? { ports: deps.ports, scheduler: schedulerFor2(config) } : buildPorts(ctx, git, config);
   const result = files.length > 0 ? await runScan(ctx, files, config, built.ports, {
-    lineFilter: filter3,
+    lineFilter: filter2,
     ...baseLock !== null ? { lockReference: createLockReference(baseLock) } : {},
-    scheduler: built.scheduler
+    scheduler: built.scheduler,
+    onUnreadFile: warnUnread(runner)
   }) : { findings: [], skippedSeanceCount: 0, durationMs: 0 };
   const baselined = applyBaseline(result.findings, baseline);
   const { hiddenOccurrences } = baselined;

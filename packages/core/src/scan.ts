@@ -6,7 +6,8 @@
  * `lineFilter` (keys `"<file>:<line>"` in the same form) keeps only the
  * occurrences on those lines. Occurrences are grouped into findings keyed by
  * canonical URL and fragment, in first-seen order. A file that cannot be
- * read or parsed is skipped; a file outside `rootDir` is never read.
+ * read is passed to `Runtime.onUnreadFile` and skipped; a file outside
+ * `rootDir` is never read.
  *
  * Phase A: Steps 1–8 for every finding, with one page check per canonical
  * URL. URLs past `Runtime.maxUrls` are not fetched and become
@@ -120,7 +121,12 @@ export async function scan(
     try {
       const content = await read(abs);
       return await extractUrlsWithSkipped(content, rel, ports.blame, resolved);
-    } catch {
+    } catch (err) {
+      try {
+        runtime.onUnreadFile?.(rel, err);
+      } catch {
+        // A failing callback must not stop the scan.
+      }
       return undefined;
     }
   });

@@ -14,11 +14,15 @@
  * working directory, which is the scanned repository. When there is no
  * usable folder, when it would lie inside the scanned repository, or when it
  * cannot be created, the run uses an in-memory cache and says so once.
+ *
+ * Opening the cache deletes the files of old entries. DiskCache removes an
+ * expired entry only when it is asked for the same key again, so without
+ * this the folder would keep every page that was ever checked.
  */
 
 import { promises as fsp } from "node:fs";
 import path from "node:path";
-import { DiskCache, InMemoryCache, type Cache } from "@link-necromancer/core";
+import { CACHE_TTL_MS, DiskCache, InMemoryCache, type Cache } from "@link-necromancer/core";
 
 export const CACHE_FOLDER_NAME = "link-necromancer";
 
@@ -54,11 +58,17 @@ function isInside(root: string, dir: string, platform: NodeJS.Platform): boolean
   return rel === "" || (rel !== ".." && !rel.startsWith(`..${path.sep}`) && !path.isAbsolute(rel));
 }
 
-async function realpathOr(p: string): Promise<string> {
+/**
+ * `p` with its symbolic links resolved. The part of `p` that does not exist
+ * yet is kept as it is, so a folder can be compared before it is created.
+ */
+async function resolveLinks(p: string): Promise<string> {
+  const abs = path.resolve(p);
   try {
-    return await fsp.realpath(p);
+    return await fsp.realpath(abs);
   } catch {
-    return path.resolve(p);
+    const parent = path.dirname(abs);
+    return parent === abs ? abs : path.join(await resolveLinks(parent), path.basename(abs));
   }
 }
 
@@ -68,6 +78,36 @@ function where(platform: NodeJS.Platform): string {
   if (platform === "win32") return "LOCALAPPDATA is not set to an absolute path";
   if (platform === "darwin") return "the home folder is not known";
   return "neither XDG_CACHE_HOME nor the home folder is set to an absolute path";
+}
+
+/** The names DiskCache gives to an entry and to an unfinished write. */
+const ENTRY_FILE = /^[0-9a-f]{64}\.json(?:\.\d+\.[0-9a-f]+\.tmp)?$/;
+
+/** An entry is written once, so a file older than this has expired, whatever its kind. */
+const LONGEST_TTL_MS = Math.max(...Object.values(CACHE_TTL_MS));
+
+const DELETE_BATCH = 64;
+
+/**
+ * Deletes the files of expired entries in `dir`. Only regular files that
+ * carry a name DiskCache gives are touched. The age comes from the
+ * modification time, so no entry has to be read.
+ */
+async function deleteExpiredEntries(dir: string): Promise<void> {
+  const oldest = Date.now() - LONGEST_TTL_MS;
+  const files = (await fsp.readdir(dir, { withFileTypes: true })).filter((e) => e.isFile() && ENTRY_FILE.test(e.name));
+  for (let i = 0; i < files.length; i += DELETE_BATCH) {
+    await Promise.all(
+      files.slice(i, i + DELETE_BATCH).map(async ({ name }) => {
+        const file = path.join(dir, name);
+        try {
+          if ((await fsp.lstat(file)).mtimeMs < oldest) await fsp.unlink(file);
+        } catch {
+          // Another run deleted it first or has it open. The next run tries again.
+        }
+      }),
+    );
+  }
 }
 
 /**
@@ -87,18 +127,23 @@ export async function openResultCache(
   const dir = userCacheDir(input);
   if (dir === undefined) return memory(`no user cache folder was found (${where(input.platform)})`);
 
-  const realRoot = await realpathOr(root);
+  const realRoot = await resolveLinks(root);
   const inside = `the user cache folder ${dir} is inside the scanned repository`;
   // Checked before creating anything, so no folder is made inside the repository.
-  if (isInside(realRoot, dir, input.platform)) return memory(inside);
+  if (isInside(realRoot, await resolveLinks(dir), input.platform)) return memory(inside);
   try {
     await fsp.mkdir(dir, { recursive: true, mode: 0o700 });
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
     return memory(`the user cache folder ${dir} could not be created${code !== undefined ? ` (${code})` : ""}`);
   }
-  // Checked again after symbolic links are resolved.
-  const realDir = await realpathOr(dir);
+  // Checked again now that the folder exists: it could have been replaced by a link.
+  const realDir = await resolveLinks(dir);
   if (isInside(realRoot, realDir, input.platform)) return memory(inside);
+  try {
+    await deleteExpiredEntries(realDir);
+  } catch {
+    // The cleanup only saves disk space; a folder that cannot be listed must not stop the run.
+  }
   return new DiskCache(realDir);
 }

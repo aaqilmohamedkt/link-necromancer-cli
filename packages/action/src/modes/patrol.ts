@@ -36,6 +36,7 @@ import {
   revParse,
   runScan,
   schedulerFor,
+  warnUnread,
   writeWorkspaceFile,
 } from "./shared.js";
 
@@ -141,6 +142,7 @@ export async function runPatrolMode(ctx: ActionContext, deps: ModeDeps): Promise
   const result = await runScan(ctx, files, config, built.ports, {
     ...(lock ? { lockReference: createLockReference(lock.lock) } : {}),
     scheduler: built.scheduler,
+    onUnreadFile: warnUnread(runner),
   });
   const { visible } = applyBaseline(result.findings, baseline);
 
