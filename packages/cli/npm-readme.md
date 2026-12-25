@@ -1,4 +1,4 @@
-<!-- scripts/pack-cli.mjs copies this file into the npm package as README.md. Its npx commands work only once the package is on npm. Links must be absolute: npm does not resolve relative ones. -->
+<!-- scripts/pack-cli.mjs copies this file into the npm package as README.md. Links must be absolute: npm does not resolve relative ones. -->
 
 # Link Necromancer
 

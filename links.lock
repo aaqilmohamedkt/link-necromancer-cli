@@ -77,60 +77,116 @@
       "title": "GitHub - lucifer-135/link-necromancer: Links die quietly. Link Necromancer shows what the page said when you linked it, and brings it back. · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 1455,
+        "shingleSize": 5,
+        "sketch": "AG4pwwBZLmYAPlmeAE77lwAelyEAIy/YAG3P9QAl0ZwAASOoAEnMrQANe9YAPIUvAFd5bQBFkiMAIe0JABUJ3AB9LzAAAiiiAB03bwBIQHYAZy5JABXGMAAot+cAYkQXAFTqTAAfKiIANJbEAVUQoAABB84AD7ymAAt87AAbh6EAZYd5ABgLpwAAw5IAD1C+AA30DwAyvY0AKw5nAABN6wAcznkAYsP/ADhncwABcnUABPAUAAC0wwAJjYwAJNb3AAZFAgALsUwAEwY+AB6nHgBdPDEADngXAAWbAQA1u2gABe+AAEZdWQAoHhUAIrcQADzY2wA+G2kACAzJAFG+OQBjs0MAAnF/AEdxAAA141kAOwukADezwQAd43MAGFs6ACXKEQAlR4sAGrfMAI85PwAjIncAXSIaAAHcPAAKf/sAOgPlAAFJsgAP7U8AVcGwABOAEQAPEF0ABU35ACG74wAtgUIAC2h2AAp1fABPeO4AOLfSAAJUQQAIKwIAHxxHAClBUQAzMoMAJrr5ACnCewAbBpQABaZ4AAHTUAAbNoIAAeiJAC1uIwAoXFUAExiXABsuCwAKL5QAKZU7ABgdBAAkd/0AutVtAAnomQAjYZoAggRUAB5fAACM5q0ANMjvAAfpmABCOoIAJTSkAAwISAAo+nwAA36RAELxCgAO4mo="
+      },
       "linkedAt": "2026-12-25T14:24:39.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "GitHub - lucifer-135/link-necromancer-cli: Finds links that were hijacked or now show something else, and brings the original page back. · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli.git": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 1455,
+        "shingleSize": 5,
+        "sketch": "AG4pwwBZLmYAPlmeAE77lwAelyEAIy/YAG3P9QAl0ZwAASOoAEnMrQANe9YAPIUvAFd5bQBFkiMAIe0JABUJ3AB9LzAAAiiiAB03bwBIQHYAZy5JABXGMAAot+cAYkQXAFTqTAAfKiIANJbEAVUQoAABB84AD7ymAAt87AAbh6EAZYd5ABgLpwAAw5IAD1C+AA30DwAyvY0AKw5nAABN6wAcznkAYsP/ADhncwABcnUABPAUAAC0wwAJjYwAJNb3AAZFAgALsUwAEwY+AB6nHgBdPDEADngXAAWbAQA1u2gABe+AAEZdWQAoHhUAIrcQADzY2wA+G2kACAzJAFG+OQBjs0MAAnF/AEdxAAA141kAOwukADezwQAd43MAGFs6ACXKEQAlR4sAGrfMAI85PwAjIncAXSIaAAHcPAAKf/sAOgPlAAFJsgAP7U8AVcGwABOAEQAPEF0ABU35ACG74wAtgUIAC2h2AAp1fABPeO4AOLfSAAJUQQAIKwIAHxxHAClBUQAzMoMAJrr5ACnCewAbBpQABaZ4AAHTUAAbNoIAAeiJAC1uIwAoXFUAExiXABsuCwAKL5QAKZU7ABgdBAAkd/0AutVtAAnomQAjYZoAggRUAB5fAACM5q0ANMjvAAfpmABCOoIAJTSkAAwISAAo+nwAA36RAELxCgAO4mo="
+      },
       "linkedAt": "2026-12-25T14:30:43.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "GitHub - lucifer-135/link-necromancer-cli: Finds links that were hijacked or now show something else, and brings the original page back. · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli/blob/main/packages/cli/README.md": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli/blob/main/packages/cli/README.md",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 1946,
+        "shingleSize": 5,
+        "sketch": "ABmtAwAIbjAACdsNAAmc6QARmTgACINOAAJwtAANVuAAJ+JFABaKKAAUAWUAAOcmAB1RSAAlYUMAHjW6AB88+QA0opwAAWm3ABu5OAAVOH0AI8ExAB4NnwAQH8UABBUXAB5qYgAfKiIASEjwAArfRgA0qOIAD7ymABU7PQABv3QASqzjAGajlwAOdaAAElR6AACFoQB3XY8ACGwoAAZkvQBRxxoALuRAAB6kIQABcnUASl/0AA0UFwAJjYwAV5ufAC/M4gAOvI4ABG/UABVmjQADCqYAFy/+AAq8wQAsx0sASseQAAdGBAART/sAAC/uABGu1AAMvrQARnxIADG/8wA+pIsAAnF/ABwjqwAjD8UAAtsMABloQgAY6OUAEMP0AAhj9gAFFAsAGGPbABM1XwADSuYASG8/AAJ4BAAZYtwACkWeADs/mwAXeC4AHEXrACp3wQATfV8AVGf1ABZ53QACAasACvdtACKe3wAw3mwABkdJABTyagBlb2UAK7G6ACg9FgAWOkgAL9X8AA9XdwAORt0APjdTACB0NgA6QKoAGeegAB45zQAfDTAAK3+aAEkLFgAK8HIAC46XADD8UwAG3U0AFWICAAR5QgAhciEAHdHGAB5fAAAbusQAATS2ACEj+AADuEkAGQcpAAwISAAHN0sAA36RABgSDAAO4mo="
+      },
       "linkedAt": "2026-12-25T14:24:39.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "link-necromancer-cli/packages/cli/README.md at main · lucifer-135/link-necromancer-cli · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli/commits/main": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli/commits/main",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 1085,
+        "shingleSize": 5,
+        "sketch": "ADdPFgAdPxYAjfliAC3AiQAUnN4ATXlZAG1WsQBP3HwAWsIVAHnq7ABAexYADfmYAFLRpwAuNUgAClTgAAHVXwApcxMAKpl3ACiEjABNg+IAtNmNAJZ+YwAW9MQAIbJqAEwcSgAaFPQAAttjAOq4AwBArL0AZVgUAGGr6gA75HcAFd15AIVEYgDQ5E0AbBkkAHkw7QBma5MAJrSEACZouQAS/WYAB7sZAENznQAMev4AToWGAHngvgAPvVwAqpY4ACYfdAAXvMcAA54EABcfaAASDJAAOKHlADJfFAACOEsAH8mbAAiYcwAs0O0ABn/gAF1vAwAO08MAAoVXACQHJAAs/e8AEN9gABeFbwA2SbEAblvMAAimQACUO84AC/yXAHhKiQA6WCEAZkAyAB3BSwAaU5AAJdUIABSkUQAN1wAAHUggAF5+XwA8qH8ADwXcAAJ3DAA0CoEAGYTWAINL4gFSNt4AIjMjABd8MwACyLwAFsOhABMSLAAB5IMBAsCxADzBmgAvXcAADuPEAADiSAAeSooAW+CgAHpPbgAmfqAAIixeAANKnQAi2uUASZN5AAipFQAdI0UAIszdACpglAD2vZcAD/FpACjL7QBbRh4ACFRXADq/sgAD4FoACKRmABH2MABMzXcAW2XXABeIHwB9yFwALY2GADNlKAAxG3M="
+      },
       "linkedAt": "2026-12-25T14:30:44.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "Commits · lucifer-135/link-necromancer-cli · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli/issues": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli/issues",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 549,
+        "shingleSize": 5,
+        "sketch": "ADdPFgAdPxYA/PYnAM/r9wApiwMAoimeAMr/NwBP3HwAb+DjAHnq7AAXewIADfmYAFLRpwCKoK4ADD7SADffegApcxMAHADJAB03bwBNg+IAEVbCATifWACXpxcAxSRLAIna0wAlDoMAd0nMAOP+uAGWRVIAZVgUABle4ABsmJsAFd15APUhLgABapEAF5PFAHkw7QB+eEAAG9G0AAHlzwDUu2AACXGWAGlnKgAUIBYAGaEaAKJf+QCSmnsAuGZLACYfdAAaw70Bi4raABcfaAAzZN4AHPltADJfFABSN/oAH8mbAAiYcwB/rDYABn/gAKJQLABMYAcArl9DACQHJAAixDIAwqMSACO2lQA2SbEAgUwXABCNSAA9qLAAC/yXAIzUfQBU4sAAZkAyAMSG6gBkQYAA+d6MABBOmwB0gggAFnS9AIHy+wB5f/UAVmiEAAJ3DABGN5EBD1/pAINL4gAuuBwAD47PAK4RKQAZkDkBIzBEAYNZxgA2dF8BF/MGAANX8QAKhFQADuPEAEMhTAB85y0BL072AYrBbQAmfqAAP7GOAANKnQAudSgASZN5ABZqcgBYp+UBpBIiAKJSOwGEKWAANOsnAI4sbACp1eYCCF/9AE8sDwBlBtAACKRmAI7uxgBMzXcAAZGoABJXrAB9yFwAxZ8eAH/dTQAQ/m0="
+      },
       "linkedAt": "2026-12-25T14:24:39.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "Issues · lucifer-135/link-necromancer-cli · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli/labels/good%20first%20issue": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli/labels/good%20first%20issue",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 500,
+        "shingleSize": 5,
+        "sketch": "ADdPFgAdPxYBG6G7AM/r9wApiwMAoimeAMr/NwBP3HwAb+DjAHnq7AAXewIADfmYAFLRpwCKoK4ADD7SAGd7CgApcxMAKpl3AB03bwBNg+IAEVbCATifWACSGA8AxSRLAIna0wAlDoMAd0nMAOP+uAEvB70AZVgUABle4ABsmJsAFd15APUhLgBPMFkAF5PFAHkw7QB+eEAAG9G0AAHlzwDeneUACXGWAGlnKgAUIBYAloyGAKJf+QCSmnsAuGZLACYfdAAaw70Bi4raABcfaAAzZN4AHPltADJfFABSN/oAH8mbAAiYcwB/rDYABn/gAKJQLABMYAcArl9DACQHJAAixDIAwqMSACo2rAA2SbEAgUwXABCNSACvDPMAC/yXAIzUfQBU4sAAZkAyAMSG6gBkQYAA+d6MABBOmwDbzJ8AFnS9AAhNFwB5f/UAVmiEAAJ3DABGN5EBD1/pAINL4gDOgnEAD47PAK4RKQBe3GIBIzBEAYNZxgEsVo4BF/MGAANX8QAKhFQADuPEAEMhTAB85y0A9+6OAYrBbQAmfqAAcQ8sAANKnQAOwz4APlquABZqcgAQTzkBpBIiAKJSOwGJ28sANOsnAW42mwCp1eYCCF/9AE8sDwBlBtAACKRmAI7uxgBMzXcAAZGoABJXrAB9yFwAxZ8eAPjtQgBsIlc="
+      },
       "linkedAt": "2026-12-25T14:30:44.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "Issues · lucifer-135/link-necromancer-cli · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer-cli/security": {
-      "finalUrl": null,
-      "fingerprint": null,
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli/security",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 222,
+        "shingleSize": 5,
+        "sketch": "AD6plwGFubsA2SM6AK3/xwAIuvYBAKKKAF7cuQANg78B1tldARYEOgFvukEC0mE0AwLoIgA9JDMAip0RASU9LABCNJQAE/32AMmwxgAI2YoBEMiLAI+FngA3Xf8ACCfuAckTvwA7ROEA9XNLA1fHFwQvvU0AD4N8AQiefQGJlswA2KY0AQqKjABgmXgCIc2QALql7QBER+oAPfyMAWq54gGIDLcANfzWADqz4QCXZyABS/C9ABLC+wHLCFgBaDRQAG/jDAHBqXcADCksABJS7AKprFwBhYEhAaJVxwMTciAAEnw8ALLTvABoIWUBLd8jADoNbgKdIC0AO3mFAdN6oABU06UAcih0AigquwAg3KkABd7RARPFFgHcfb4BTGhqAdH73AIducIBj4gdBAYy1gEsUbAAbMWzALLp8wLEVV0CZqZVASFP5wAbXi4BgpI7AK0ynABxhfEAnN1DASepxAFvbnAAwGcAAwDvbQFJ9kAAj8+iAmqEhACxJcsB3q0wAMLVfwNASjwAFutsANKqaAAQUaUAAQLrAEuasAB4lOkARZV1AEHuKQE02+QAPg2DAKu5PgA+vqEAHKGbAZuNUAB+9HcAW2pHAMU3nAAS8SkAIV2hAVOgNARdxa4Ak83VAhd4VgC3jzwB553bAZI64gDW7o8C+qhaALVgzgBjeXs="
+      },
       "linkedAt": "2026-12-25T14:30:43.000Z",
-      "recordedAt": null,
+      "recordedAt": "2026-12-25",
       "snapshot": null,
-      "title": null
+      "title": "Overview · lucifer-135/link-necromancer-cli · GitHub"
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli/tree/256f8a97c9574d4611a8e968e285a5e162440807": {
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer-cli/tree/256f8a97c9574d4611a8e968e285a5e162440807",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 1455,
+        "shingleSize": 5,
+        "sketch": "AG4pwwBZLmYAPlmeAE77lwAelyEAIy/YAG3P9QAl0ZwAASOoAEnMrQANe9YAPIUvAFd5bQBFkiMAIe0JABUJ3AB9LzAAAiiiAB03bwBIQHYAZy5JABXGMAAot+cAYkQXAFTqTAAfKiIANJbEAVUQoAABB84AD7ymAAt87AAbh6EAZYd5ABgLpwAAw5IAD1C+AA30DwAyvY0AKw5nAABN6wAcznkAYsP/ADhncwABcnUABPAUAAC0wwAJjYwAJNb3AAZFAgALsUwAEwY+AB6nHgBdPDEADngXAAWbAQA1u2gABe+AAEZdWQAoHhUAIrcQADzY2wA+G2kACAzJAFG+OQBjs0MAAnF/AEdxAAA141kAOwukADezwQAd43MAGFs6ACXKEQAlR4sAGrfMAI85PwAjIncAXSIaAAHcPAAKf/sAOgPlAAFJsgAP7U8AVcGwABOAEQAPEF0ABU35ACG74wAtgUIAC2h2AAp1fABPeO4AOLfSAAJUQQAIKwIAHxxHAClBUQAzMoMAJrr5ACnCewAbBpQABaZ4AAHTUAAbNoIAAeiJAC1uIwAoXFUAExiXABsuCwAKL5QAKZU7ABgdBAAkd/0AutVtAAnomQAjYZoAggRUAB5fAACM5q0ANMjvAAfpmABCOoIAJTSkAAwISAAo+nwAA36RAELxCgAO4mo="
+      },
+      "linkedAt": null,
+      "recordedAt": "2026-12-25",
+      "snapshot": null,
+      "title": "GitHub - lucifer-135/link-necromancer-cli at 256f8a97c9574d4611a8e968e285a5e162440807 · GitHub"
     },
     "https://github.com/lucifer-135/link-necromancer/releases/tag/v1": {
       "finalUrl": "https://github.com/lucifer-135/link-necromancer/releases/tag/v1",

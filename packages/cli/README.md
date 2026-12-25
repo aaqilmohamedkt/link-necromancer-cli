@@ -20,13 +20,13 @@ Each finding carries a reason code, a confidence score and its evidence. Links t
 
 ## How to try it
 
-You need Node 24. Run this in the folder you want to check; it downloads the v1 release and installs nothing else:
+You need Node 24. Run this in the folder you want to check:
 
 ```sh
-npx --yes https://github.com/lucifer-135/link-necromancer/releases/download/v1/link-necromancer-cli-1.0.0.tgz scan
+npx link-necromancer scan
 ```
 
-The rest of this page writes the command as `necro`. To build it from source instead, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
+To install the `necro` command, run `npm install --global link-necromancer`. The rest of this page writes the command as `necro`. To build it from source instead, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## How it works
 
