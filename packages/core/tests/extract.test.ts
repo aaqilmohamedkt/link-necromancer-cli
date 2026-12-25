@@ -575,6 +575,9 @@ describe("extractUrls reStructuredText", () => {
   ])("extracts %s as a bare-url", async (text, url) => {
     const { occs } = await md(`${text}\n`, "doc.rst");
     expect(occs.map((o) => [o.rawUrl, o.kind])).toEqual([[url, "bare-url"]]);
+  });
+});
+
 describe("a file that is nested too deeply for its parser", () => {
   const depth = 10_000;
   const link = "https://acme.dev/hidden";
@@ -606,4 +609,5 @@ describe("an image inside a link", () => {
     const { occs } = await md("![build](https://ci.acme.dev/b.svg)\n");
     expect(occs[0]!.insideLink).toBeUndefined();
   });
+});
 });
