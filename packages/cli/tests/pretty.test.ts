@@ -550,5 +550,7 @@ describe("formatPretty NOT CHECKED", () => {
     expect(lineOf(text, "https://challenge.example.org/")).toBeLessThan(
       lineOf(text, "NOT CHECKED"),
     );
+    expect(text).toContain("none; this link was not checked");
+    expect(text).not.toContain("none; check again later or by hand");
   });
 });
