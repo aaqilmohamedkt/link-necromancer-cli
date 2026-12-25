@@ -104207,7 +104207,7 @@ function createGitBlameProvider(git) {
     const root2 = await shallow ? [] : ["--root"];
     await limit.acquire();
     try {
-      const r = await git.run(["blame", "--porcelain", "--no-textconv", ...root2, "--end-of-options", "--", file]);
+      const r = await git.run(["blame", "--porcelain", "--no-textconv", ...root2, "--", `./${file}`]);
       return r.code === 0 ? parseBlamePorcelain(r.stdout) : /* @__PURE__ */ new Map();
     } catch {
       return /* @__PURE__ */ new Map();

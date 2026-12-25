@@ -119,13 +119,13 @@ describe("createGitBlameProvider", () => {
     expect(l3).toEqual(new Date(1_700_000_000_000));
     expect(again).toEqual(l1);
     expect(await blame.getLinkedAt("-n.md", 99)).toBeNull();
-    expect(git.calls).toEqual([["blame", "--porcelain", "--no-textconv", "--root", "--end-of-options", "--", "-n.md"]]);
+    expect(git.calls).toEqual([["blame", "--porcelain", "--no-textconv", "--root", "--", "./-n.md"]]);
   });
 
   it("omits --root in a shallow repository so the history cut stays a boundary", async () => {
     const git = fakeGit(async () => ok(PORCELAIN), true);
     await createGitBlameProvider(git).getLinkedAt("a.md", 1);
-    expect(git.calls).toEqual([["blame", "--porcelain", "--no-textconv", "--end-of-options", "--", "a.md"]]);
+    expect(git.calls).toEqual([["blame", "--porcelain", "--no-textconv", "--", "./a.md"]]);
   });
 
   it("runs at most 4 blame processes at once", async () => {
@@ -217,6 +217,16 @@ describe.skipIf(!hasGit())("createGitBlameProvider against real repositories", {
     expect(await blame.getLinkedAt("-n.md", 2)).toEqual(new Date("2023-06-01T00:00:00Z"));
     expect(await blame.getLinkedAt("-n.md", 3)).toBeNull();
     expect(await blame.getLinkedAt("untracked.md", 1)).toBeNull();
+  });
+
+  it("dates lines when git runs in a subdirectory of the repository", async () => {
+    const origin = await makeOrigin();
+    await fsp.mkdir(join(origin, "docs"));
+    await fsp.writeFile(join(origin, "docs", "-n.md"), "docs line\n");
+    sh(origin, ["add", "-A"]);
+    sh(origin, ["commit", "-q", "-m", "three"], { GIT_AUTHOR_DATE: "2024-02-01T00:00:00Z" });
+    const blame = createGitBlameProvider(createGit(join(origin, "docs"), { env }));
+    expect(await blame.getLinkedAt("-n.md", 1)).toEqual(new Date("2024-02-01T00:00:00Z"));
   });
 
   it("returns null for boundary lines in a shallow clone", async () => {

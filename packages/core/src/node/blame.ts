@@ -70,11 +70,12 @@ function isSafeRelative(file: string): boolean {
 }
 
 /**
- * One `git blame --porcelain --no-textconv [--root] --end-of-options -- <file>` per file, memoised,
+ * One `git blame --porcelain --no-textconv [--root] -- ./<file>` per file, memoised,
  * with at most BLAME_CONCURRENCY running at once. `file` is a POSIX path
- * relative to `git.cwd`; it always comes after `--`. `--end-of-options` is
- * required too: without it git blame misreads a path such as `-n.md` after
- * `--` as a revision.
+ * relative to `git.cwd`; it always comes after `--`. The `./` is required
+ * too: without it git blame misreads a path such as `-n.md` after `--` as a
+ * revision. `--end-of-options` is no substitute: git 2.43.0 then fails for
+ * every path.
  */
 export function createGitBlameProvider(git: Git): BlameProvider {
   const limit = new Semaphore(BLAME_CONCURRENCY);
@@ -96,7 +97,7 @@ export function createGitBlameProvider(git: Git): BlameProvider {
     const root = (await shallow) ? [] : ["--root"];
     await limit.acquire();
     try {
-      const r = await git.run(["blame", "--porcelain", "--no-textconv", ...root, "--end-of-options", "--", file]);
+      const r = await git.run(["blame", "--porcelain", "--no-textconv", ...root, "--", `./${file}`]);
       return r.code === 0 ? parseBlamePorcelain(r.stdout) : new Map();
     } catch {
       return new Map();
