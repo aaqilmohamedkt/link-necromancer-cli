@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format is based on [Kee
 
 ## [Unreleased]
 
+## 1.0.2 - 2026-12-25
+
 ### Added
 
 - A code of conduct, and a page that explains each verdict and reason code.
