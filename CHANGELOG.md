@@ -4,6 +4,10 @@ All notable changes to this project are listed here. The format is based on [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The npm page and the README show a sample report, a table of commands or tools, and a short GitHub Action workflow.
+
 ## [1.0.2] - 2026-12-25
 
 ### Added
