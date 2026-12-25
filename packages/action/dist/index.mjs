@@ -104291,7 +104291,7 @@ function applyBaseline(findings, fps) {
 // ../core/src/node/config-file.ts
 var MAX_CONFIG_BYTES = 64 * 1024;
 var DEFAULT_INCLUDE = Object.freeze([
-  "**/*.{md,mdx,html,htm}",
+  "**/*.{md,markdown,mdx,html,htm}",
   "**/package.json",
   // Workflow files hold `uses:` lines, which run code (unbreakable-links R7.1).
   ".github/workflows/*.{yml,yaml}"
