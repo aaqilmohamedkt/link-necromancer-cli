@@ -529,3 +529,15 @@ describe("blame and file paths", () => {
     expect(toPosixPath("a.md")).toBe("a.md");
   });
 });
+
+describe("extractUrls reStructuredText", () => {
+  it.each([
+    ["`inline <https://inline.example.org/>`_", "https://inline.example.org/"],
+    [".. _target: https://target.example.org/", "https://target.example.org/"],
+    [".. image:: https://img.example.org/x.png", "https://img.example.org/x.png"],
+    [".. figure:: https://fig.example.org/x.png", "https://fig.example.org/x.png"],
+  ])("extracts %s as a bare-url", async (text, url) => {
+    const occs = await md(`${text}\n`, "doc.rst");
+    expect(occs.map((o) => [o.rawUrl, o.kind])).toEqual([[url, "bare-url"]]);
+  });
+});
