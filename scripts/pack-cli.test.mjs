@@ -35,8 +35,8 @@ function npx(args, options) {
   return spawnSync("npx", args, { ...options, encoding: "utf8" });
 }
 
-/** Reads one file from a .tgz without a tar dependency. */
-function readFromTarball(tarball, name) {
+/** The files of a .tgz as [name, content], read without a tar dependency. */
+function* tarballEntries(tarball) {
   const tar = gunzipSync(fs.readFileSync(tarball));
   let offset = 0;
   while (offset + 512 <= tar.length) {
@@ -47,10 +47,21 @@ function readFromTarball(tarball, name) {
     const entry = prefix ? `${prefix}/${field(0, 100)}` : field(0, 100);
     const size = Number.parseInt(field(124, 12).trim() || "0", 8);
     const start = offset + 512;
-    if (entry === name) return tar.subarray(start, start + size).toString("utf8");
+    yield [entry, tar.subarray(start, start + size)];
     offset = start + Math.ceil(size / 512) * 512;
   }
+}
+
+/** The text of one file in a .tgz, or null when the file is not there. */
+function readFromTarball(tarball, name) {
+  for (const [entry, content] of tarballEntries(tarball)) {
+    if (entry === name) return content.toString("utf8");
+  }
   return null;
+}
+
+function listTarball(tarball) {
+  return [...tarballEntries(tarball)].map(([entry]) => entry);
 }
 
 let tarball;
@@ -62,7 +73,7 @@ beforeAll(() => {
   packOutput = `${result.stdout}${result.stderr}`;
   expect(result.status, packOutput).toBe(0);
   const version = JSON.parse(fs.readFileSync(path.join(ROOT, "packages/cli/package.json"), "utf8")).version;
-  tarball = path.join(ROOT, "dist", `link-necromancer-cli-${version}.tgz`);
+  tarball = path.join(ROOT, "dist", `link-necromancer-${version}.tgz`);
 }, 300_000);
 
 afterAll(() => {
@@ -82,8 +93,65 @@ describe("pack:cli", () => {
     expect(manifest).not.toHaveProperty("devDependencies");
     expect(manifest).not.toHaveProperty("scripts");
     expect(text).not.toContain("workspace:");
-    expect(Object.keys(manifest).sort()).toEqual(["bin", "engines", "name", "type", "version"]);
+    expect(Object.keys(manifest).sort()).toEqual([
+      "author",
+      "bin",
+      "bugs",
+      "description",
+      "engines",
+      "homepage",
+      "keywords",
+      "license",
+      "name",
+      "repository",
+      "type",
+      "version",
+    ]);
     expect(readFromTarball(tarball, `package/${manifest.bin.necro.replace(/^\.\//, "")}`)).not.toBeNull();
+  });
+
+  it("names the npm package link-necromancer and gives it one command, necro, so npx can run it by package name", () => {
+    const manifest = JSON.parse(readFromTarball(tarball, "package/package.json") ?? "{}");
+    expect(manifest.name).toBe("link-necromancer");
+    // npx runs the only bin entry of a package, whatever the entry is called.
+    expect(Object.keys(manifest.bin)).toEqual(["necro"]);
+  });
+
+  it("ships the metadata that npm shows on the package page", () => {
+    const manifest = JSON.parse(readFromTarball(tarball, "package/package.json") ?? "{}");
+    const repo = "https://github.com/lucifer-135/link-necromancer-cli";
+    expect(manifest.description).toMatch(/\S/);
+    expect(manifest.license).toBe("Apache-2.0");
+    expect(manifest.repository).toEqual({ type: "git", url: `git+${repo}.git`, directory: "packages/cli" });
+    expect(manifest.homepage).toBe(`${repo}#readme`);
+    expect(manifest.bugs).toEqual({ url: `${repo}/issues` });
+    expect(manifest.keywords.length).toBeGreaterThan(0);
+    // The author field is public on npm, so it must not carry an email address.
+    expect(JSON.stringify(manifest.author)).toMatch(/\S/);
+    expect(JSON.stringify(manifest)).not.toContain("@");
+  });
+
+  it("ships only the bundle, the manifest, the README and the licences", () => {
+    expect(listTarball(tarball).sort()).toEqual([
+      "package/LICENSE",
+      "package/README.md",
+      "package/THIRD_PARTY_LICENSES.txt",
+      "package/bin.js",
+      "package/package.json",
+    ]);
+  });
+
+  it("ships a README for npm users whose links all work outside the repository", () => {
+    const readme = readFromTarball(tarball, "package/README.md") ?? "";
+    for (const command of ["npx link-necromancer scan", "npx link-necromancer check", "npx link-necromancer fix"]) {
+      expect(readme).toContain(command);
+    }
+    for (const code of ["`0`", "`1`", "`2`"]) expect(readme).toContain(code);
+    const targets = [...readme.matchAll(/\]\(([^)\s]+)/g)].map((m) => m[1]);
+    expect(targets.length).toBeGreaterThan(0);
+    // npm does not resolve relative links against packages/cli.
+    expect(targets.filter((target) => !target.startsWith("https://"))).toEqual([]);
+    expect(readme).not.toMatch(/<(?:img|a)\b/i);
   });
 
   it("runs with npx from an empty folder outside the repository, offline", () => {

@@ -1,12 +1,13 @@
 #!/usr/bin/env node
-// Builds the CLI release tarball dist/link-necromancer-cli-<version>.tgz.
+// Builds the npm package of the CLI, dist/link-necromancer-<version>.tgz.
 //
 // 1. esbuild bundles packages/cli/src/bin.ts with core (from source) and every
 //    library into one ES module. esbuild is a dev dependency of the Action
 //    only, so this script re-runs itself through
 //    `pnpm --filter @link-necromancer/action exec` and loads esbuild from there.
-// 2. A generated package.json holds only name, version, type, bin and engines:
-//    no dependencies, no scripts.
+// 2. A generated package.json holds the version of packages/cli and the metadata
+//    that npm shows: no dependencies, no scripts. packages/cli/npm-readme.md
+//    becomes the README.
 // 3. `pnpm pack` makes the tarball. Nothing is uploaded.
 
 import { spawnSync } from "node:child_process";
@@ -22,6 +23,10 @@ const CORE_SRC = path.join(ROOT, "packages", "core", "src");
 const DIST = path.join(ROOT, "dist");
 const STAGE = path.join(DIST, "cli-package");
 const BIN_FILE = "bin.js";
+/** Unscoped, unlike the private workspace package @link-necromancer/cli. */
+const PACKAGE_NAME = "link-necromancer";
+const REPOSITORY_URL = "https://github.com/lucifer-135/link-necromancer-cli";
+const NPM_README = path.join(CLI_DIR, "npm-readme.md");
 const NODE_TARGET = "node24";
 
 const CORE_ENTRIES = {
@@ -135,8 +140,8 @@ async function main() {
   }
 
   const cli = JSON.parse(readFileSync(path.join(CLI_DIR, "package.json"), "utf8"));
-  if (typeof cli.name !== "string" || typeof cli.version !== "string") fail("packages/cli/package.json has no name or version");
-  const tarballName = `${cli.name.replace(/^@/, "").replace("/", "-")}-${cli.version}.tgz`;
+  if (typeof cli.version !== "string") fail("packages/cli/package.json has no version");
+  const tarballName = `${PACKAGE_NAME}-${cli.version}.tgz`;
 
   rmSync(STAGE, { recursive: true, force: true });
   rmSync(path.join(DIST, tarballName), { force: true });
@@ -146,13 +151,21 @@ async function main() {
   if (!existsSync(path.join(STAGE, BIN_FILE))) fail("esbuild wrote no bundle");
 
   const manifest = {
-    name: cli.name,
+    name: PACKAGE_NAME,
     version: cli.version,
+    description: "Finds links in your docs that were hijacked or now show something else, and offers an archived copy as the fix.",
+    keywords: ["links", "link-checker", "link-rot", "markdown", "documentation", "wayback-machine", "security", "cli"],
+    homepage: `${REPOSITORY_URL}#readme`,
+    bugs: { url: `${REPOSITORY_URL}/issues` },
+    repository: { type: "git", url: `git+${REPOSITORY_URL}.git`, directory: "packages/cli" },
+    license: "Apache-2.0",
+    author: "Shivansh Gautam (https://github.com/lucifer-135)",
     type: "module",
     bin: { necro: `./${BIN_FILE}` },
     engines: { node: ">=24" },
   };
   writeFileSync(path.join(STAGE, "package.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  cpSync(NPM_README, path.join(STAGE, "README.md"));
   if (existsSync(path.join(ROOT, "LICENSE"))) cpSync(path.join(ROOT, "LICENSE"), path.join(STAGE, "LICENSE"));
 
   pnpm(["pack", "--pack-destination", DIST], STAGE);
