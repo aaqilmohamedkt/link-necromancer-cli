@@ -43299,7 +43299,8 @@ function planFor(occ, fix2, style, content3) {
       const attrs = robustLinksAttributes(occ.rawUrl, fix2.url);
       if (attrs) return robustLinksPlan(occ, occ.openTagEnd, fix2.url, attrs);
     }
-    const annotatable = style === "annotate" && MARKDOWN_KINDS.has(occ.kind) && markdownShape(content3, occ.nodeRange) !== "definition";
+    const annotatable = style === "annotate" && MARKDOWN_KINDS.has(occ.kind) && // The annotation is a link, and a link inside a link breaks the outer one.
+    occ.insideLink !== true && markdownShape(content3, occ.nodeRange) !== "definition";
     if (annotatable) return annotatePlan(occ, fix2.url);
   }
   return replacePlan(occ, fix2.url);
@@ -74577,7 +74578,7 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
   const tree = parseTree(body, mdx);
   const hits = [];
   const excluded = [];
-  const push3 = (node2, span, dest, kind, linkText, parsedUrl = node2.url ?? "") => {
+  const push3 = (node2, span, dest, kind, linkText, parsedUrl = node2.url ?? "", insideLink = false) => {
     const url = parsedUrl;
     const where = dest && dest.end > dest.start ? dest : literalFallback(body, url, span);
     if (!where || url === "") return;
@@ -74589,10 +74590,11 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
       nodeStart: span.start,
       nodeEnd: span.end,
       kind,
-      linkText
+      linkText,
+      ...insideLink ? { insideLink } : {}
     });
   };
-  const visit3 = (node2) => {
+  const visit3 = (node2, insideLink) => {
     const span = spanOf(node2);
     if (span && EXCLUDED_TYPES.has(node2.type)) excluded.push(span);
     if (span && node2.type === "link") {
@@ -74614,7 +74616,7 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
     } else if (span && node2.type === "image") {
       const close = body.charAt(span.start) === "!" ? findCloseBracket(body, span.start + 1, span.end) : -1;
       const dest = close !== -1 && body.charAt(close + 1) === "(" ? parseDestination(body, close + 2, span.end) : void 0;
-      push3(node2, span, dest, "image", node2.alt ?? "");
+      push3(node2, span, dest, "image", node2.alt ?? "", node2.url ?? "", insideLink);
     } else if (span && node2.type === "definition") {
       const close = findCloseBracket(body, span.start, span.end);
       const dest = close !== -1 && body.charAt(close + 1) === ":" ? parseDestination(body, close + 2, span.end) : void 0;
@@ -74628,9 +74630,10 @@ function extractMarkdown(body, offset2 = 0, mdx = false) {
     } else if (span && node2.type === "inlineCode") {
       hits.push(...inlineCodeHits(body, span));
     }
-    for (const child of node2.children ?? []) visit3(child);
+    const childInsideLink = insideLink || node2.type === "link" || node2.type === "linkReference";
+    for (const child of node2.children ?? []) visit3(child, childInsideLink);
   };
-  visit3(tree);
+  visit3(tree, false);
   hits.push(...extractBareUrls(body, excluded));
   hits.sort((a, b) => a.urlStart - b.urlStart);
   return hits.map((h) => ({
@@ -74879,6 +74882,13 @@ function looksBinary(content3) {
   return content3.subarray(0, 8e3).includes(0);
 }
 function runHandler(type, src) {
+  try {
+    return parseWithHandler(type, src);
+  } catch {
+    return extractBareUrls(src.text);
+  }
+}
+function parseWithHandler(type, src) {
   const body = src.body;
   const off = src.bomLength;
   switch (type) {
@@ -74889,11 +74899,7 @@ function runHandler(type, src) {
     case "html":
       return extractHtml(body, off, false);
     case "package-json":
-      try {
-        return extractPackageJson(body, off);
-      } catch {
-        return extractBareUrls(src.text);
-      }
+      return extractPackageJson(body, off);
     case "workflow":
       return [...extractBareUrls(src.text), ...workflowHits(src.text)].sort((a, b) => a.urlStart - b.urlStart);
     case "text":
@@ -74980,6 +74986,7 @@ async function extractUrlsWithSkipped(content3, filePath, blame, config) {
         linkedAt
       };
       if (openTagEnd !== void 0) occurrence.openTagEnd = openTagEnd;
+      if (h.insideLink === true) occurrence.insideLink = true;
       if (h.execution !== void 0) occurrence.execution = h.execution;
       const skip = canonicalUrl === void 0 || isIgnored(canonicalUrl);
       return { occurrence, skip };
@@ -75070,8 +75077,11 @@ var WaybackSlot = class {
    * On `RateLimitedError`, releases the permit, waits out the exponential
    * backoff sleep (outside the permit), then retries. Non-`RateLimitedError`
    * errors propagate immediately without retry.
+   *
+   * `gate` is a second semaphore held only while `fn` runs, so neither the
+   * wait for the slot nor the gap takes one of its permits.
    */
-  async run(fn) {
+  async run(fn, gate) {
     let backoffMs = INITIAL_BACKOFF_MS;
     while (true) {
       await this.semaphore.acquire();
@@ -75079,12 +75089,17 @@ var WaybackSlot = class {
       if (elapsed < MIN_GAP_MS) {
         await sleep(MIN_GAP_MS - elapsed);
       }
+      await gate?.acquire();
       this.lastRequestAt = Date.now();
       let result;
       let rateLimited = false;
       let rateLimitRetryAfterMs = 0;
       try {
-        result = await fn();
+        try {
+          result = await fn();
+        } finally {
+          gate?.release();
+        }
       } catch (err) {
         this.semaphore.release();
         if (err instanceof RateLimitedError) {
@@ -75134,24 +75149,19 @@ var Scheduler = class {
    */
   async run(host, fn) {
     if (host === WAYBACK_HOST) {
-      await this.globalSemaphore.acquire();
-      try {
-        return await getWaybackSlot().run(fn);
-      } finally {
-        this.globalSemaphore.release();
-      }
+      return getWaybackSlot().run(fn, this.globalSemaphore);
     }
     const hostSemaphore = this.getOrCreateHostSemaphore(host);
-    await this.globalSemaphore.acquire();
+    await hostSemaphore.acquire();
     try {
-      await hostSemaphore.acquire();
+      await this.globalSemaphore.acquire();
       try {
         return await fn();
       } finally {
-        hostSemaphore.release();
+        this.globalSemaphore.release();
       }
     } finally {
-      this.globalSemaphore.release();
+      hostSemaphore.release();
     }
   }
   getOrCreateHostSemaphore(host) {
@@ -96813,7 +96823,11 @@ async function scan(files, config, ports, runtime = {}, lineFilter) {
     try {
       const content3 = await read(abs);
       return await extractUrlsWithSkipped(content3, rel, ports.blame, resolved);
-    } catch {
+    } catch (err) {
+      try {
+        runtime.onUnreadFile?.(rel, err);
+      } catch {
+      }
       return void 0;
     }
   });
@@ -103417,41 +103431,31 @@ async function changedLines(git, baseSha, head, opts = {}) {
   const paths = opts.paths ?? [];
   for (const p of paths) checkPathInput(p);
   const runOpts = opts.signal ? { signal: opts.signal } : {};
-  const diff = await git.run(
-    [
-      "diff",
-      "--no-color",
-      "--no-ext-diff",
-      "--no-textconv",
-      "-U0",
-      "-M",
-      "--relative",
-      "--src-prefix=a/",
-      "--dst-prefix=b/",
-      "--end-of-options",
-      baseSha,
-      ...head === "worktree" ? [] : [head],
-      "--",
-      ...paths
-    ],
-    runOpts
-  );
+  const common = ["diff", "--no-color", "--no-ext-diff", "--no-textconv", "--relative"];
+  const range = ["--end-of-options", baseSha, ...head === "worktree" ? [] : [head], "--", ...paths];
+  const diff = await git.run([...common, "-U0", "-M", "--src-prefix=a/", "--dst-prefix=b/", ...range], runOpts);
   if (diff.code !== 0) throw gitFailed("git diff", diff.stderr);
   const keys2 = toLineFilter(parseUnifiedDiff(diff.stdout));
+  const addEveryLine = async (rel) => {
+    let abs;
+    try {
+      abs = await resolveInside(git.cwd, rel);
+      if (!(await fs3.promises.lstat(abs)).isFile()) return;
+    } catch {
+      return;
+    }
+    const n = await countLines(abs);
+    for (let i2 = 1; i2 <= n; i2++) keys2.add(`${rel}:${i2}`);
+  };
+  const stat = await git.run([...common, "--numstat", "-z", "--no-renames", ...range], runOpts);
+  if (stat.code !== 0) throw gitFailed("git diff --numstat", stat.stderr);
+  for (const entry2 of splitZ(stat.stdout)) {
+    if (entry2.startsWith("-	-	")) await addEveryLine(entry2.slice(4));
+  }
   if (head === "worktree") {
     const ls = await git.run(["ls-files", "-z", "--others", "--exclude-standard", "--", ...paths], runOpts);
     if (ls.code !== 0) throw gitFailed("git ls-files", ls.stderr);
-    for (const rel of splitZ(ls.stdout)) {
-      let abs;
-      try {
-        abs = await resolveInside(git.cwd, rel);
-        if (!(await fs3.promises.lstat(abs)).isFile()) continue;
-      } catch {
-        continue;
-      }
-      const n = await countLines(abs);
-      for (let i2 = 1; i2 <= n; i2++) keys2.add(`${rel}:${i2}`);
-    }
+    for (const rel of splitZ(ls.stdout)) await addEveryLine(rel);
   }
   return keys2;
 }
@@ -104340,6 +104344,9 @@ function buildPorts(ctx, git, config, opts = {}) {
   const ports = create3({ githubToken: ctx.token, githubBaseUrl: ctx.apiUrl, git, scheduler });
   return { ports, scheduler };
 }
+function warnUnread(runner) {
+  return (file, error) => runner.warning(`Skipped ${file}: ${error instanceof Error ? error.message : String(error)}`);
+}
 async function runScan(ctx, files, config, ports, opts) {
   const root2 = path6.resolve(ctx.workspace);
   return scan(
@@ -104351,9 +104358,10 @@ async function runScan(ctx, files, config, ports, opts) {
       cache: opts.cache ?? new InMemoryCache(),
       ...opts.scheduler ? { scheduler: opts.scheduler } : {},
       ...opts.lockReference ? { lockReference: opts.lockReference } : {},
+      ...opts.onUnreadFile ? { onUnreadFile: opts.onUnreadFile } : {},
       async readFile(abs) {
         const r = await readContained(root2, path6.relative(root2, abs), { maxBytes: MAX_FILE_BYTES });
-        if (r.status !== "ok") throw new RepoError(`skipped (${r.reason})`, "INVALID_PATH");
+        if (r.status !== "ok") throw new RepoError(r.reason, "INVALID_PATH");
         return r.content;
       }
     },
@@ -104536,7 +104544,8 @@ async function runPatrolMode(ctx, deps) {
   const built = deps.ports ? { ports: deps.ports, scheduler: schedulerFor2(config) } : buildPorts(ctx, git, config);
   const result = await runScan(ctx, files, config, built.ports, {
     ...lock ? { lockReference: createLockReference(lock.lock) } : {},
-    scheduler: built.scheduler
+    scheduler: built.scheduler,
+    onUnreadFile: warnUnread(runner)
   });
   const { visible } = applyBaseline(result.findings, baseline);
   const cache2 = createResurrectCache();
@@ -104759,7 +104768,8 @@ async function runPrMode(ctx, deps) {
   const result = files.length > 0 ? await runScan(ctx, files, config, built.ports, {
     lineFilter: filter2,
     ...baseLock !== null ? { lockReference: createLockReference(baseLock) } : {},
-    scheduler: built.scheduler
+    scheduler: built.scheduler,
+    onUnreadFile: warnUnread(runner)
   }) : { findings: [], skippedSeanceCount: 0, durationMs: 0 };
   const baselined = applyBaseline(result.findings, baseline);
   const { hiddenOccurrences } = baselined;

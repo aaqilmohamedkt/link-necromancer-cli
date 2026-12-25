@@ -340,6 +340,25 @@ describe.skipIf(!hasGit())("changedLines against a real repository with hostile 
     expect(new Set(await changedLines(git, base, "worktree"))).toEqual(new Set(["x.md:2", "new.md:1"]));
   });
 
+  it("counts every line of a file that git treats as binary, between commits and in the working tree", async () => {
+    const base = sh(["rev-parse", "HEAD"]);
+    await fsp.writeFile(join(repo, ".gitattributes"), "marked.md binary\n");
+    await fsp.writeFile(join(repo, "marked.md"), "one\ntwo\n");
+    await fsp.writeFile(join(repo, "with-nul.md"), "a\0b\n");
+    sh(["add", "-A"]);
+    sh(["commit", "-q", "-m", "binary"]);
+    const head = sh(["rev-parse", "HEAD"]);
+    const git = createGit(repo, { env });
+    const expected = [".gitattributes:1", "marked.md:1", "marked.md:2", "with-nul.md:1"];
+    expect([...(await changedLines(git, base, head))].sort()).toEqual(expected);
+    expect([...(await changedLines(git, base, "worktree"))].sort()).toEqual(expected);
+
+    // A deleted file has no lines, and an unchanged one is not listed.
+    sh(["rm", "-q", "marked.md"]);
+    sh(["commit", "-q", "-m", "delete"]);
+    expect([...(await changedLines(git, head, sh(["rev-parse", "HEAD"])))]).toEqual([]);
+  });
+
   it("compares two commits without untracked files", async () => {
     const base = sh(["rev-parse", "HEAD"]);
     await fsp.writeFile(join(repo, "-n.md"), "zero\none\ntwo\n");

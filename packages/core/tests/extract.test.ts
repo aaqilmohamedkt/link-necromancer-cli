@@ -564,3 +564,36 @@ describe("blame and file paths", () => {
     expect(toPosixPath("a.md")).toBe("a.md");
   });
 });
+
+describe("a file that is nested too deeply for its parser", () => {
+  const depth = 10_000;
+  const link = "https://acme.dev/hidden";
+
+  it.each([
+    ["quotes.md", `${">".repeat(depth)} x\n\n[hidden](${link})\n`],
+    ["quotes.mdx", `${">".repeat(depth)} x\n\n[hidden](${link})\n`],
+    ["deep.html", `${"<b>".repeat(depth)}x${"</b>".repeat(depth)}<a href="${link}">hidden</a>\n`],
+  ])("still gives the links of %s, as bare addresses", async (file, text) => {
+    const { occs } = await md(text, file);
+    expect(occs.map((o) => [o.canonicalUrl, o.kind])).toEqual([[link, "bare-url"]]);
+  });
+});
+
+describe("an image inside a link", () => {
+  it.each([
+    ["an inline link", "[![build](https://ci.acme.dev/b.svg)](https://ci.acme.dev/)\n"],
+    ["a reference link", "[![build](https://ci.acme.dev/b.svg)][ci]\n\n[ci]: https://ci.acme.dev/\n"],
+    ["emphasis in a link", "[**![build](https://ci.acme.dev/b.svg)**](https://ci.acme.dev/)\n"],
+  ])("is marked in %s", async (_name, text) => {
+    const { occs } = await md(text);
+    expect(occs.map((o) => [o.canonicalUrl, o.insideLink])).toEqual([
+      ["https://ci.acme.dev/b.svg", true],
+      ["https://ci.acme.dev/", undefined],
+    ]);
+  });
+
+  it("is not marked outside a link", async () => {
+    const { occs } = await md("![build](https://ci.acme.dev/b.svg)\n");
+    expect(occs[0]!.insideLink).toBeUndefined();
+  });
+});

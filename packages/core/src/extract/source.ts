@@ -21,6 +21,8 @@ export interface RawHit {
   nodeEnd: number;
   /** Character index of the `>` that closes an `<a>` or `<area>` opening tag. */
   openTagEnd?: number;
+  /** Set for a Markdown image inside a link, such as a badge. */
+  insideLink?: true;
   kind: OccurrenceKind;
   linkText: string;
   /** Set when people execute or install what the URL points at. */

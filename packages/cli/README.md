@@ -30,7 +30,7 @@ To install the `necro` command, run `npm install --global link-necromancer`. The
 
 ## How it works
 
-`necro` selects files, extracts the links, checks each unique URL once, and prints a report. Inside a git work tree it lists files with `git ls-files --cached --others --exclude-standard`, so `.gitignore` applies; outside one it walks the folder and never enters `.git`, `node_modules` or `.necromancer`. It reads only regular files inside the current folder, never follows a symbolic link, and skips binary files and files larger than 1 MiB.
+`necro` selects files, extracts the links, checks each unique URL once, and prints a report. Inside a git work tree it lists files with `git ls-files --cached --others --exclude-standard`, so `.gitignore` applies; outside one it walks the folder and never enters `.git`, `node_modules` or `.necromancer`. It reads only regular files inside the current folder, never follows a symbolic link, and skips binary files and files larger than 1 MiB. It names each selected file that it skips on stderr. A file that its parser cannot read, for example because of extreme nesting, is searched for plain URLs.
 
 Every request goes through an SSRF guard that refuses private and internal addresses at every redirect hop. Sites that block the check give `unknown`, never `ghost`. The séance compares the page today with its Wayback snapshot from the date the link was first committed, which git blame provides. When `links.lock` exists, drift is also measured against the page fingerprint recorded there.
 
@@ -125,7 +125,7 @@ A finding meets the failure threshold when its verdict is at or above `failOn` (
 | `seance.maxLinks` | `100` | Most links that get a séance in one scan, from 1 to 10,000. The rest are reported as skipped. |
 | `fix.minConfidence` | `0.9` | Lowest confidence of a fix that `necro fix` writes, from 0 to 1. |
 | `fix.pinDrift` | `false` | Offer a Wayback snapshot as the fix for a page whose content drifted. |
-| `fix.style` | `"replace"` | `"replace"` swaps the URL for a snapshot. `"annotate"` keeps the URL in a Markdown link and adds ` ([archived](<snapshot>))` after it. |
+| `fix.style` | `"replace"` | `"replace"` swaps the URL for a snapshot. `"annotate"` keeps the URL in a Markdown link and adds ` ([archived](<snapshot>))` after it. An image inside a link, such as a badge, gets the snapshot URL instead, because a link cannot hold a second link. |
 | `failOnMinConfidence` | `0.8` | Lowest confidence of a finding that can fail a run, from 0 to 1. |
 | `failOn` | `"vampire"` | Lowest verdict that fails a run: `vampire`, `ghost`, `zombie`, `wanderer` or `none`. |
 | `format` | `"json"` | Accepted for core. `necro` does not read it; `--format` chooses the report format. |
@@ -159,7 +159,7 @@ A repository that already has many dead links can adopt `necro` without fixing t
 necro scan --changed-since origin/main --fail-on ghost
 ```
 
-The ref is resolved to a commit first. The comparison is with the working tree, so uncommitted changes count as changed.
+The ref is resolved to a commit first. The comparison is with the working tree, so uncommitted changes count as changed. Every line of a changed file counts when git treats the file as binary.
 
 ## Environment
 

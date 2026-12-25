@@ -54,6 +54,8 @@ export interface Occurrence {
    * Undefined for all other node kinds.
    */
   openTagEnd?: number;
+  /** Set for a Markdown image inside a link, such as a badge. A link cannot hold a second link. */
+  insideLink?: true;
   kind: OccurrenceKind;
   linkText: string;
   /** From BlameProvider; undefined when unavailable. */

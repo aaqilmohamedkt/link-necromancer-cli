@@ -162,6 +162,11 @@ export interface ChangedLinesOptions {
  *
  * `head === 'worktree'` compares against the working tree (staged and
  * unstaged) and also adds every line of untracked, not-ignored files.
+ *
+ * git shows no lines for a file with binary content, or for one that
+ * `.gitattributes` marks as binary or `-diff`. Every line of such a file
+ * counts as changed, so an attribute cannot hide a link from the check. The
+ * lines are counted in the working tree, so `head` must be checked out.
  * Both SHAs must already be resolved (see `resolveCommit`).
  */
 export async function changedLines(
@@ -178,42 +183,34 @@ export async function changedLines(
   for (const p of paths) checkPathInput(p);
   const runOpts = opts.signal ? { signal: opts.signal } : {};
 
-  const diff = await git.run(
-    [
-      "diff",
-      "--no-color",
-      "--no-ext-diff",
-      "--no-textconv",
-      "-U0",
-      "-M",
-      "--relative",
-      "--src-prefix=a/",
-      "--dst-prefix=b/",
-      "--end-of-options",
-      baseSha,
-      ...(head === "worktree" ? [] : [head]),
-      "--",
-      ...paths,
-    ],
-    runOpts,
-  );
+  const common = ["diff", "--no-color", "--no-ext-diff", "--no-textconv", "--relative"];
+  const range = ["--end-of-options", baseSha, ...(head === "worktree" ? [] : [head]), "--", ...paths];
+  const diff = await git.run([...common, "-U0", "-M", "--src-prefix=a/", "--dst-prefix=b/", ...range], runOpts);
   if (diff.code !== 0) throw gitFailed("git diff", diff.stderr);
   const keys = toLineFilter(parseUnifiedDiff(diff.stdout));
+
+  const addEveryLine = async (rel: string): Promise<void> => {
+    let abs: string;
+    try {
+      abs = await resolveInside(git.cwd, rel);
+      if (!(await fs.promises.lstat(abs)).isFile()) return;
+    } catch {
+      return; // Deleted, or outside the repository.
+    }
+    const n = await countLines(abs);
+    for (let i = 1; i <= n; i++) keys.add(`${rel}:${i}`);
+  };
+
+  const stat = await git.run([...common, "--numstat", "-z", "--no-renames", ...range], runOpts);
+  if (stat.code !== 0) throw gitFailed("git diff --numstat", stat.stderr);
+  for (const entry of splitZ(stat.stdout)) {
+    if (entry.startsWith("-\t-\t")) await addEveryLine(entry.slice(4));
+  }
 
   if (head === "worktree") {
     const ls = await git.run(["ls-files", "-z", "--others", "--exclude-standard", "--", ...paths], runOpts);
     if (ls.code !== 0) throw gitFailed("git ls-files", ls.stderr);
-    for (const rel of splitZ(ls.stdout)) {
-      let abs: string;
-      try {
-        abs = await resolveInside(git.cwd, rel);
-        if (!(await fs.promises.lstat(abs)).isFile()) continue;
-      } catch {
-        continue;
-      }
-      const n = await countLines(abs);
-      for (let i = 1; i <= n; i++) keys.add(`${rel}:${i}`);
-    }
+    for (const rel of splitZ(ls.stdout)) await addEveryLine(rel);
   }
   return keys;
 }

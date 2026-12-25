@@ -7,6 +7,14 @@ All notable changes to this project are listed here. The format is based on [Kee
 ### Changed
 
 - The npm page and the README show a sample report, a table of commands or tools, and a short GitHub Action workflow.
+- Links that wait for one slow site no longer hold back the checks of other sites.
+
+### Fixed
+
+- A file that is nested too deeply for its parser is searched for plain URLs. Before, its links were left out without a message, `lock-check` in the Action failed with an error, and `scan_path` in the MCP server failed for the whole folder.
+- A selected file that cannot be read as text, such as a UTF-16 file, is named in a warning.
+- The `pr` mode of the Action and `--changed-since` also check a changed file that `.gitattributes` marks as binary.
+- `fix.style: "annotate"` no longer breaks the link around a badge.
 
 ## [1.0.2] - 2026-12-25
 
