@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] - Unreleased
 
 ### Added
 
@@ -30,5 +30,5 @@ First release. The file `link-necromancer-cli-1.0.0.tgz` and the Action's `v1` t
 - The GitHub Action, used as `lucifer-135/link-necromancer/packages/action@v1`.
 - The web app and the MCP server, as source code.
 
-[Unreleased]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
+[1.0.1]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
 [1.0.0]: https://github.com/lucifer-135/link-necromancer/releases/tag/v1
