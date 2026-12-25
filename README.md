@@ -2,13 +2,13 @@
 
 Links die quietly. Link Necromancer shows what the page said when you linked it, and brings it back.
 
-![The then-and-now comparison of the web app. On the left, the archived copy of the page from 11 August 2018: an article about preparing for system design interviews. On the right, the same address on 3 December 2026: the title of a page that advertises betting sites.](docs/images/then-and-now.png)
+A link can answer 200 and still be wrong. The domain was sold, the article was replaced by an advertisement, or the address now lands on a home page. The line in your README never changed, so nobody looks at it again, and some readers run the code that the link points at.
 
-*The landing page of the web app. A popular interview guide on GitHub linked to this article on 20 September 2017. The line in the guide never changed, and the same address now advertises betting sites. Taken on 4 December 2026.*
+Link Necromancer finds links that were hijacked or now show something else. It compares each page with the archived copy nearest the date you added the link, shows you both, and offers the archived copy as the fix. It also reports links that are gone and links that moved.
 
 ## Try it
 
-This command needs only Node 24. It checks the link from the picture above, as if you had added it on 20 September 2017:
+This command needs only Node 24. It checks a real link that a popular interview guide added on 20 September 2017:
 
 ```sh
 npx --yes https://github.com/lucifer-135/link-necromancer/releases/download/v1/link-necromancer-cli-1.0.0.tgz check http://blog.gainlo.co/index.php/2015/10/22/8-things-you-need-to-know-before-system-design-interviews/ --linked-at 2017-09-20
@@ -16,13 +16,34 @@ npx --yes https://github.com/lucifer-135/link-necromancer/releases/download/v1/l
 
 It reports a vampire, prints the text of the archived article beside the text that is there now, and gives the archived copy as the fix. It exits with code 1 because the link is dangerous. The text that is there now is an advertisement for betting sites.
 
-To check every link in a folder of your own, run the same command there with `scan` instead of `check` and its arguments. To see one link for each verdict, scan the [demo docs](https://github.com/lucifer-135/haunted-docs).
+To check every link in a folder of your own, run the same command there with `scan` instead of `check` and its arguments. The [demo docs](https://github.com/lucifer-135/haunted-docs) have planted links to practise on.
+
+![The then-and-now comparison of the web app. On the left, the archived copy of the page from 11 August 2018: an article about preparing for system design interviews. On the right, the same address on 3 December 2026: the title of a page that advertises betting sites.](docs/images/then-and-now.png)
+
+*The landing page of the web app. A popular interview guide on GitHub linked to this article on 20 September 2017. The line in the guide never changed, and the same address now advertises betting sites. Taken on 4 December 2026.*
 
 ## Web app
 
 Open https://link-necromancer-iota.vercel.app and paste a public GitHub repository URL. The app lists every link it finds; the selected link shows what the page said then beside what is there now. The [demo scan](https://link-necromancer-iota.vercel.app/scan/lucifer-135/haunted-docs) needs no typing.
 
 To run it from a clone, use `pnpm --filter @link-necromancer/web dev` and open http://localhost:3000. Scans need two server secrets, described in [apps/web/README.md](apps/web/README.md). Without them the app shows only its saved comparison.
+
+## Compared with lychee
+
+[lychee](https://github.com/lycheeverse/lychee) is a fast link checker written in Rust. It answers a different question: does this address still respond? Link Necromancer asks whether the page is still the one you linked. This table was checked against the documentation of lychee 0.24.2 on 25 December 2026.
+
+| | lychee | Link Necromancer |
+|---|---|---|
+| What makes a web link good | Its status code: 100 to 103 and 200 to 299 by default. | Its status code, and then the content, the domain and the archived copy. |
+| Parked domains, changed owners, replaced pages | Its documentation describes no check for these. | Reported as a vampire or a zombie, with the evidence. |
+| Archived copies | `--suggest` proposes one for a broken link. | Compared with the live page, and written into your file by `necro fix` when the confidence is high enough. |
+| `#fragment` links | Checked with `--include-fragments`. | Checked by default. |
+| Relative links, local files and mail addresses | Checked; mail addresses need `--include-mail`. | Not checked. Only http and https links are. |
+| Input | HTML, Markdown, CSS, XML and other text files, and websites. | Markdown, MDX, HTML, `package.json` and GitHub Actions workflows by default. |
+| Report formats | Compact, detailed, JSON, JUnit and Markdown. | Terminal, JSON, SARIF, Markdown and patch. |
+| What you install | One program with no runtime. | Node 24. |
+
+Use lychee to find broken links quickly in any kind of file, or to check relative links. Use Link Necromancer when a link that still answers could mislead your readers. You can run both on the same repository. We have not measured their speed against each other.
 
 ## Surfaces
 
@@ -73,22 +94,11 @@ links.lock is a file that `necro lock` writes and you commit. It records each ex
 - In the Action's shallow clones, lines from the oldest fetched commit have no blame date, so the séance and the re-registration check do not run for them.
 - The web app accepts public GitHub repositories only, with at most 300 files, 1,000 unique URLs and 3 scans per IP address per 10 minutes.
 
-## Setup for contributors
+## Contributing
 
-You need Node 24 and git. pnpm comes through corepack; on Windows, run `corepack enable` in an administrator terminal.
+Bug reports, wrong verdicts and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains the setup, the packages and the checks. Issues labelled [good first issue](https://github.com/lucifer-135/link-necromancer-cli/labels/good%20first%20issue) need no knowledge of the verdict engine. Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
-```sh
-git clone https://github.com/lucifer-135/link-necromancer.git
-cd link-necromancer
-corepack enable
-pnpm install
-pnpm build
-pnpm test
-cd examples/haunted-docs
-node ../../packages/cli/dist/bin.js scan
-```
-
-The tests run offline. The last command checks the demo links on the live network, prints the findings grouped by verdict, and exits with code 1 because one of them is a vampire. The demo is scanned from its own folder because this repository's `necromancer.config.json` leaves out `examples/**`, where the links are planted on purpose. From the repository root, `pnpm necro scan` checks this repository's own links.
+Development happens in this repository. Version 1 of the command line file and of the Action is published from [lucifer-135/link-necromancer](https://github.com/lucifer-135/link-necromancer), so the commands on this page point there. [CHANGELOG.md](CHANGELOG.md) lists what changed since.
 
 ## Licence
 
