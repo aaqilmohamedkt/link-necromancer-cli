@@ -1,0 +1,45 @@
+name: Bug report
+description: Something crashes, prints the wrong thing or does not do what the documentation says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: If a link got the wrong verdict, use the "Wrong verdict" form.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact command, and the smallest file that shows the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Run the command again with NECRO_DEBUG=1 set to include the stack trace. Remove any token or private path.
+      render: text
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - necro command line
+        - GitHub Action
+        - Web app
+        - MCP server
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, Node version and operating system
+      placeholder: "1.0.0, Node 24.12.0, Windows 11"
+    validations:
+      required: true

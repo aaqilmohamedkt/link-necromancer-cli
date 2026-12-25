@@ -1,0 +1,61 @@
+name: Wrong verdict
+description: A live link is reported as dead, or a dead or hijacked link is reported as alive.
+labels: ["bug"]
+body:
+  - type: checkboxes
+    id: not-registrable
+    attributes:
+      label: Before you post the URL
+      description: If its domain or GitHub account is free, someone could register it after reading your issue. Report it through the Security tab instead.
+      options:
+        - label: The domain and the GitHub account in this URL belong to someone. Neither is free to register.
+          required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+    validations:
+      required: true
+  - type: input
+    id: shown
+    attributes:
+      label: Verdict shown
+      description: The verdict and the reason code.
+      placeholder: zombie/content-drift
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Verdict expected
+      options:
+        - alive
+        - vampire
+        - ghost
+        - zombie
+        - wanderer
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What do you see when you open the link in a browser?
+    validations:
+      required: true
+  - type: input
+    id: linked-at
+    attributes:
+      label: Date the link was added
+      description: git blame shows it. Write "unknown" if you do not know it.
+      placeholder: "2021-06-01"
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Command output
+      description: The whole output of "necro check <url> --linked-at <date>".
+      render: text
+    validations:
+      required: true
