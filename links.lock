@@ -62,19 +62,123 @@
       "snapshot": null,
       "title": "Add a contributing guide by lucifer-135 · Pull Request #1 · lucifer-135/haunted-docs · GitHub"
     },
-    "https://github.com/lucifer-135/link-necromancer.git": {
+    "https://github.com/lucifer-135/link-necromancer": {
       "finalUrl": "https://github.com/lucifer-135/link-necromancer",
       "fingerprint": {
         "algorithm": "minhash-v1",
         "hashes": 128,
-        "shingleCount": 1068,
+        "shingleCount": 1184,
         "shingleSize": 5,
-        "sketch": "AFnPmwBtafYAPlmeADyYhQADrbAAIy/YAG3P9QBBK9sAASOoACfpqAAUH+sAIOACAFyWlgBOu74AaZJxABUJ3AB9LzAAAiiiAB03bwCFD5IACLatABXGMAAot+cAaoc/AG8AlAAfKiIBZd2yAMAdmQBa8U8AD7ymAAt87AAbh6EAFK3UAEkqygAco00AbWggAA30DwAWnxIAHkVtABSuiwABACYAmkfCADhncwABcnUABPAUAAC0wwAJjYwADh3cAAZFAgAztnkAJpzTACrACABclUoAe0SgAAWbAQA1u2gABe+AAEZdWQBCr8cAPRygAEBUawA+G2kA0xAIAFkpjQCzntQAiBWgAEdxAAB9ce8AOwukAB01KgAd43MAGFs6ACXKEQA0t7oA7aIWABbOOgAjIncAiqgZAAHcPAAKNRYAOgPlAAFJsgAP7U8ABvc1AExP9gATfV8AgkhJAEMQwwBjnmAAKdk9AMi3TADFbJMAVncLABa68gAcMGoAHxxHAClBUQAzMoMAJrr5AM9DNQAbBpQABaZ4AAHTUAA1Rs8AAGukAAN75QAoXFUAPTByAASsPgAKL5QAKZU7AAvzRQAkd/0A+4dsAF0k2gAjgToAggRUAB5fAAC1OzkANMjvAARY7QBCOoIABvjNAAwISAA8HcIAA36RAELxCgAO4mo="
+        "sketch": "AFnPmwBtafYAPlmeAJc3gwADrbAAIy/YAG3P9QAl0ZwAASOoACfpqAAUH+sAIOACAJbZTgBOu74AaZJxABUJ3AB9LzAAAiiiAB03bwBh9zMACLatABXGMAAot+cAaoc/ADR0jQAfKiIAmoXqAVUQoAA49dcAD7ymAAt87AAbh6EA0a3eAEkqygAco00AC5EHAA30DwAv8l0AHkVtABSuiwABACYAaaWAADhncwABcnUABPAUAAC0wwAJjYwADh3cAAZFAgAztnkAEwY+ACrACABclUoAPo+sAAWbAQA1u2gABe+AAEZdWQBCr8cAPRygAEBUawA+G2kA0xAIAFkpjQCzntQAAnF/AEdxAAA141kAOwukAB01KgAd43MAGFs6ACXKEQA0t7oA7aIWABbOOgAjIncAX0YHAAHcPAAKNRYAOgPlAAFJsgAP7U8ABvc1ABn4gwAPEF0AgkhJADuzVgBjnmAAKdk9ANuXbQE8W7cAn9olAAJUQQBwuuMAHxxHAClBUQAzMoMAJrr5AM9DNQAbBpQABaZ4AAHTUAARCZYAAGukAAN75QAoXFUAPTByAASsPgAKL5QAKZU7AAvzRQAkd/0A+4dsAAnomQAjgToAggRUAB5fAAC1OzkANMjvAAfpmABCOoIABvjNAAwISAAo+nwAA36RAELxCgAO4mo="
       },
-      "linkedAt": "2026-12-03T19:32:36.000Z",
-      "recordedAt": "2026-12-04",
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": "2026-12-25",
       "snapshot": null,
       "title": "GitHub - lucifer-135/link-necromancer: Links die quietly. Link Necromancer shows what the page said when you linked it, and brings it back. · GitHub"
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:24:39.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli.git": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:30:43.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli/blob/main/packages/cli/README.md": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:24:39.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli/commits/main": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli/issues": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:24:39.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli/labels/good%20first%20issue": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer-cli/security": {
+      "finalUrl": null,
+      "fingerprint": null,
+      "linkedAt": "2026-12-25T14:30:43.000Z",
+      "recordedAt": null,
+      "snapshot": null,
+      "title": null
+    },
+    "https://github.com/lucifer-135/link-necromancer/releases/tag/v1": {
+      "finalUrl": "https://github.com/lucifer-135/link-necromancer/releases/tag/v1",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 509,
+        "shingleSize": 5,
+        "sketch": "ADdPFgAdPxYA0qWCACDNHQApiwMAoimeAmsr2wBP3HwAQZJlAEnMrQBAexYADfmYAFLRpwDMdSkAdEzvAGd7CgApcxMAKpl3ACiEjABNg+IATtb8AAfujwCXpxcAtAmdAIna0wAlDoMA0s0mATmJpgE8faEABz0fAAO8FQCFE9wAFd15AA/YAAB3woEAIPAsAHkw7QCz6jEAm9hcAToRJwBzdEAAaaWAAGlnKgABcnUAAiR7AKJf+QCSmnsBBSVdACYfdAAaw70ALFLTABcfaAAHUPMBAoOdADJfFABSN/oAH8mbAAiYcwE7kQUABn/gAKJQLAF2gqAArl9DAAYc6AAs/e8AAnF/AGXX1gA2SbEAgyYkABCNSAAieiIAC/yXABHJ0gB6+5kAOH26ABsPzwBHGyMAX0YHAexMoQDSSeQAeHjiADd4QQCBSz4AAhrbAAJ3DACfmb4Bh/SgAF8FiAFQ4roAIjMjAEy4QAA97LcAuekfAIMK9QC5zBsAUWBCAJmrbQAvXcAADuPEAEmomAFJG5sBL072AA4DVgAmfqAAcQ8sAANKnQCDmcUASZN5AE9gZwBdYJQBrvgnAFRGRgGJ28sBCGkaAGKZngCp1eYBrnoPAQRA1wBlBtAA2OrRAC0n/ABMzXcAYbW/AC+/cAAo+nwAZ1yTAR3awADBbLo="
+      },
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": "2026-12-25",
+      "snapshot": null,
+      "title": "Release Link Necromancer 1.0.0 · lucifer-135/link-necromancer · GitHub"
+    },
+    "https://github.com/lycheeverse/lychee": {
+      "finalUrl": "https://github.com/lycheeverse/lychee",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 4310,
+        "shingleSize": 5,
+        "sketch": "AAQA6wAIoJcACVTSAAt3fgAHzXcALyJNABJrpwASCrMAEQmxAADFKwACkY8AARFjABAdZgACymIABysAAAET+AAK4vwAB2r3AAdw8AAQdeoADbSRAAuy6ABE6BMAAo8dAAla/ABlw/0AAJ+nAAbGjwAcLBcABfsLACh1lwAd96wAIDKwAAvwjQADv5cAAGwfAAEuEgAHObcAA44QAAQNqAAD1PEAGVXBAA2hsAAa4osAHaLLAChD7QAQz3kABe6qAAWrRQARzCEAAvKxACyIFgAB36AAAaZRAAvl6wAhYwMAADNQABk2+wAS1bwACBLvABDTQgAH/osABd+5AA2SDQAi3+0ADfIVABKaKwAz6jQAGLKtAAXCjAABArAAI5V7AADFzwAN6isACt19AAcU9AADPFYAHhWsAAwjgwANS10AEM0OAA4diAAxg9AAE/6NACRCUAAId3IABSAYAAAbbQAsTXcAF7prADNvOQAd6/MAISKkAAHYSAAA5doACtT5AAh9+wAUS8wABTuwAAr/ZgATxigABiFmAATCBQAQIXQAB+R3AAQPTAAmGfUAD4UoAAFX5gACjEcAFv6BABwaYQAP/JAABwlOAATiqAAE968ABg+NAAsWFAAswO4AApfGADiCkgAPHDcACQszAAnSOgAAS9UAC4FgACUVkQAaCGo="
+      },
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": "2026-12-25",
+      "snapshot": {
+        "timestamp": "20261213083847",
+        "url": "https://web.archive.org/web/20261213083847/https://github.com/lycheeverse/lychee"
+      },
+      "title": "GitHub - lycheeverse/lychee: ⚡ Fast, async, stream-based link checker written in Rust. Finds broken URLs and mail addresses inside Markdown, HTML, reStructuredText, websites and more! · GitHub"
+    },
+    "https://keepachangelog.com/en/1.1.0/": {
+      "finalUrl": "https://keepachangelog.com/en/1.1.0/",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 1075,
+        "shingleSize": 5,
+        "sketch": "AAZ4mgCKqPQAM685ABfLUgAAjGMAhw4QACUqiwAINlEAXwW9ADSIvwAoVwUAXYqmABdD+QBqjfcADPKkAClnQAA2lO8AAmnPABCLqwAvxDMAnEJUACErNAAiH3YAI1stAB9ylQAeV7wAMCZuAAW2PQAwbtsANas+AEzaZQAiz5QAYOh8ACqESgBiWfgAarGAABfh/QArxIUAK/FcABex5AAVM3YApTxLALEKkwB+XXkAOURPADjsfQC8cpsAIjgaABnB8gB1KjUAGo7uAB4PbABE5e8ABSXJAPKaugB1Ef0AC0JkAC7lEQAPdQIAAN6LAOiMlgAISNcAntxzAATZfAAhpAUAC0pXAAigyQAEzmkAEITFAC19AgATttMAOnEfAGK6qACXrs4ASTwSAAHcCwAKM1QAGdVPAHf0LwBsOyUAM4fXADHB7QBQYHYAEKu7ADWNdwAlHNsAD0TcAMxofAAsSawACbk8AJJYAQAewd0AD/blAMCoSQAZaGkAJBvOACIEQgAUd08AURZAABhLPQAnd/sABzGxAGNHGwAryX8AV+kwADT35QBofZ8AQZMfADTaCQAAAAQAmA6OAGI+DQAqPMYATx65AAe7VQAuhYIAATB5AFIcGwCVhwoAAOE/AANj6AAYPgAAI+OoABR4/AA0Xe4AYHyTACneVwAKp0Y="
+      },
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": "2026-12-25",
+      "snapshot": {
+        "timestamp": "20261218075332",
+        "url": "https://web.archive.org/web/20261218075332/https://keepachangelog.com/en/1.1.0/"
+      },
+      "title": "Keep a Changelog"
     },
     "https://link-necromancer-iota.vercel.app/": {
       "finalUrl": "https://link-necromancer-iota.vercel.app/",
@@ -85,7 +189,7 @@
         "shingleSize": 5,
         "sketch": "AQuJywP1t0YAFJVfAMCZwgENSj4A49OaBOioFwIYkhIB7WfBASIxYQHvVs8AQnSQAC6BgAGqsGgAYn+tAOgVNAF+MAIAoeMqABVCowAGqVMBFvStAPqy9AAQH8UAKZYEAYHPPwJfi28BVe8JAjCIQwB4pH8A325lADgAeAKUesoBUuJYAPSRHQAgJTQAHkKvAEQYcgCMSFcAm9hcAXviJwBGqi4AaaWAAB2x6gBwrmEAGdzpADqAzgBBiNUBez5SAdkBpwBnP6MApD8bARMmxgEfp64AEH52AgUyUgHC2koBfWXaAL5adwE8YIwAsRN9AJUYGwFGbPQBMqbeAaYtTQBUjJgAXx+fAzt+xQKiXcwBBBjMAlvmwAC+SOIAOElsAZ/XXAFIEuYBZGjVAbgbugBmaAEBDSEdAIOc0gDSSeQEJHi/ADFR5ACq0Q4AVcGwAQrzYgH1YkwAOY6XAHr7KgTCELsBx1MvABuunwB/pRQELTc1Ad15hAE5SHkAaj62AEm0bAEVvAEAdEDLANR/CgFJG5sD4ZbkAEI0gwKPZO8AifvoAlwBFwAoXFUAkaK0ADcdeAEh8q0A9+anAL7EGQEdsY8BzHHKARWIYwDVjcYAEUvCADVkrAJT39AADGmFAAEWlQA2lCcAKj+dAL1bQgCq320AOCfjAZbIoQCA9QA="
       },
-      "linkedAt": null,
+      "linkedAt": "2026-12-04T08:39:47.000Z",
       "recordedAt": "2026-12-04",
       "snapshot": null,
       "title": "Link Necromancer"
@@ -99,10 +203,27 @@
         "shingleSize": 5,
         "sketch": "ADXR+wAwkzUALMt0AA96HAAKmasANSQ8AGSt8gAMgUUAAcglAAZZXQA1kwoAAl5IAB0u9wAFXToABP8NABm+fgBF8BIAF2p5ABfT9gALricAHIouAAGrnQABYJYACgJVAA2wlgCeUwsAEU6iAC3DogBnoacAC7UyAAsrUwAmfN4ADgQ5AAHfxgAbb/YABbAuACWwxgAVSPYAC+zrACLp/wAC0QgAZbI3AAYJIQApnJUAJPeeABRR2wAB8mUAJigVADZgDgBE9OcAFw7GAAzGwwAFPEoADEH8AAfJxQAPH4UAGpJhAA/srwAUkNIAB8NsAEmfMgAC9rMAF7LIAA5siwAju6oAAEUAADs/egAjhyEAJm7NABtc6ABWR3oASmOoAFYV6gAYrxQANqfWABIVBAAJ5RQAHjrEAATeEgAjukcAM/nAAAnE4AAdQfkAJr4kAERfrgAXqf0AJLw+AHXvfACS0SUAWsIhAB8ylQAxx5oALDeMABmJQwAbZRoAF++WADHbtgAfWRIACE81ABDrvQAPU1oAQiskAB+2gwAKRQMAEmckAHM8awAn9msAOHX5AAwuHwAK+N8AEOnSAAEoUAAAsM8ADlMtABoADAAPhUIAdcLaAD/ApwCAuk4ACM7ZABC49AAM+jAAAZ3KAAXFLAACN3gAADJjAEv/UgACOBk="
       },
-      "linkedAt": null,
+      "linkedAt": "2026-12-04T08:39:47.000Z",
       "recordedAt": "2026-12-04",
       "snapshot": null,
       "title": "lucifer-135/haunted-docs · Link Necromancer"
+    },
+    "https://semver.org/spec/v2.0.0.html": {
+      "finalUrl": "https://semver.org/spec/v2.0.0.html",
+      "fingerprint": {
+        "algorithm": "minhash-v1",
+        "hashes": 128,
+        "shingleCount": 2560,
+        "shingleSize": 5,
+        "sketch": "ABMssAA8o8gAJw4hAB+SgAAfiyEABWVZABa4nQACuHUAA1q3AAoEcgARsYYAKXEUABHZ/AAb9SYACcECACD2KgAaig8ADwWDAA89DgACpNIAUHQwACUe1wAY5gwABVF9AChJOgABCnsAFSVTAALpbQA++zQACam1ABPA5wAOQs4ABN29AA9iiAAE+ZQABeUpAAYTVQAVTdkAD3NEAFUSrQAasrMAFkBpAC8YzQAbguIADxTbABadnwAIOesABpAnACS+6wATa7MAKwWKAC7dLwAK1CAAG0tvAAvyKwAZwC4AC6MEAAyKqgAk9TgAPaYrADI3UwAIm1UAEJetAAKGtABHswYANsF5ABsyQAANRVEAFcO3ADaCggACNmsAJPrZAAn/JwAws2cAOzLKAAxPBAAJvSUAJsJoACKdgQAkCJ4AB+JEAAYpVQAMUf8AHwdCABfKIAA+lIEAA2+0AAk6MgAxpwAAIRhQABkthQAVG/gAFas/AAoiTwANRBAAKA9jAAGJlAAiUkgAKlqVADyGjgAOHpoAWkYpABOqPAAhAYMAAvWAACfMJgAq4MQAAXWQABbcvwAVax0AHwDTAAlFqQAtTCwAX6d1AAY+jAATHk0AKo0sAADUIAAYdYgAFr7ZABRmOAAF3b0AO++eABGpEwBF6bcABEGvAAg7fwAOY/A="
+      },
+      "linkedAt": "2026-12-25T14:30:44.000Z",
+      "recordedAt": "2026-12-25",
+      "snapshot": {
+        "timestamp": "20261222120626",
+        "url": "https://web.archive.org/web/20261222120626/https://semver.org/spec/v2.0.0.html"
+      },
+      "title": "Semantic Versioning 2.0.0 | Semantic Versioning"
     }
   },
   "lockfileVersion": 1
