@@ -191,6 +191,19 @@ describe("pr mode with links.lock", () => {
     expect(result.exitCode).toBe(0);
   });
 
+  it("with lock-check asks for no entry for a reserved name or a blocked IP literal, which necro lock never records", async () => {
+    const p = prRepo(
+      { "a.md": "intro\n" },
+      {
+        "links.lock": serializeLock(lockOf({ [URL_]: lockEntry(NEW_PAGE) })),
+        "a.md": `intro\n[post](${URL_})\n<http://localhost:3000/>\n<http://10.0.0.1/admin>\n`,
+      },
+    );
+    const { result, runner } = await run(p, true);
+    expect(runner.of("untrusted").join("\n")).not.toContain("missing from links.lock");
+    expect(result).toMatchObject({ exitCode: 0, failed: false });
+  });
+
   it("rejects an oversize base lock with LockError before parsing it", async () => {
     const p = prRepo({ "links.lock": " ".repeat(16 * 1024 * 1024 + 1) }, { "a.md": `[post](${URL_})\n` });
     const err = await run(p).catch((e: unknown) => e);

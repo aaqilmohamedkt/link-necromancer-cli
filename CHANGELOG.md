@@ -17,6 +17,7 @@ All notable changes to this project are listed here. The format is based on [Kee
 ### Fixed
 
 - With git 2.43.0, the version in Ubuntu 24.04, a scan could not read the date of any link. It then skipped the comparison with the archived copy and did not say so.
+- The Action's `lock-check` no longer asks for a `links.lock` entry for `localhost` and other internal addresses. `necro lock` never records them, so the check could not pass.
 - The example workflows in the Action's README are valid YAML.
 - The CLI's README gives the command that runs the v1 release. It said that the package had to be built from source.
 

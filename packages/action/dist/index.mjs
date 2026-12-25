@@ -75495,6 +75495,18 @@ function checkIp(ip) {
   }
   return false;
 }
+function isNeverChecked(url) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return true;
+  }
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return true;
+  if (isReservedName(parsed.hostname)) return true;
+  const host = parseHostname(parsed);
+  return host.isLiteral && !checkIp(host.ip);
+}
 function parseHostname(parsedUrl) {
   const h = parsedUrl.hostname;
   if (h.startsWith("[") && h.endsWith("]")) {
@@ -105124,7 +105136,7 @@ async function lockSelection(workspace, files, config, blame) {
     const r = await readContained(workspace, file);
     if (r.status !== "ok") continue;
     for (const o of await extractUrls(r.content, file, blame, config)) {
-      if (lockKeyProblem(o.canonicalUrl) !== void 0) continue;
+      if (isNeverChecked(o.canonicalUrl) || lockKeyProblem(o.canonicalUrl) !== void 0) continue;
       const list4 = out.get(o.canonicalUrl) ?? [];
       list4.push({ file: o.file, line: o.line });
       out.set(o.canonicalUrl, list4);

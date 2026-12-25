@@ -13,6 +13,7 @@ import {
   checkLock,
   compareCodeUnits,
   extractUrls,
+  isNeverChecked,
   lockKeyProblem,
   parseLock,
   serializeLock,
@@ -63,7 +64,8 @@ export function changedEntries(base: LockFile, head: LockFile | null): string[] 
 
 /**
  * Canonical URLs (that can be lock keys) in `files`, with their locations.
- * Statically skipped URLs are not returned by `extractUrls`.
+ * Statically skipped URLs are not returned by `extractUrls`. Never-checked
+ * URLs are left out, because `necro lock` never records them.
  */
 export async function lockSelection(
   workspace: string,
@@ -76,7 +78,7 @@ export async function lockSelection(
     const r = await readContained(workspace, file);
     if (r.status !== "ok") continue;
     for (const o of await extractUrls(r.content, file, blame, config)) {
-      if (lockKeyProblem(o.canonicalUrl) !== undefined) continue;
+      if (isNeverChecked(o.canonicalUrl) || lockKeyProblem(o.canonicalUrl) !== undefined) continue;
       const list = out.get(o.canonicalUrl) ?? [];
       list.push({ file: o.file, line: o.line });
       out.set(o.canonicalUrl, list);
