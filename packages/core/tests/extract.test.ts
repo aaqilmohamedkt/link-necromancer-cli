@@ -610,4 +610,3 @@ describe("an image inside a link", () => {
     expect(occs[0]!.insideLink).toBeUndefined();
   });
 });
-});
