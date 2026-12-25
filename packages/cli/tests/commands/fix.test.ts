@@ -84,12 +84,13 @@ describe("fix", () => {
     expect(await snapshotTree(root)).toEqual(before);
   });
 
-  it("--dry-run prints nothing when no fix applies", async () => {
+  it("--dry-run warns on stderr when no fix applies", async () => {
     await writeFiles(root, { "docs/a.md": `[about](${ALIVE})\n` });
     const before = await snapshotTree(root);
-    const { code, out } = await runFix({ dryRun: true });
+    const { code, out, err } = await runFix({ dryRun: true });
     expect(code).toBe(0);
     expect(out).toBe("");
+    expect(err).toContain("necro: nothing to fix: the patch is empty.");
     expect(await snapshotTree(root)).toEqual(before);
   });
 
