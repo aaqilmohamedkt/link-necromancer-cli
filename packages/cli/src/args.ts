@@ -161,7 +161,7 @@ function suggestCommand(input: string): string | undefined {
   return bestDistance <= 2 ? best : undefined;
 }
 
-export function parseCliArgs(argv: readonly string[]): Command {
+export function parseCommand(argv: readonly string[]): Command {
   const [first, ...rest] = argv;
   if (first === undefined || first === "help" || first === "--help" || first === "-h") {
     return { name: "help" };
