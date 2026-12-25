@@ -538,7 +538,7 @@ describe("extractUrls reStructuredText", () => {
     [".. figure:: https://fig.example.org/x.png", "https://fig.example.org/x.png"],
     ["`https://standalone.example.org/`_", "https://standalone.example.org/"],
   ])("extracts %s as a bare-url", async (text, url) => {
-    const occs = await md(`${text}\n`, "doc.rst");
+    const { occs } = await md(`${text}\n`, "doc.rst");
     expect(occs.map((o) => [o.rawUrl, o.kind])).toEqual([[url, "bare-url"]]);
   });
 });
