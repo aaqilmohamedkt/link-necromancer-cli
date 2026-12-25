@@ -4,7 +4,7 @@ All notable changes to this project are listed here. The format is based on [Kee
 
 ## [Unreleased]
 
-## 1.0.2 - 2026-12-25
+## [1.0.2] - 2026-12-25
 
 ### Added
 
@@ -54,5 +54,6 @@ First release. The file `link-necromancer-cli-1.0.0.tgz` and the Action's `v1` t
 - The web app and the MCP server, as source code.
 
 [Unreleased]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
+[1.0.2]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.2
 [1.0.1]: https://github.com/lucifer-135/link-necromancer-cli/releases/tag/v1.0.1
 [1.0.0]: https://github.com/lucifer-135/link-necromancer/releases/tag/v1
