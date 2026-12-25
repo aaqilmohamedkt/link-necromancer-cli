@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are listed here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `pnpm pack:cli` builds the CLI as the npm package `link-necromancer`, with a README, a licence and links to this repository. The command is still `necro`.
+- Contributing guide, security policy, changelog, issue forms and a pull request template.
+- A comparison with lychee in the README.
+
+### Changed
+
+- The packed file is named `link-necromancer-<version>.tgz`. It was `link-necromancer-cli-<version>.tgz`.
+
+### Fixed
+
+- The example workflows in the Action's README are valid YAML.
+- The CLI's README gives the command that runs the v1 release. It said that the package had to be built from source.
+
+## [1.0.0] - 2026-12-04
+
+First release. The file `link-necromancer-cli-1.0.0.tgz` and the Action's `v1` tag are in the [lucifer-135/link-necromancer](https://github.com/lucifer-135/link-necromancer) repository.
+
+### Added
+
+- The command line tool in one file. It installs no other packages and runs no install scripts.
+- The GitHub Action, used as `lucifer-135/link-necromancer/packages/action@v1`.
+- The web app and the MCP server, as source code.
+
+[Unreleased]: https://github.com/lucifer-135/link-necromancer-cli/commits/main
+[1.0.0]: https://github.com/lucifer-135/link-necromancer/releases/tag/v1
