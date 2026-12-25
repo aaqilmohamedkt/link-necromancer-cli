@@ -23,7 +23,9 @@ pnpm test
 
 Clone the full history (no `--depth`), because `pnpm check:docs` looks up commits by their hash.
 
-The tests run offline. To try the command line on real links, scan the demo folder. This one uses the network:
+The tests run offline. With git 2.43.0, the version in Ubuntu 24.04, one test in `packages/core/tests/node-blame.test.ts` fails. That is a known bug and not a problem with your setup.
+
+To try the command line on real links, scan the demo folder. This one uses the network:
 
 ```sh
 cd examples/haunted-docs
