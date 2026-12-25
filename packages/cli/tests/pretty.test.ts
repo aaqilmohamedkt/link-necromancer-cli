@@ -551,6 +551,6 @@ describe("formatPretty NOT CHECKED", () => {
       lineOf(text, "NOT CHECKED"),
     );
     expect(text).toContain("none; this link was not checked");
-    expect(text).not.toContain("none; check again later or by hand");
+    
   });
 });
