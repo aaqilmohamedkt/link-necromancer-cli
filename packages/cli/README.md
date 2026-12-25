@@ -20,16 +20,13 @@ Each finding carries a reason code, a confidence score and its evidence. Links t
 
 ## How to try it
 
-The package is not published yet. Build it from this repository (Node 24 and pnpm through corepack):
+You need Node 24. Run this in the folder you want to check; it downloads the v1 release and installs nothing else:
 
 ```sh
-corepack enable
-pnpm install
-pnpm --filter @link-necromancer/cli build
-node packages/cli/dist/bin.js scan
+npx --yes https://github.com/lucifer-135/link-necromancer/releases/download/v1/link-necromancer-cli-1.0.0.tgz scan
 ```
 
-Run it from the folder you want to check. The rest of this page writes the command as `necro`.
+The rest of this page writes the command as `necro`. To build it from source instead, see [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## How it works
 
