@@ -51,7 +51,7 @@ describe("createContext", () => {
   it("uses the defaults when there is no config file", async () => {
     const ctx = await createContext(harness(root, noNetworkPorts()).deps);
     expect(ctx.config.failOn).toBe("vampire");
-    expect(ctx.config.include).toContain("**/*.{md,mdx,html,htm}");
+    expect(ctx.config.include).toContain("**/*.{md,markdown,mdx,html,htm}");
   });
 
   it("throws INVALID_CONFIG naming the key", async () => {
