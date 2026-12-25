@@ -4,6 +4,13 @@ All notable changes to this project are listed here. The format is based on [Kee
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-25
+
+### Added
+
+- `.markdown` files are scanned by default.
+- Links in `<iframe>`, `<video>`, `<audio>`, `<embed>` and `<object>` elements, and in image maps (`<area>`), are checked.
+
 ### Changed
 
 - The npm page and the README show a sample report, a table of commands or tools, and a short GitHub Action workflow.
